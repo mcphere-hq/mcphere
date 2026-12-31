@@ -8,9 +8,9 @@ The first public release should help users choose a working MCP connection profi
 
 - **Done** — [MCPH-01](project/issues/MCPH-01.md). GitHub Actions verified the build and restart with the same volume.
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
-- **In Progress** — review the files, history and redistribution rights for [public access](project/issues/MCPH-07.md) and design [GitHub analysis](project/issues/MCPH-11.md). Only read approved public repositories. Record stable IDs, ETags, archive status and release links. Cite specific lines without copying entire documents.
+- **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts and design [GitHub analysis](project/issues/MCPH-11.md). Only read approved public repositories. Record stable IDs, ETags, archive status and release links. Cite specific lines without copying entire documents.
 
-All 18 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The board is public. Issue details require repository access while the code remains private.
+All 18 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
 
 ## GitHub milestones
 

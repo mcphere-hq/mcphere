@@ -48,7 +48,11 @@ MCPH-07,mcphere-hq/mcphere,P0,Core,In Progress,[MCPH-07] Prepare the core reposi
 - [x] Inventory runtime dependencies, documentation packages and the local container.
 - [ ] Obtain approval for the release contents and resolve applicable third-party notices.
 - [ ] Review files and history for secrets, data rights and material unsuitable for publication.
-- [ ] Request separate approval for the visibility change after review. This task does not publish code.
+- [x] Obtain separate approval for the visibility change after review.
+
+## Public access on 2026-12-31
+
+The owner approved public access to the OSS source. Anonymous GitHub API requests verified the README, main branch at `e548d62`, all 18 issues and the [successful CI run](https://github.com/mcphere-hq/mcphere/actions/runs/52969602407). The project board is public. No release artifacts were published. Redistribution rights and notices remain under review.
 
 ## Local verification on 2026-12-31
 

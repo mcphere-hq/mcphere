@@ -2,7 +2,7 @@
 
 The [public GitHub board](https://github.com/orgs/mcphere-hq/projects/1/views/2) tracks current work. The [CSV snapshot](backlog.csv) and task files reflect the plan as of 2026-12-31. Use the stable MCPH key to identify each task across releases.
 
-Work in progress covers publication review and the design of GitHub analysis. Reading real repositories requires an approved list. GitHub Actions verified the integrated changes before the initial public snapshot.
+Work in progress covers redistribution terms for built artifacts and the design of GitHub analysis. Reading real repositories requires an approved list. GitHub Actions verified the integrated changes before the initial public snapshot.
 
 ## Acceptance criteria for the next release
 
