@@ -1,5 +1,8 @@
 name: verify
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -56,6 +59,66 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npx --no-install playwright install --with-deps chromium --only-shell
       - run: npm run build && npm test
-      - run: npm run build && npm test
         env:
           DOCS_BASE: /mcphere/
+      - run: npm run build && npm test
+      - name: Check public pages and record the release identifier
+        id: site
+        run: |
+          node --test scripts/check-pages.test.mjs
+          digest=$(node scripts/check-pages.mjs)
+          sha256sum .generated/.vitepress/dist/index.html | cut -d " " -f 1 | sed "s/^/homepage=/" >> "$GITHUB_OUTPUT"
+          echo "release=$GITHUB_SHA:$digest" >> "$GITHUB_OUTPUT"
+          echo "Pages release: $GITHUB_SHA:$digest" >> "$GITHUB_STEP_SUMMARY"
+      - name: Package approved root build
+        id: package
+        if: >-
+          github.repository == 'mcphere-hq/mcphere' &&
+          github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+          (vars.PAGES_RELEASE == steps.site.outputs.release || vars.PAGES_RELEASE == 'automatic')
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: website/.generated/.vitepress/dist
+    outputs:
+      homepage: ${{ steps.site.outputs.homepage }}
+      artifact: ${{ steps.package.outputs.artifact_id }}
+
+  deploy:
+    needs: [verify, docs]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && needs.docs.outputs.artifact != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: documentation-pages
+      cancel-in-progress: false
+    steps:
+      - name: Confirm the current main revision and documentation domain
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .commit.sha)" = "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/pages" |
+            jq -e '.build_type == "workflow" and .cname == "docs.mcphere.ru" and .https_enforced'
+      - name: Deploy tested site
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Check public documentation
+        env:
+          HOMEPAGE: ${{ needs.docs.outputs.homepage }}
+        run: |
+          for path in / /en/ /ru/ /en/oss/0.1/ /ru/oss/0.1/; do
+            status=$(curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 20 \
+              "https://docs.mcphere.ru$path" -o "$RUNNER_TEMP/page.html" -w "%{http_code}")
+            test "$status" = 200
+            if [ "$path" = / ]; then
+              echo "$HOMEPAGE  $RUNNER_TEMP/page.html" | sha256sum --check
+            fi
+            grep -q 'MCPHere' "$RUNNER_TEMP/page.html"
+          done
