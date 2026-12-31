@@ -15,6 +15,10 @@ try {
     page.on('pageerror', e => failures.push(e.message))
     page.on('response', r => { if (r.status() >= 400) failures.push(r.url()) })
     await page.goto(url)
+    const icons = await page.locator('link[rel="icon"],link[rel="apple-touch-icon"]').evaluateAll(
+      links => links.map(link => link.href))
+    assert.deepEqual(icons, ['favicon.ico', 'mark.svg', 'apple-touch-icon.png'].map(file => url + file))
+    for (const icon of icons) assert.equal((await fetch(icon)).status, 200)
     await page.locator('.portal a[lang="ru"]').click()
     await page.waitForURL(url + 'ru/')
     for (const lang of ['ru', 'en']) {

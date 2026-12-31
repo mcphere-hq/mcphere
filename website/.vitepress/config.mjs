@@ -19,12 +19,18 @@ function locale(lang, label) {
   }
 }
 
+const base = process.env.DOCS_BASE || '/'
 export default defineConfig({
   title: 'MCPHere',
-  base: process.env.DOCS_BASE || '/',
+  base,
+  head: [
+    ['link', { rel: 'icon', href: base + 'favicon.ico', sizes: '16x16 32x32 48x48' }],
+    ['link', { rel: 'icon', href: base + 'mark.svg', type: 'image/svg+xml', sizes: 'any' }],
+    ['link', { rel: 'apple-touch-icon', href: base + 'apple-touch-icon.png', sizes: '180x180' }]
+  ],
   locales: { en: locale('en', 'English'), ru: locale('ru', 'Русский') },
   themeConfig: {
-    logo: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#08795d"/><path d="m6 12 10-6 10 6-10 6zM6 17l10 6 10-6M6 22l10 6 10-6" fill="none" stroke="white" stroke-width="2.3" stroke-linejoin="round"/></svg>'),
+    logo: '/mark.svg',
     socialLinks: [{ icon: 'github', link: 'https://github.com/mcphere-hq/mcphere' }],
     search: { provider: 'local', options: { locales: { ru: {
     translations: { button: { buttonText: 'Поиск', buttonAriaLabel: 'Поиск' },

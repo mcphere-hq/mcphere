@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url'
-import { mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { guides, route } from './guides.mjs'
 
@@ -46,9 +46,17 @@ for (const lang of ['ru', 'en']) {
 }
 add('/', landing('en', '../'))
 await rm(out, { recursive: true, force: true })
+await mkdir(out + '/public', { recursive: true })
+for (const icon of ['mark.svg', 'favicon.ico', 'apple-touch-icon.png']) {
+  const source = resolve('../src/main/resources/static', icon)
+  if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
+  await copyFile(source, out + '/public/' + icon)
+}
 for (const [path, content] of pages) {
   await mkdir(out + path, { recursive: true })
   await writeFile(out + path + 'index.md', content)
 }
-await mkdir(out + '/.vitepress')
+await mkdir(out + '/.vitepress/theme', { recursive: true })
+await writeFile(out + '/.vitepress/theme/index.js',
+  "import 'vitepress/theme'\nimport '../../../.vitepress/brand.css'\nexport { default } from 'vitepress/theme'\n")
 await writeFile(out + '/.vitepress/config.mjs', "export { default } from '../../.vitepress/config.mjs'\n")

@@ -64,14 +64,14 @@ const icons = [
 
 <style scoped>
 .portal {
-  --accent: #047455;
-  --soft: #e5f6ef;
+  --accent: var(--vp-c-brand-1);
+  --soft: #edf3ff;
   --line: var(--vp-c-divider);
   max-width: 1200px;
   margin: auto;
   padding: 38px 32px 64px;
 }
-:global(.dark .portal) { --accent: #62dcb3; --soft: #183c33; }
+:global(.dark .portal) { --soft: #1c3057; }
 .hero {
   display: grid;
   grid-template-columns: 1.1fr 1fr;
@@ -91,21 +91,21 @@ em { color:var(--accent); font-style:normal }
 p { color:var(--vp-c-text-2); line-height:1.55; font-size:17px; max-width:455px }
 .actions, .start, button, .profile { display:flex; align-items:center }
 .actions { margin-top:28px; gap:24px; font-size:15px; font-weight:600 }
-.start { background:#047455; color:white; padding:12px 20px; border-radius:10px; gap:16px }
-.start:hover { background:#065d47 }
+.start { background:#1d53d9; color:white; padding:12px 20px; border-radius:10px; gap:16px }
+.start:hover { background:#133da9 }
 .actions a:last-child:hover { text-decoration:underline }
 .actions span, nav span { font-size:22px }
 h2 { font-size:24px; font-weight:650; letter-spacing:-.025em; line-height:1.25 }
-.demo { padding:30px; background:var(--vp-c-bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 32px #06493112 }
+.demo { padding:30px; background:var(--vp-c-bg); border:1px solid var(--line); border-radius:16px; box-shadow:0 12px 32px #10214812 }
 .demo h2 { margin:10px 0 }
 button { min-height:44px; gap:10px; font-size:14px; font-weight:550; margin-bottom:10px }
 .toggle { padding:3px; border-radius:15px; background:#757e86; width:36px }
 .toggle::before { content:''; display:block; border-radius:50%; height:16px; width:16px; background:white }
-[aria-checked=true] .toggle { background:#047455 }
+[aria-checked=true] .toggle { background:#1d53d9 }
 [aria-checked=true] .toggle::before { transform:translateX(14px) }
 .profile, .reason { min-height:58px; border-top:1px solid var(--line); gap:8px; flex-wrap:wrap; padding:10px 0 }
 b { margin-right:6px; font-size:15px }
-code { padding:3px 7px; color:var(--accent); background:var(--soft); border-radius:5px; font-size:13px }
+code { padding:3px 7px; color:#08694a; background:#dcf7ea; border-radius:5px; font-size:13px }
 .write { background:#fff0dd; color:#914900 }
 .reason { font-size:14px }
 nav { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px }

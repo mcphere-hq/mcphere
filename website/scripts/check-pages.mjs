@@ -11,7 +11,8 @@ const topics = guides.map(g => g.source.split('/')[1])
 const routes = ['/', ...locales.flatMap(lang => [
   '/' + lang + '/', route(lang), ...topics.map(topic => route(lang, topic))
 ])]
-const expected = new Set(['404.html', 'hashmap.json', 'vp-icons.css',
+const expected = new Set(['mark.svg', 'favicon.ico', 'apple-touch-icon.png',
+  '404.html', 'hashmap.json', 'vp-icons.css',
   ...routes.map(path => path.slice(1) + 'index.html')])
 const digest = createHash('sha256')
 const indexes = new Set(['root', ...locales])
