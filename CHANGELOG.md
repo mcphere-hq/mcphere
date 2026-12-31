@@ -4,6 +4,7 @@
 
 ### Added
 
+- Editors can submit evidence for an exact profile revision. Operators can inspect, approve and revoke it with an [audit trail](docs/development/MCPH-03-permissions.md). Review access is disabled by default ([MCPH-03](docs/project/issues/MCPH-03.md)).
 - Operators can [check Time in isolation](docs/VERIFY-TIME.md) and save a candidate for manual review without changing the catalog ([MCPH-22](docs/project/issues/MCPH-22.md)).
 - [Verify writes](docs/VERIFY-PROFILES.md) in disposable Filesystem, Git and Memory fixtures by checking the resulting state ([MCPH-23](docs/project/issues/MCPH-23.md)).
 
