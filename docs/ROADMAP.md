@@ -4,7 +4,9 @@ The first public release should help users choose a working MCP connection profi
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)
 
-## Progress as of 2026-12-31
+## Progress as of 2027-01-01
+
+- **Tested locally** — [MCPH-26](project/issues/MCPH-26.md) adds localized social previews to the documentation. CI and publication are pending.
 
 - **Done** — [MCPH-01](project/issues/MCPH-01.md). GitHub Actions verified the build and restart with the same volume.
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
@@ -12,7 +14,7 @@ The first public release should help users choose a working MCP connection profi
 - **In Progress** — [MCPH-18](project/issues/MCPH-18.md) covers bilingual documentation, Pages verification and publication approval.
 - **Tested locally** — [MCPH-21](project/issues/MCPH-21.md) updates catalog and documentation branding. CI is pending for these changes.
 
-All 19 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
+All 24 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
 
 ## GitHub milestones
 
@@ -21,7 +23,7 @@ Milestones group planned work. They do not set release dates or publish artifact
 | Milestone | Scope | Tasks |
 |---|---|---|
 | v0.1.0 | Core MVP | MCPH-01 |
-| v0.2.0 | Registry & Verification | MCPH-02, MCPH-03, MCPH-04, MCPH-10, MCPH-12, MCPH-15, MCPH-19 |
+| v0.2.0 | Registry & Verification | MCPH-02, MCPH-03, MCPH-04, MCPH-10, MCPH-12, MCPH-15, MCPH-19, MCPH-26 |
 | v0.3.0 | GitHub Discovery | MCPH-11 |
 | v0.4.0 | Search & Client Integration | MCPH-05, MCPH-09, MCPH-13, MCPH-14, MCPH-16, MCPH-17 |
 | v1.0.0 | Public Release | MCPH-07, MCPH-18, MCPH-20, MCPH-21 |

@@ -179,3 +179,14 @@ MCPH-21,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-21] Align catalog and do
 ## Local verification on 2026-12-31
 
 The core suite passed 45 checks and the demo passed 32 smoke checks. Maven verification passed, including PostgreSQL integration tests. Both VitePress builds, browser tests and Pages output checks passed. The icon files matched across the local demo and documentation portal. Remote CI is pending.",v1.0.0,"enhancement,web,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/19
+MCPH-26,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links currently have no preview image.
+
+## Acceptance criteria
+
+- [x] Render localized Open Graph and Twitter cards in initial HTML for every public guide and landing page.
+- [x] Test canonical URLs and 1200 × 630 PNG images on both build paths.
+- [ ] Verify CI, deploy the approved revision and confirm public metadata.
+
+## Local verification on 2027-01-01
+
+Both builds passed all 11 page checks without JavaScript, followed by browser tests and the Pages output audit. Manual workflow titles distinguish a verification run from a publication attempt.",v0.2.0,"bug,documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/24

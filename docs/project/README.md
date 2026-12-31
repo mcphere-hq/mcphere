@@ -29,3 +29,4 @@ Reproduce the build with an empty database. The web UI, REST and MCP must agree 
 | [MCPH-19](issues/MCPH-19.md) | [#17](https://github.com/mcphere-hq/mcphere/issues/17) | v0.2.0 | P0 | Done | Verify integrated changes in GitHub Actions |
 | [MCPH-20](issues/MCPH-20.md) | [#18](https://github.com/mcphere-hq/mcphere/issues/18) | v1.0.0 | P2 | Todo | Prepare the first public OSS release |
 | [MCPH-21](issues/MCPH-21.md) | [#19](https://github.com/mcphere-hq/mcphere/issues/19) | v1.0.0 | P1 | Tested locally | Align catalog and documentation branding and favicons |
+| [MCPH-26](issues/MCPH-26.md) | [#24](https://github.com/mcphere-hq/mcphere/issues/24) | v0.2.0 | P1 | Tested locally | Add localized social previews to the documentation portal |
