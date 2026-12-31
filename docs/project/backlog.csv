@@ -139,7 +139,9 @@ MCPH-18,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-18] Prepare bilingual OSS d
 
 ## Progress on 2026-12-31
 
-[CI on 3313830](https://github.com/mcphere-hq/mcphere/actions/runs/52972112091) passed both portal builds and browser checks. The owner accepted the bilingual landing page design. Local checks verified the Pages file list and search routes. Domain configuration, review of distribution notices and publication approval remain open. No site has been deployed.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
+[CI on 3313830](https://github.com/mcphere-hq/mcphere/actions/runs/52972112091) passed both portal builds and browser checks. The owner accepted the bilingual landing page design. Local checks verified the Pages file list and search routes. Domain configuration, review of distribution notices and publication approval remain open. No site has been deployed.
+
+[CI on 7461093](https://github.com/mcphere-hq/mcphere/actions/runs/52974338279) passed both verification jobs. Packaging and deployment were skipped. The documentation domain is configured in Pages. DNS, HTTPS and the first publication still require verification. Branding checks are tracked in #19.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
 MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
 
 ## Acceptance criteria
@@ -165,3 +167,15 @@ MCPH-20,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-20] Prepare the first public OSS r
 - [ ] Check the version, changelog, license, upgrade guide and known limitations.
 - [ ] Verify the web UI, REST, MCP, import, export and persistence on a clean installation.
 - [ ] Prepare artifacts and checksums. Obtain separate approval for tagging, releasing and publishing documentation.",v1.0.0,"testing,documentation,P2",https://github.com/mcphere-hq/mcphere/issues/18
+MCPH-21,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-21] Align catalog and documentation branding and favicons,"Use the same cobalt palette and application mark throughout the OSS catalog, offline demo and documentation portal. Preserve distinct read and write indicators.
+
+## Acceptance criteria
+
+- [x] Apply the shared mark and palette to the catalog and both documentation locales.
+- [x] Verify SVG, ICO and Apple touch icon responses in the demo and portal.
+- [x] Test navigation and icon paths at the root and under the project subpath.
+- [ ] Verify both CI jobs on the revision containing these changes.
+
+## Local verification on 2026-12-31
+
+The core suite passed 45 checks and the demo passed 32 smoke checks. Maven verification passed, including PostgreSQL integration tests. Both VitePress builds, browser tests and Pages output checks passed. The icon files matched across the local demo and documentation portal. Remote CI is pending.",v1.0.0,"enhancement,web,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/19
