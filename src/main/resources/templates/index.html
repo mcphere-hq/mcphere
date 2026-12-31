@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCPHere · Каталог MCP-серверов</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link href="/style.css" rel="stylesheet">
+  <script defer src="/app.js"></script>
+</head>
+<body th:attr="data-initial=${initial},data-default-group=${defaultGroup}">
+<header>
+  <div class="wrap top">
+    <a class="brand" href="/"><img src="/mark.svg" width="37" height="37" alt="">MCP<span>Here</span></a>
+    <nav aria-label="Разделы">
+      <button id="all" aria-current="page"><i data-icon="grid"></i>Каталог</button>
+      <button id="saved"><i data-icon="bookmark"></i>Сохранённые <span class="count" id="saved-count">0</span></button>
+    </nav>
+    <button id="connect" class="outline"><i data-icon="terminal"></i>Подключить MCP</button>
+  </div>
+</header>
+<main class="wrap">
+  <section id="browse">
+    <h1>Что вы хотите сделать?</h1>
+    <form id="filters" action="/" method="get" role="search">
+      <div class="search">
+        <i data-icon="search"></i>
+        <input type="search" name="q" id="search" maxlength="160" placeholder="Поиск по документам" aria-label="Задача, сервер или инструмент" autocomplete="off">
+        <button class="primary" type="submit">Найти <i data-icon="arrow"></i></button>
+      </div>
+      <div id="filter-row">
+        <label class="control"><input name="access" type="checkbox" value="read-only"><i data-icon="lock"></i>Только чтение</label>
+        <label class="control"><input name="verified" type="checkbox" value="true"><i data-icon="verified"></i>Проверенные</label>
+        <label class="select"><select name="client" aria-label="Клиент">
+          <option value="">Все клиенты</option><option value="vscode">VS Code</option>
+          <option value="desktop">Desktop</option><option value="unknown">Не указан</option>
+        </select><i data-icon="down"></i></label>
+        <label class="select"><select name="transport" aria-label="Транспорт">
+          <option value="">Все транспорты</option><option value="http">HTTP</option>
+          <option value="stdio">STDIO</option><option value="sse">SSE</option><option value="unknown">Не указан</option>
+        </select><i data-icon="down"></i></label>
+        <label class="select"><select name="auth" aria-label="Авторизация">
+          <option value="">Авторизация</option><option value="none">Без авторизации</option>
+          <option value="oauth">OAuth</option><option value="token">Токен</option><option value="unknown">Не указана</option>
+        </select><i data-icon="down"></i></label>
+        <label class="select"><select name="declaration" aria-label="Сведения из реестра">
+          <option value="">Данные реестра</option>
+          <option value="secret">Указан секрет</option><option value="required-secret">Секрет обязателен</option>
+          <option value="github">Есть GitHub</option><option value="package">Указан реестр пакета</option>
+        </select><i data-icon="down"></i></label>
+        <button type="button" class="link" id="clear-filters" hidden>Сбросить</button>
+      </div>
+    </form>
+  </section>
+  <div class="results-heading">
+    <h2><span id="heading" th:text="${grouped} ? 'Серверы' : 'Профили подключения'">Профили подключения</span><span class="count" id="total" th:text="${results.total()}"></span></h2>
+    <div id="view-switch" role="group" aria-label="Группировка результатов" hidden>
+      <button id="by-server" type="button">Серверы</button>
+      <button id="by-profile" type="button">Профили</button>
+    </div>
+    <a class="link" id="back-to-servers" hidden>← Все серверы</a>
+    <button id="export" class="link" hidden><i data-icon="download"></i>Скачать JSON</button>
+    <span class="demo" id="demo" hidden>Учебные данные</span>
+  </div>
+  <div id="results" class="grid" aria-live="polite">
+    <article th:each="m : ${results.matches()}" class="card">
+      <h3><a th:href="@{/servers/{id}(id=${m.serverId()})}" th:text="${m.title()}"></a></h3>
+      <p th:text="${m.description()}"></p>
+      <p th:text="${m.requires()}"></p>
+    </article>
+  </div>
+  <noscript>
+    <p>Для сравнения и сохранения включите JavaScript.</p>
+    <section th:if="${card != null}">
+      <div th:each="p : ${card.profiles()}">
+        <h3 th:text="${p.title()}"></h3>
+        <p th:text="${p.target()}"></p>
+        <p th:text="${p.tools()}"></p>
+      </div>
+    </section>
+  </noscript>
+  <button id="more" class="outline" hidden>Показать ещё</button>
+  <footer><span>MCPHere <span class="mono">0.1.0</span></span><span>Каталог не запускает сторонние серверы</span></footer>
+</main>
+<aside id="compare-bar" hidden>
+  <span id="selected"></span>
+  <button id="compare" class="primary">Сравнить</button>
+  <button id="clear" class="icon" aria-label="Снять выделение"><i data-icon="close"></i></button>
+</aside>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-top">
+    <h2 id="modal-title"></h2>
+    <button id="close" class="icon" aria-label="Закрыть"><i data-icon="close"></i></button>
+  </div>
+  <div id="panel"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
