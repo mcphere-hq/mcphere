@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Operators can [check Time in isolation](docs/VERIFY-TIME.md) and save a candidate for manual review without changing the catalog ([MCPH-22](docs/project/issues/MCPH-22.md)).
+
 ## 0.1.0 — 2026-12-31
 
 First public source release. See the [release notes](docs/releases/v0.1.0.md) for a quick start, limitations and upgrade guidance.
