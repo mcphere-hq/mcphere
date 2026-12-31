@@ -78,6 +78,10 @@ public final class Demo {
             if (!path.equals("/")) catalog.server(path.substring(9));
             file(x,"/templates/index.html","text/html"); return;
         }
+        if (path.equals("/favicon.ico") || path.equals("/apple-touch-icon.png")) {
+            file(x, "/static" + path, path.endsWith(".png") ? "image/png" : "image/x-icon");
+            return;
+        }
         if (Set.of("/app.js","/style.css","/mark.svg").contains(path)) {
             file(x,"/static" + path,path.endsWith("js") ? "text/javascript" : path.endsWith("css") ? "text/css" : "image/svg+xml");
             return;
@@ -111,7 +115,7 @@ public final class Demo {
         }
     }
     private static void send(HttpExchange x, int status, String mime, byte[] bytes) throws IOException {
-        x.getResponseHeaders().set("Content-Type",mime + "; charset=utf-8");
+        x.getResponseHeaders().set("Content-Type",mime.startsWith("image/") ? mime : mime + "; charset=utf-8");
         x.sendResponseHeaders(status,bytes.length);
         x.getResponseBody().write(bytes);
     }
