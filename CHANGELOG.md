@@ -5,6 +5,7 @@
 ### Added
 
 - Operators can [check Time in isolation](docs/VERIFY-TIME.md) and save a candidate for manual review without changing the catalog ([MCPH-22](docs/project/issues/MCPH-22.md)).
+- [Verify writes](docs/VERIFY-PROFILES.md) in disposable Filesystem, Git and Memory fixtures by checking the resulting state ([MCPH-23](docs/project/issues/MCPH-23.md)).
 
 ## 0.1.0 — 2026-12-31
 

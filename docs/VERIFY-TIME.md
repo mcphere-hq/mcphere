@@ -4,7 +4,7 @@ This opt-in operator command verifies one reviewed distribution outside the cata
 
 ## Prerequisites
 
-Use Python 3.9+ on macOS or Linux, a local Docker Unix socket and Codex CLI 0.180.0. Use the reviewed Linux arm64 image from [MCPH-12](project/issues/MCPH-12.md). The [shared runner](../scripts/verify_mcp.py) pins its local image ID and a canonical SHA-256 of the entire single-profile Registry revision. A different build requires independent review even if the package version matches. The image is not distributed with MCPHere.
+Use Python 3.9+ on macOS or Linux, a local Docker Unix socket and Codex CLI 0.180.0. Use the reviewed Linux arm64 image from [MCPH-12](project/issues/MCPH-12.md). The [shared runner](VERIFY-PROFILES.md) pins its local image ID and a canonical SHA-256 of the entire single-profile Registry revision. A different build requires independent review even if the package version matches. The image is not distributed with MCPHere.
 
 The inspected image uses Python 3.12.16, mcp-server-time 2026.12.25 and MCP SDK 2.4.1. Its entrypoint is `mcp-server-time --local-timezone=UTC`. On another host, review the package digest and dependencies, reproduce the manual checks in MCPH-12 and approve the new image ID in code. Never use a mutable tag as the approval.
 
