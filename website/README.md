@@ -46,7 +46,7 @@ The [verify workflow](../.github/workflows/ci.yml) tests the subpath first and t
 
 ### Publish and verify
 
-- For one approved revision, set `PAGES_RELEASE` to the complete `commit:digest` from the CI summary. Run **verify** manually on main. A changed revision or digest skips packaging. Confirm that the deploy job actually succeeded, then remove the variable.
+- For one approved revision, set `PAGES_RELEASE` to the complete `commit:digest` from the CI summary. Run **MCPHere OSS checks and documentation deployment** manually on main. The run title indicates the intended action. Only a successful deploy job confirms publication. A changed revision or digest skips packaging. Confirm that the deploy job actually succeeded, then remove the variable.
 - Only with explicit approval for ongoing deployment, set `PAGES_RELEASE` to `automatic`. Each successful main push or manual main run then qualifies. Remove the variable to disable future releases and cancel any pending deploys separately.
 - Check the deployed homepage checksum and HTTP responses in the run log. Verify both languages, deep links, search and mobile navigation anonymously. Record the revision, digest and result in the issue.
 - On failure, disable further releases. For a first deployment, unpublish the site if necessary. Otherwise restore the reviewed source through a revert on main, verify it and authorize its new release identifier. Re-running an obsolete revision cannot bypass the main check.

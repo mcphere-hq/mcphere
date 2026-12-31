@@ -1,4 +1,12 @@
-name: verify
+name: MCPHere OSS checks and documentation deployment
+run-name: >-
+  ${{ github.event_name == 'workflow_dispatch' &&
+      (github.ref == 'refs/heads/main' &&
+       (vars.PAGES_RELEASE == 'automatic' || startsWith(vars.PAGES_RELEASE, format('{0}:', github.sha))) &&
+       'Verify OSS and publish approved documentation to docs.mcphere.ru' ||
+       'Verify OSS and build documentation without deployment') ||
+      github.event.pull_request.title || github.event.head_commit.message || 'Verify MCPHere OSS' }}
+  · ${{ github.ref_name }}
 on:
   push:
   pull_request:
