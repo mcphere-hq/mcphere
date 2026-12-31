@@ -1,0 +1,56 @@
+[
+  {
+    "environment": "lab",
+    "revision": {
+      "source": "LOCAL",
+      "name": "local/team-wiki",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "updatedAt": "2026-12-30T12:00:00Z",
+      "profiles": [
+        {
+          "id": "L-wiki-v1",
+          "title": "База знаний",
+          "description": "Поиск по базе знаний команды. Пример для локального импорта.",
+          "category": "docs",
+          "transport": "HTTP",
+          "target": "https://wiki.example.invalid/mcp",
+          "auth": "NONE",
+          "client": "vscode",
+          "clientVersion": "1.0",
+          "tools": {
+            "find_articles": "READ"
+          },
+          "requires": [
+            "wiki.read"
+          ],
+          "evidence": "TESTED",
+          "reference": "https://wiki.example.invalid/guide",
+          "checkedAt": "2026-12-30",
+          "validUntil": "2036-12-30"
+        }
+      ]
+    },
+    "tested": {
+      "id": "L-wiki-v1",
+      "title": "База знаний",
+      "description": "Поиск по базе знаний команды. Пример для локального импорта.",
+      "category": "docs",
+      "transport": "HTTP",
+      "target": "https://wiki.example.invalid/mcp",
+      "auth": "NONE",
+      "client": "vscode",
+      "clientVersion": "1.0",
+      "tools": {
+        "find_articles": "READ"
+      },
+      "requires": [
+        "wiki.read"
+      ],
+      "evidence": "TESTED",
+      "reference": "https://review.example.invalid/checks/1",
+      "checkedAt": "2026-12-30",
+      "validUntil": "2030-12-30"
+    }
+  }
+]

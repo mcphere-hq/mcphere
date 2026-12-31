@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Exercise the same HTTP contracts in the loopback demo and the Spring Boot application."""
+import argparse
+import json
+import re
+import subprocess
+from pathlib import Path
+from urllib import error, parse, request
+
+ROOT = Path(__file__).resolve().parents[1]
+args = argparse.ArgumentParser()
+source = args.add_mutually_exclusive_group(required=True)
+source.add_argument("--demo", action="store_true")
+source.add_argument("--url")
+options = args.parse_args()
+client = request.build_opener(request.ProxyHandler({}))
+base = (options.url or "").rstrip("/")
+protocol = None
+n = 0
+
+
+def check(ok, label):
+    global n
+    if not ok:
+        raise AssertionError(label)
+    n += 1
+    print(f"ok {n} - {label}")
+
+
+def call(path, body=None, expected=200, origin=None):
+    headers = {"Accept": "application/json, text/event-stream" if path == "/mcp" else "*/*"}
+    if origin:
+        headers["Origin"] = origin
+    if protocol and path == "/mcp":
+        headers["MCP-Protocol-Version"] = protocol
+    if body is not None:
+        headers["Content-Type"] = "application/json"
+    req = request.Request(base + path, json.dumps(body).encode() if body is not None else None, headers)
+    try:
+        response = client.open(req, timeout=12)
+    except error.HTTPError as ex:
+        response = ex
+    with response:
+        payload = response.read().decode()
+        if response.status != expected:
+            raise AssertionError(f"{path}: HTTP {response.status}, wanted {expected}")
+        if expected != 200:
+            return response.status
+        if response.headers.get_content_type() == "text/html":
+            return payload
+        if response.headers.get_content_type() == "text/event-stream":
+            payload = next(line[5:].strip() for line in payload.splitlines()
+                           if line.startswith("data:") and line[5:].strip().startswith("{"))
+        return json.loads(payload)
+
+
+def rpc(method, params=None):
+    result = call("/mcp", {"jsonrpc":"2.0", "id":n + 1, "method":method, "params":params or {}})
+    if "error" in result:
+        raise AssertionError(result["error"])
+    return result["result"]
+
+
+def tool(name, **kwargs):
+    response = rpc("tools/call", {"name":name, "arguments":kwargs})
+    if response.get("isError"):
+        raise AssertionError(f"{name} returned isError")
+    data = response.get("structuredContent")
+    if data is None:
+        data = json.loads(response["content"][0]["text"])
+    if isinstance(data, str):
+        data = json.loads(data)
+    return data
+
+
+def run():
+    global protocol
+    check(call("/actuator/health")["status"] == "UP","health")
+    check("Что вы хотите сделать?" in call("/"),"web page")
+    query = "поиск по документам"
+    def search(**kwargs):
+        return call("/api/v1/servers?" + parse.urlencode(kwargs))["matches"]
+    both = search(q=query)
+    check([m["profileId"] for m in both] == ["A","B"],"unfiltered profiles")
+    only = search(q=query,access="read-only")
+    check([m["profileId"] for m in only] == ["A"],"strict search")
+    check(only[0]["reason"]=="READ_ONLY_MATCH","read-only reason")
+    check(not search(q="почта",access="read-only"),"no false positive when scope unknown")
+    check(not search(q="document",transport="stdio"),"no filter fallback")
+    check(search(q="search_documents",verified="true")==both,"exact tool search")
+    check(call("/api/v1/servers?access=bad",expected=400)==400,"invalid filter")
+    check(call("/api/v1/servers?access=write&access=read-only",expected=400)==400,"duplicate filter")
+    check(call("/?access=write&access=read-only", expected=400)==400, "duplicate web filter")
+    check(call("/api/v1/compare?profiles=A&profiles=B", expected=400)==400, "duplicate profiles")
+    check(call("/api/v1/profiles/A/setup?client=vscode&client=vscode", expected=400)==400, "duplicate client")
+    check(call("/api/v1/profiles/MISSING/setup?client=vscode",expected=404)==404,"missing profile")
+    check(call("/api/v1/compare?profiles=A,A",expected=400)==400,"invalid comparison")
+    card=call("/api/v1/servers/"+only[0]["serverId"])
+    check(len(card["profiles"])==2,"card")
+    grouped=call("/api/v1/servers?group=server&q=document")
+    server=only[0]["serverId"]
+    check(grouped["total"]==1 and grouped["profileCounts"]=={server:2},"one server for two profiles")
+    check(search(serverId=server,access="read-only")==only,"drill down preserves access")
+    check(call("/api/v1/servers?group=bad",expected=400)==400,"unknown grouping")
+    pair=call("/api/v1/compare?profiles=A,B")
+    check(pair["additionalPermissions"]["B"]==["documents.write"],"additional permission")
+    preview=call("/api/v1/profiles/A/setup?client=vscode")
+    check(preview["mode"]=="PREVIEW" and "example.invalid" in str(preview["configuration"]),"sample preview")
+    check(not call("/api/v1/profiles/B/setup?client=vscode")["configuration"],"manual OAuth")
+    check(call("/mcp",{"jsonrpc":"2.0","id":9,"method":"tools/list"},expected=403,
+               origin="https://other.invalid")==403,"Origin rejection")
+    init = rpc("initialize",{"protocolVersion":"2025-11-25","capabilities":{},
+                             "clientInfo":{"name":"mcphere-test","version":"1.0"}})
+    protocol=init["protocolVersion"]
+    check("tools" in init["capabilities"],"MCP initialization")
+    call("/mcp",{"jsonrpc":"2.0","method":"notifications/initialized"},expected=202)
+    tools=rpc("tools/list")["tools"]
+    check({t["name"] for t in tools}=={"search_servers","get_server","compare_profiles","get_setup"},
+          "only four tools")
+    check(all(t.get("annotations",{}).get("readOnlyHint") for t in tools),"read-only hints")
+    check(tool("search_servers",q=query,access="read-only")["matches"]==only,"MCP search equals REST")
+    check(tool("search_servers",q="document",group="server")==grouped,"MCP groups equal REST")
+    check(tool("search_servers",serverId=server,profileId="A")["matches"]==only,"MCP exact profile")
+    check(tool("get_server",id=card["serverId"])["profiles"]==card["profiles"],"MCP card equals REST")
+    check(tool("compare_profiles",profiles="A,B")["additionalPermissions"]==pair["additionalPermissions"],
+          "MCP comparison equals REST")
+    check(tool("get_setup",id="A",client="vscode")["configuration"]==preview["configuration"],
+          "MCP setup equals REST")
+    print(f"{n} checks passed")
+
+
+if __name__ == "__main__":
+    process = None
+    try:
+        if options.demo:
+            process = subprocess.Popen(["java","-jar",str(ROOT / "dist/mcphere-demo.jar"),"0"],
+                                       stdout=subprocess.PIPE,text=True)
+            for _ in range(10):
+                line = process.stdout.readline()
+                match = re.search(r"http://127\.0\.0\.1:\d+",line)
+                if match:
+                    base=match[0]
+                    break
+            if not base:
+                raise RuntimeError("Demo failed to start")
+        run()
+    finally:
+        if process is not None:
+            process.terminate()
+            process.wait(timeout=10)
