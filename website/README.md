@@ -33,3 +33,20 @@ The local prototype includes a bilingual landing page, an interactive example an
 | 5. Acceptance | Record the deployed revision and public checks on [issue 16](https://github.com/mcphere-hq/mcphere/issues/16) | Check HTTPS, both languages, direct topic links and search without signing in. Withdraw a failed first deployment or restore the last verified artifact. |
 
 A hosted catalog and a remote MCP endpoint are outside this documentation task.
+
+## Pages deployment
+
+The [verify workflow](../.github/workflows/ci.yml) tests the subpath first and the root last. Only the tested root output in `website/.generated/.vitepress/dist` qualifies for deployment. Pull requests run checks only. The deploy job requires both CI jobs to pass, a current main revision, the github-pages environment, the documentation host and HTTPS enforcement.
+
+### Review a candidate
+
+1. Build the root site as above. Run `node --test scripts/check-pages.test.mjs` and `node scripts/check-pages.mjs` from this directory. The latter prints a SHA-256 digest of the sorted file paths and their content hashes. Inspect the pages, search results and third-party notices. Generated URLs and search index checks cannot assess the meaning of the text.
+2. Keep the repository Actions variable `PAGES_RELEASE` unset for a verification-only run. The docs job summary shows the CI commit and site digest as one release identifier. Preview the intended revision and obtain approval for the specific build before publishing.
+3. Confirm the Pages source is GitHub Actions and the github-pages environment accepts only main. After separate approval, configure the documentation domain, validate DNS and enable HTTPS. Keep the application domain independent.
+
+### Publish and verify
+
+- For one approved revision, set `PAGES_RELEASE` to the complete `commit:digest` from the CI summary. Run **verify** manually on main. A changed revision or digest skips packaging. Confirm that the deploy job actually succeeded, then remove the variable.
+- Only with explicit approval for ongoing deployment, set `PAGES_RELEASE` to `automatic`. Each successful main push or manual main run then qualifies. Remove the variable to disable future releases and cancel any pending deploys separately.
+- Check the deployed homepage checksum and HTTP responses in the run log. Verify both languages, deep links, search and mobile navigation anonymously. Record the revision, digest and result in the issue.
+- On failure, disable further releases. For a first deployment, unpublish the site if necessary. Otherwise restore the reviewed source through a revert on main, verify it and authorize its new release identifier. Re-running an obsolete revision cannot bypass the main check.

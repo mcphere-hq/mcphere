@@ -129,13 +129,17 @@ MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during 
 - [ ] Record PostgreSQL query plans and memory use for empty and narrow searches.
 - [ ] Compare offset pagination with a cursor bound to filters and visibility scope.
 - [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.4.0,"enhancement,search,database,P2",https://github.com/mcphere-hq/mcphere/issues/15
-MCPH-18,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
+MCPH-18,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
 
 ## Acceptance criteria
 
 - [ ] Verify installation, search and MCP connection instructions in English and Russian.
-- [ ] Build the portal at the root and a subpath. Check links, search, language switching and mobile layout.
-- [ ] Review the page list and search index. Show a preview and obtain separate publication approval.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
+- [x] Build the portal at the root and a subpath. Check links, search, language switching and mobile layout.
+- [ ] Review the page list and search index. Show a preview and obtain separate publication approval.
+
+## Progress on 2026-12-31
+
+[CI on 3313830](https://github.com/mcphere-hq/mcphere/actions/runs/52972112091) passed both portal builds and browser checks. The owner accepted the bilingual landing page design. Local checks verified the Pages file list and search routes. Domain configuration, review of distribution notices and publication approval remain open. No site has been deployed.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
 MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
 
 ## Acceptance criteria
