@@ -2,8 +2,13 @@
 
 ## Unreleased
 
+## 0.1.0 — 2026-12-31
+
+First public source release. See the [release notes](docs/releases/v0.1.0.md) for a quick start, limitations and upgrade guidance.
+
 ### Added
 
+- Add a local catalog with profile comparison, read-only filtering, setup previews and [four MCP tools](docs/MCP-SERVER.md).
 - Group search results by server after applying filters. Show the number of matching profiles and keep filters when browsing versions in the [web catalog](docs/en/common/search.md), REST and MCP ([MCPH-09](docs/project/issues/MCPH-09.md)).
 - Show publisher declarations for connection inputs, GitHub repositories and package registries. Operators can download an unverified review draft for an exact [Registry profile](docs/API.md) ([MCPH-10](docs/project/issues/MCPH-10.md)).
 - Add Maven Wrapper for Maven 3.9.9 and enforce Java style with [Checkstyle](docs/development/java-code-style.md).
@@ -16,30 +21,16 @@
 
 ### Fixed
 
+- Register tools for stateless Spring AI sessions and support SHA-256 repositories in the [CI checkout](.github/workflows/ci.yml).
 - Preserve HTTP and SSE profiles when both transports share the same Registry URL.
 - Reject repeated query parameters consistently in the web catalog and REST API.
 
 ### Tests
 
+- Verify Flyway migrations, PostgreSQL and data persistence across a Compose restart on a [clean installation](docs/project/issues/MCPH-01.md).
 - Check that the web, REST and MCP adapters use the shared query layer in [architecture tests](src/test/java/ru/mcphere/ArchitectureTest.java).
 - Verify Registry recovery, permission evidence and grouped search. [Integration checks](docs/project/issues/MCPH-19.md) cover PostgreSQL, Compose restart and both documentation builds.
 
 ### Documentation
 
 - Add [English](README.md) and [Russian](README.ru.md) entry points, a [local documentation preview](website/README.md), [contribution guidelines](CONTRIBUTING.md), [security reporting instructions](SECURITY.md) and an [architecture decision register](docs/development/adr/README.md).
-
-## 0.1.0 — 2026-12-31
-
-Engineering baseline only. No public release was published.
-
-### Added
-
-- Add a local catalog with profile comparison, read-only filtering, setup previews and [four MCP tools](docs/MCP-SERVER.md).
-
-### Fixed
-
-- Register tools for stateless Spring AI sessions and support SHA-256 repositories in the [CI checkout](.github/workflows/ci.yml).
-
-### Tests
-
-- Verify Flyway migrations, PostgreSQL and data persistence across a Compose restart on a [clean installation](docs/project/issues/MCPH-01.md).
