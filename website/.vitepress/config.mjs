@@ -1,3 +1,4 @@
+import { social } from '../scripts/social.mjs'
 import { defineConfig } from 'vitepress'
 import { guides, route } from '../scripts/guides.mjs'
 
@@ -23,6 +24,7 @@ const base = process.env.DOCS_BASE || '/'
 export default defineConfig({
   title: 'MCPHere',
   base,
+  transformPageData: social,
   head: [
     ['link', { rel: 'icon', href: base + 'favicon.ico', sizes: '16x16 32x32 48x48' }],
     ['link', { rel: 'icon', href: base + 'mark.svg', type: 'image/svg+xml', sizes: 'any' }],

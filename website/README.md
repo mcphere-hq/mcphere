@@ -50,3 +50,7 @@ The [verify workflow](../.github/workflows/ci.yml) tests the subpath first and t
 - Only with explicit approval for ongoing deployment, set `PAGES_RELEASE` to `automatic`. Each successful main push or manual main run then qualifies. Remove the variable to disable future releases and cancel any pending deploys separately.
 - Check the deployed homepage checksum and HTTP responses in the run log. Verify both languages, deep links, search and mobile navigation anonymously. Record the revision, digest and result in the issue.
 - On failure, disable further releases. For a first deployment, unpublish the site if necessary. Otherwise restore the reviewed source through a revert on main, verify it and authorize its new release identifier. Re-running an obsolete revision cannot bypass the main check.
+
+## Social previews
+
+The root and /en/ use the English card. Russian pages use the Russian card. Run `node scripts/render-cards.mjs` to regenerate the approved PNGs after a branding change. Inspect both before committing. After each build, `npm test` checks initial HTML with JavaScript disabled, canonical production URLs and decoded image sizes.

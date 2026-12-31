@@ -1,3 +1,4 @@
+import { testSocial } from './test-social.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { start } from './preview.mjs'
@@ -8,6 +9,7 @@ const url = 'http://127.0.0.1:' + server.httpServer.address().port + (process.en
 let browser
 try {
   browser = await chromium.launch()
+  await testSocial(browser, url)
   const failures = []
   for (const width of [1440, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 850 } })

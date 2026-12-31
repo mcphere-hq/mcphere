@@ -47,6 +47,11 @@ for (const lang of ['ru', 'en']) {
 add('/', landing('en', '../'))
 await rm(out, { recursive: true, force: true })
 await mkdir(out + '/public', { recursive: true })
+for (const card of ['docs-en.png', 'docs-ru.png']) {
+  const source = resolve('cards', card)
+  if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
+  await copyFile(source, out + '/public/' + card)
+}
 for (const icon of ['mark.svg', 'favicon.ico', 'apple-touch-icon.png']) {
   const source = resolve('../src/main/resources/static', icon)
   if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)

@@ -12,7 +12,7 @@ const routes = ['/', ...locales.flatMap(lang => [
   '/' + lang + '/', route(lang), ...topics.map(topic => route(lang, topic))
 ])]
 const expected = new Set(['mark.svg', 'favicon.ico', 'apple-touch-icon.png',
-  '404.html', 'hashmap.json', 'vp-icons.css',
+  'docs-en.png', 'docs-ru.png', '404.html', 'hashmap.json', 'vp-icons.css',
   ...routes.map(path => path.slice(1) + 'index.html')])
 const digest = createHash('sha256')
 const indexes = new Set(['root', ...locales])
