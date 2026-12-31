@@ -1,0 +1,159 @@
+﻿Key,Repository,Priority,Edition,Status,Title,Body,Milestone,Labels
+MCPH-01,mcphere-hq/mcphere,P0,Core,Done,[MCPH-01] Verify the Spring Boot build on a clean machine,"Verify that the standard distribution runs independently of the standalone demo.
+
+## Acceptance criteria
+
+- [x] Run mvn verify with Testcontainers and PostgreSQL.
+- [x] Start Compose from a clean directory and restart it with the same volume.
+- [x] Run all 24 HTTP checks against Spring Boot and link the CI run.
+
+**Done** · GitHub Actions passed the build, HTTP checks and Compose restart.",v0.1.0,"testing,database,P0"
+MCPH-02,mcphere-hq/mcphere,P0,Core,Done,[MCPH-02] Verify MCP Registry synchronization,"Test the actual response format and recovery after an interrupted sync.
+
+## Acceptance criteria
+
+- [x] Save a sanitized page and test two pages with an opaque cursor.
+- [x] Cover replay, HTTP 429, schema errors, timestamp conflicts and deletions.
+- [x] Check that interrupted scans preserve the global watermark and stale pages cannot restore deleted profiles.
+
+**Done** · GitHub Actions passed on 2026-12-31. Verification covered PostgreSQL 17 and an HTTP test server. A full Registry scan remains a separate task.",v0.2.0,"testing,registry,database,P0"
+MCPH-03,mcphere-hq/mcphere,P1,Core,Todo,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
+
+## Acceptance criteria
+
+- [ ] Document the permission matrix and enforce it on the server.
+- [ ] Prevent readers from modifying profiles or sources, including by direct ID.
+- [ ] Record the author and reason for each change. Test allowed and denied operations.",v0.2.0,"feature,security,api,P1"
+MCPH-04,mcphere-hq/mcphere,P0,Core,Done,[MCPH-04] Bind permission evidence to the exact distribution,"Distinguish verified profiles from ordinary Registry entries.
+
+## Acceptance criteria
+
+- [x] Bind evidence to the version, distribution, client, environment and expiration date.
+- [x] Check that the web UI, REST and MCP reach the same decision for a real entry.
+- [x] Invalidate evidence when the address, package, permissions or tools change. Exclude unknown permissions from read-only results.
+
+**Done** · GitHub Actions passed on 2026-12-31. Verification covered a real entry with unknown permissions and a synthetic positive case. Release requires independent evidence for a real distribution.",v0.2.0,"feature,security,registry,P0"
+MCPH-05,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
+
+## Acceptance criteria
+
+- [ ] Label 30 positive queries and a separate negative set before testing.
+- [ ] Return an acceptable profile in the top three for at least 24 of 30 queries. Allow no false permission confirmations in negative cases.
+- [ ] Record the dataset version and all misses in the report.",v0.4.0,"testing,search,P1"
+MCPH-07,mcphere-hq/mcphere,P0,Core,In Progress,[MCPH-07] Prepare the core repository for public access,"Define the distribution terms and publication scope before changing visibility.
+
+## Acceptance criteria
+
+- [x] Record the owner's choice of Apache-2.0 for the OSS core source code.
+- [x] Inventory runtime dependencies, documentation packages and the local container.
+- [ ] Obtain approval for the release contents and resolve applicable third-party notices.
+- [ ] Review files and history for secrets, data rights and material unsuitable for publication.
+- [ ] Request separate approval for the visibility change after review. This task does not publish code.
+
+## Local verification on 2026-12-31
+
+The application JAR, demo JAR and container image include the official Apache-2.0 text. The application bundles 94 dependency JARs. Review third-party distribution terms and notices before release, including the Logback license options. This inventory does not cover the container base layers or documentation dependencies.
+
+## Dependency inventory on 2026-12-31
+
+The runtime and container share 94 identical dependency JARs. The documentation lockfile lists 175 dependencies. The local Linux arm64 image includes 140 OS packages and legal files for 49 Java modules. Before distributing built artifacts, review missing attribution texts, Logback license options, tokenizer data, bundled portal assets and container source obligations. The source candidate excludes these compiled artifacts.",v1.0.0,"documentation,security,P0"
+MCPH-09,mcphere-hq/mcphere,P1,Core,Done,[MCPH-09] Group search results by server,"Keep every matching version and profile accessible.
+
+## Acceptance criteria
+
+- [x] Apply filters before grouping. Show the best profile and match count.
+- [x] Preserve filters when navigating to versions and check access beyond the first 50 profiles.
+- [x] Compare web, REST and MCP results. Check for duplicate servers across pages on a fixed sample of 100 servers.
+
+**Done** · GitHub Actions passed on 2026-12-31.",v0.4.0,"enhancement,search,api,web,P1"
+MCPH-10,mcphere-hq/mcphere,P1,Core,Done,[MCPH-10] Show connection requirements from the Registry,"Distinguish publisher claims from verified permissions.
+
+## Acceptance criteria
+
+- [x] Show the package registry type, GitHub repository name and required input indicators without storing secrets.
+- [x] Check filters and comparisons across 100 servers. Exclude unknown permissions from read-only results.
+- [x] Test downloading a draft for a specific revision and rejecting its use without independent verification.
+
+**Done** · GitHub Actions passed on 2026-12-31.",v0.2.0,"feature,registry,web,P1"
+MCPH-11,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-11] Extract tool and permission claims from GitHub,"Use only approved public repositories. Treat README statements as leads for operator review.
+
+## Acceptance criteria
+
+- [ ] Match the server and version to a repository and exact revision. Record the stable ID, ETag, archive status and release association.
+- [ ] Extract only explicit tool, authentication and permission claims. Link each claim to the source lines at that revision.
+- [ ] Check that a README alone cannot verify permissions. Test changed sources and unavailable repositories.
+- [ ] Never execute repository code or publish README contents or secrets.",v0.3.0,"feature,registry,security,P1"
+MCPH-12,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-12] Independently verify one real distribution,"Use the evidence mechanism from MCPH-04 with an independently reproducible test record.
+
+## Acceptance criteria
+
+- [ ] Record version, transport, client, environment, actions, required permissions and expiry.
+- [ ] Compare decisions for the same profile in the web UI, REST and MCP.
+- [ ] Repeat after changing the distribution and after expiration. Confirm that verification no longer applies.",v0.2.0,"testing,registry,security,P1"
+MCPH-13,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
+
+## Acceptance criteria
+
+- [ ] Connect to a local catalog with sample data and list all four tools.
+- [ ] Find profile A without write access, compare A and B, retrieve details and preview setup.
+- [ ] Confirm that read-only searches exclude profiles with unknown permissions. Save a sanitized test record.",v0.4.0,"testing,mcp,P1"
+MCPH-14,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
+
+## Acceptance criteria
+
+- [ ] Send the expected revision from the profile page with each setup request.
+- [ ] On mismatch, ask the user to refresh and withhold the configuration.
+- [ ] Test matching revisions, updates and withdrawals between requests.",v0.4.0,"bug,api,web,security,P1"
+MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
+
+## Acceptance criteria
+
+- [ ] Record page, version, profile and rejection counts, elapsed time and the final checkpoint.
+- [ ] Test resumption after interruption, duplicate-free replay, deletion and a subsequent incremental scan.
+- [ ] Verify diagnostics for incompatible pages without logging sensitive data.",v0.2.0,"testing,registry,database,P1"
+MCPH-16,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
+
+## Acceptance criteria
+
+- [ ] Compare methods on a fixed dataset and reserve a separate set for final evaluation.
+- [ ] Measure empty results, top-three hits, p95 latency and rows read.
+- [ ] Ensure every search method preserves access filters.",v0.4.0,"enhancement,search,P2"
+MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
+
+## Acceptance criteria
+
+- [ ] Record PostgreSQL query plans and memory use for empty and narrow searches.
+- [ ] Compare offset pagination with a cursor bound to filters and visibility scope.
+- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.4.0,"enhancement,search,database,P2"
+MCPH-18,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
+
+## Acceptance criteria
+
+- [ ] Verify installation, search and MCP connection instructions in English and Russian.
+- [ ] Build the portal at the root and a subpath. Check links, search, language switching and mobile layout.
+- [ ] Review the page list and search index. Show a preview and obtain separate publication approval.",v1.0.0,"documentation,web,P1"
+MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
+
+## Acceptance criteria
+
+- [x] Separate commits by task and inspect the contents of each commit.
+- [x] Check Maven, PostgreSQL, Compose restart and both documentation builds on the exact main revision.
+- [x] Attach CI results and update the status of each verified task.
+
+## Local verification on 2026-12-31
+
+A clean working copy passed the following checks before commit.
+
+- Java 21 core checks (45), JavaScript syntax and demo HTTP checks (32).
+- Maven verification with PostgreSQL 17 in Testcontainers. Surefire ran 9 tests and Failsafe ran 7, with no failures, errors or skips.
+- Docker Compose on an empty database. All 32 HTTP checks passed before and after restart. The database identity, 6 visible profiles, 11 catalog events and earliest event timestamp stayed unchanged.
+- Documentation builds at / and /mcphere/ with Chromium checks in English and Russian at desktop and mobile widths.
+
+**Done** · GitHub Actions passed both verify and docs, including PostgreSQL, Compose restart and both portal builds. MCPH-02, MCPH-04, MCPH-09 and MCPH-10 passed integration.",v0.2.0,"testing,database,web,P0"
+MCPH-20,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-20] Prepare the first public OSS release,"After MCPH-07, complete acceptance testing for a specific version and obtain publication approval.
+
+## Acceptance criteria
+
+- [ ] Check the version, changelog, license, upgrade guide and known limitations.
+- [ ] Verify the web UI, REST, MCP, import, export and persistence on a clean installation.
+- [ ] Prepare artifacts and checksums. Obtain separate approval for tagging, releasing and publishing documentation.",v1.0.0,"testing,documentation,P2"

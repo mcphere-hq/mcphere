@@ -1,0 +1,15 @@
+{
+  "name": "mcphere-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/prepare.mjs && vitepress build .generated",
+    "preview": "node scripts/preview.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1",
+    "vite": "5.4.21",
+    "vitepress": "1.6.4"
+  }
+}
