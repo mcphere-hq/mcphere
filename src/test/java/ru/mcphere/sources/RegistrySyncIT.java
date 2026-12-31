@@ -75,8 +75,12 @@ class RegistrySyncIT {
         var ds = db.getDataSource();
         Flyway.configure().dataSource(ds).target("1").load().migrate();
         db.update("UPDATE registry_checkpoint SET started_at=now(),page_cursor='old'");
+        assertEquals(1, Flyway.configure().dataSource(ds).target("2").load().migrate().migrationsExecuted);
+        assertEquals("old", position());
         var flyway = Flyway.configure().dataSource(ds).load();
         assertEquals(1,flyway.migrate().migrationsExecuted);
+        assertEquals(0, count("evidence_review"));
+        assertEquals(0, count("review_event"));
         flyway.validate();
         assertEquals(0,flyway.migrate().migrationsExecuted);
         assertEquals("old",position());
