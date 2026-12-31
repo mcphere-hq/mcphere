@@ -27,8 +27,12 @@ public final class ProfileResolver {
         observations = Map.copyOf(index);
     }
 
+    public boolean hasFileObservation(Entry entry) {
+        return observations.containsKey(entry.revision());
+    }
+
     public Assessment assess(Entry entry) {
-        Profile observed = observations.get(entry);
+        Profile observed = observations.getOrDefault(entry.revision(), entry.approved());
         Profile p = observed == null ? entry.profile() : observed;
         var today = LocalDate.now(clock);
         boolean fresh = !p.checkedAt().isAfter(today) && p.validUntil() != null && !today.isAfter(p.validUntil());

@@ -3,6 +3,8 @@ package ru.mcphere.catalog.internal;
 import java.sql.Timestamp;
 import java.util.*;
 import java.util.function.Consumer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.stereotype.Repository;
@@ -13,9 +15,17 @@ import ru.mcphere.catalog.Release.*;
 
 @Repository
 public class PostgresCatalog implements CatalogStore, CatalogImport {
+    private final String environment;
     private final JdbcTemplate db;
     private final ObjectMapper json;
-    public PostgresCatalog(JdbcTemplate db, ObjectMapper json) { this.db = db; this.json = json; }
+    public PostgresCatalog(JdbcTemplate db, ObjectMapper json) { this(db, json, ""); }
+
+    @Autowired
+    public PostgresCatalog(JdbcTemplate db, ObjectMapper json, @Value("${mcphere.environment:}") String environment) {
+        this.db = db;
+        this.json = json;
+        this.environment = environment;
+    }
 
     @Override @Transactional
     public int apply(List<Release> batch) {
@@ -65,7 +75,15 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
     public void visit(Selection selection, Consumer<Entry> consumer) {
         if (selection.sources().isEmpty()) return;
         var bind = new ArrayList<Object>();
-        var sql = new StringBuilder("SELECT * FROM visible_profile WHERE source IN (");
+        var sql = new StringBuilder("""
+                SELECT v.*, a.tested FROM visible_profile v
+                LEFT JOIN (
+                    SELECT profile_id AS reviewed_id, revision_at, candidate->'tested' AS tested
+                    FROM evidence_review WHERE environment=? AND state='ACTIVE'
+                ) a ON a.reviewed_id=v.profile_id AND a.revision_at=v.updated_at
+                WHERE source IN (
+                """);
+        bind.add(environment);
         sql.append(placeholders(selection.sources().size())).append(")");
         selection.sources().forEach(s -> bind.add(s.name()));
         if (selection.server() != null) {
@@ -89,7 +107,8 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
         }, (RowCallbackHandler) rs -> consumer.accept(new Entry(rs.getObject("server_id",UUID.class),
                 Source.valueOf(rs.getString("source")),rs.getString("name"),rs.getString("version"),
                 rs.getTimestamp("updated_at").toInstant(), Status.valueOf(rs.getString("status")),
-                json.readValue(rs.getString("payload"), Profile.class))));
+                json.readValue(rs.getString("payload"), Profile.class),
+                rs.getString("tested") == null ? null : json.readValue(rs.getString("tested"), Profile.class))));
     }
 
     private static String placeholders(int n) { return String.join(",",Collections.nCopies(n,"?")); }

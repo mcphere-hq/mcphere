@@ -40,6 +40,7 @@ management:
 mcphere:
   samples: ${MCPHERE_SAMPLES:false}
   public-only: ${MCPHERE_PUBLIC_ONLY:false}
+  review-accounts: ${MCPHERE_REVIEW_ACCOUNTS:}
   verification-file: ${MCPHERE_VERIFICATION_FILE:}
   environment: ${MCPHERE_ENVIRONMENT:}
   import-file: ${MCPHERE_IMPORT_FILE:}

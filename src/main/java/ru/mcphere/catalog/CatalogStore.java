@@ -7,7 +7,16 @@ import static ru.mcphere.catalog.Release.*;
 
 public interface CatalogStore {
     record Entry(UUID serverId, Source source, String name, String version, Instant updatedAt,
-                 Status status, Profile profile) {
+                 Status status, Profile profile, Profile approved) {
+        public Entry(UUID serverId, Source source, String name, String version, Instant updatedAt,
+                     Status status, Profile profile) {
+            this(serverId, source, name, version, updatedAt, status, profile, null);
+        }
+
+        public Entry revision() {
+            return approved == null ? this : new Entry(serverId, source, name, version, updatedAt, status, profile);
+        }
+
         public static Entry of(Release r, Profile p) {
             return new Entry(r.serverId(), r.source(), r.name(), r.version(), r.updatedAt(), r.status(), p);
         }
