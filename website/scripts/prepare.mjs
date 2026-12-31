@@ -13,6 +13,20 @@ function add(path, text) {
   if (pages.has(path)) throw new Error('Duplicate route ' + path)
   pages.set(path, text)
 }
+function landing(lang, prefix) {
+  const title = lang === 'ru' ? 'Документация' : 'Documentation'
+  return `---
+layout: page
+sidebar: false
+title: ${title}
+---
+<script setup>
+import Portal from '${prefix}.vitepress/Portal.vue'
+</script>
+
+<Portal lang="${lang}" />
+`
+}
 for (const lang of ['ru', 'en']) {
   const links = []
   for (const guide of guides) {
@@ -28,9 +42,9 @@ for (const lang of ['ru', 'en']) {
   const intro = lang === 'ru' ? 'Начните с локальной установки и выберите профиль без права записи.' :
     'Start locally and find a connection profile without write access.'
   add(route(lang), '# ' + heading + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
-  add('/' + lang + '/', '# MCPHere OSS\n\n[' + heading + '](' + route(lang) + ')\n')
+  add('/' + lang + '/', landing(lang, '../../'))
 }
-add('/', '# MCPHere OSS\n\n[English](' + route('en') + ') · [Русский](' + route('ru') + ')\n')
+add('/', landing('en', '../'))
 await rm(out, { recursive: true, force: true })
 for (const [path, content] of pages) {
   await mkdir(out + path, { recursive: true })

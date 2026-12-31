@@ -14,7 +14,28 @@ try {
     page.setDefaultTimeout(5000)
     page.on('pageerror', e => failures.push(e.message))
     page.on('response', r => { if (r.status() >= 400) failures.push(r.url()) })
+    await page.goto(url)
+    await page.locator('.portal a[lang="ru"]').click()
+    await page.waitForURL(url + 'ru/')
     for (const lang of ['ru', 'en']) {
+      const landing = url + lang + '/'
+      await page.goto(landing)
+      const portal = page.locator('.portal')
+      const filter = portal.getByRole('switch')
+      await filter.focus()
+      await page.keyboard.press('Space')
+      await portal.locator('.reason').waitFor()
+      assert.equal(await portal.locator('.profile').count(), 1)
+      assert.equal(await portal.locator('code').innerText(), 'documents.read')
+      await filter.click()
+      await portal.locator('.write').waitFor()
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      assert.deepEqual(await portal.locator('nav a').evaluateAll(links => links.map(a => a.href)),
+        guides.map(g => url + route(lang, g.source.split('/')[1]).slice(1)))
+      await portal.locator('.start').click()
+      await page.waitForURL(url + route(lang, 'installation').slice(1))
+      await page.locator('.VPNavBarTitle a').click()
+      await page.waitForURL(landing)
       const home = url + route(lang).slice(1)
       for (const guide of guides) {
         await page.goto(home)
@@ -39,7 +60,7 @@ try {
   }
   assert.deepEqual(failures, [])
   assert.equal((await fetch(url + 'missing/')).status, 404)
-  console.log('Passed: EN/RU, 1440/390, navigation, language switch, search, 404')
+  console.log('Passed: EN/RU, 1440/390, profile filter, navigation, language switch, search, 404')
 } finally {
   await browser?.close()
   server.httpServer.close()
