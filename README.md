@@ -1,5 +1,7 @@
 # MCPHere
 
+![MCPHere — Find an MCP server and check permissions before connecting your agent.](docs/assets/mcphere.png)
+
 English · [Русский](README.ru.md) · [Documentation](docs/README.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2)
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
