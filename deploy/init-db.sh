@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+psql --set=ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" \
+  --set=app_secret="$DB_PASSWORD" <<'SQL'
+CREATE ROLE mcphere LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD :'app_secret';
+CREATE EXTENSION IF NOT EXISTS pg_trgm;
+GRANT USAGE, CREATE ON SCHEMA public TO mcphere;
+SQL

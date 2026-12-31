@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "releases": [
+    {
+      "source": "LOCAL",
+      "name": "local/team-wiki",
+      "version": "1.0.0",
+      "status": "ACTIVE",
+      "updatedAt": "2026-12-30T12:00:00Z",
+      "profiles": [
+        {
+          "id": "L-wiki-v1",
+          "title": "База знаний",
+          "description": "Поиск по базе знаний команды. Пример для локального импорта.",
+          "category": "docs",
+          "transport": "HTTP",
+          "target": "https://wiki.example.invalid/mcp",
+          "auth": "OAUTH",
+          "client": "vscode",
+          "clientVersion": "1.0",
+          "tools": { "find_articles": "READ" },
+          "requires": ["wiki.read"],
+          "evidence": "PUBLISHER_DOCS",
+          "reference": "https://wiki.example.invalid/guide",
+          "checkedAt": "2026-12-30",
+          "validUntil": "2027-12-30"
+        }
+      ]
+    }
+  ]
+}

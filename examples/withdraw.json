@@ -1,0 +1,9 @@
+{
+  "formatVersion": 1,
+  "releases": [
+    {
+      "source": "LOCAL", "name": "local/team-wiki", "version": "1.0.0",
+      "status": "DELETED", "updatedAt": "2026-12-31T12:00:00Z", "profiles": []
+    }
+  ]
+}

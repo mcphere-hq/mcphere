@@ -1,0 +1,48 @@
+name: mcphere
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: mcphere
+      POSTGRES_USER: bootstrap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run scripts/start.sh to initialize .env}
+      DB_PASSWORD: ${DB_PASSWORD:?Run scripts/start.sh to initialize .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/10-init-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bootstrap -d mcphere"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+  app:
+    build: .
+    image: mcphere-oss:0.1.0
+    environment:
+      BIND_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/mcphere
+      DB_USER: mcphere
+      DB_PASSWORD: ${DB_PASSWORD:?Run scripts/start.sh to initialize .env}
+      MCPHERE_SAMPLES: ${MCPHERE_SAMPLES:-true}
+      MCPHERE_REGISTRY_ENABLED: ${MCPHERE_REGISTRY_ENABLED:-false}
+      MCPHERE_PUBLIC_ONLY: ${MCPHERE_PUBLIC_ONLY:-false}
+      MCPHERE_ENVIRONMENT: ${MCPHERE_ENVIRONMENT:-}
+      MCPHERE_VERIFICATION_FILE: ${MCPHERE_VERIFICATION_FILE:-}
+      MCPHERE_IMPORT_FILE: ${MCPHERE_IMPORT_FILE:-}
+    volumes:
+      - ./imports:/imports:ro
+      - ./verifications:/verifications:ro
+    ports:
+      - "127.0.0.1:${MCPHERE_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=96m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+volumes:
+  pgdata:
