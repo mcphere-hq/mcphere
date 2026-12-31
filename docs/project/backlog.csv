@@ -17,7 +17,7 @@ MCPH-02,mcphere-hq/mcphere,P0,Core,Done,[MCPH-02] Verify MCP Registry synchroniz
 - [x] Check that interrupted scans preserve the global watermark and stale pages cannot restore deleted profiles.
 
 **Done** · GitHub Actions passed on 2026-12-31. Verification covered PostgreSQL 17 and an HTTP test server. A full Registry scan remains a separate task.",v0.2.0,"testing,registry,database,P0",https://github.com/mcphere-hq/mcphere/issues/2
-MCPH-03,mcphere-hq/mcphere,P1,Core,Todo,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
+MCPH-03,mcphere-hq/mcphere,P1,Core,In Progress,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
 
 ## Acceptance criteria
 
@@ -87,13 +87,29 @@ MCPH-11,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-11] Extract tool and permis
 - [ ] Extract only explicit tool, authentication and permission claims. Link each claim to the source lines at that revision.
 - [ ] Check that a README alone cannot verify permissions. Test changed sources and unavailable repositories.
 - [ ] Never execute repository code or publish README contents or secrets.",v0.3.0,"feature,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/9
-MCPH-12,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-12] Independently verify one real distribution,"Use the evidence mechanism from MCPH-04 with an independently reproducible test record.
+MCPH-12,mcphere-hq/mcphere,P1,Core,Done,[MCPH-12] Independently verify one real distribution,"Use the evidence mechanism from MCPH-04 with an independently reproducible test record.
 
 ## Acceptance criteria
 
-- [ ] Record version, transport, client, environment, actions, required permissions and expiry.
-- [ ] Compare decisions for the same profile in the web UI, REST and MCP.
-- [ ] Repeat after changing the distribution and after expiration. Confirm that verification no longer applies.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/10
+- [x] Record version, transport, client, environment, actions, required permissions and expiry.
+- [x] Compare decisions for the same profile in the web UI, REST and MCP.
+- [x] Repeat after changing the distribution and after expiration. Confirm that verification no longer applies.
+
+## Local verification on 2026-12-31
+
+Registry release `io.github.modelcontextprotocol/server-time` 2026.12.25, updated 2026-12-25T23:47:51.379372Z. Profile `R-153f2179-1ada-3d89-b377-65a20ae02a04`. PyPI wheel `mcp-server-time==2026.12.25`, SHA-256 `b9b6450e3624f35adce15aaa5adb88cf0e4d3ff028f88529474928e22b0eac1c`. Environment `linux-docker-isolated-time`, Linux arm64, Python 3.12.16, MCP SDK 2.4.1, Codex CLI 0.180.0 over STDIO. No credentials. Valid through 2027-01-30 UTC.
+
+### Reproduction
+
+1. Build a disposable Python 3.12 slim image with the pinned wheel and verify the digest in the pip install report. Run `mcp-server-time --local-timezone=UTC` over stdin and stdout as UID/GID 65534 with no network, no host mounts, a read-only root filesystem, all capabilities dropped and no new privileges.
+2. In an isolated Codex app-server thread list tools and invoke each directly. Check server version on every response. Observed all three tools below. The operator labels `clock.read` and `timezone.read` describe resource access in this test, not OAuth scopes.
+   - `get_current_time` in UTC agreed with the host clock within 60 seconds.
+   - `convert_time` converted 12:00 UTC to 21:00 Asia/Tokyo.
+   - `get_time_ago` with hours_ago=1 in UTC returned one hour earlier within ten seconds.
+3. Use the review draft for the exact revision. Record the three operations as READ, auth NONE and the environment above. Keep the operator file local. With samples off, search for `server-time` unfiltered and with access=read-only and verified=true in Chromium, REST and Codex via MCPHere.
+4. Repeat with separate test copies of the observation. Change only the evidence release version to 0.0.0-test for a revision mismatch. For expiry set checkedAt to 2026-12-29 and validUntil to 2026-12-30. Do not overwrite the live record.
+
+All three interfaces agreed. Unfiltered search always returned the same profile. Strict search returned one profile for current evidence (READ_ONLY_MATCH) and none without evidence or with a different version (INSUFFICIENT_EVIDENCE) or expired evidence (EVIDENCE_EXPIRED). These observations apply only to the tested distribution and environment. They do not establish the behavior of an unrestricted installation.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/10
 MCPH-13,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
 
 ## Acceptance criteria
@@ -179,6 +195,39 @@ MCPH-21,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-21] Align catalog and do
 ## Local verification on 2026-12-31
 
 The core suite passed 45 checks and the demo passed 32 smoke checks. Maven verification passed, including PostgreSQL integration tests. Both VitePress builds, browser tests and Pages output checks passed. The icon files matched across the local demo and documentation portal. Remote CI is pending.",v1.0.0,"enhancement,web,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/19
+MCPH-22,mcphere-hq/mcphere,P1,Core,Done,[MCPH-22] Automate isolated MCP profile verification,"Automate the independent Time check from MCPH-12 outside the catalog application.
+
+## Acceptance criteria
+
+- [x] Use an explicitly approved local Docker image and an isolated Codex client. Never run commands supplied by catalog metadata.
+- [x] Match the reviewed Registry revision and package, verify the tool inventory, server version and three clock operations.
+- [x] Reject drift, errors and timeouts. Produce a reviewable candidate without overwriting active evidence.
+- [x] Exercise failure cases and a real isolated run. Document how to repeat the check.
+
+## Local results on 2026-12-31
+
+The isolated Codex CLI 0.180.0 run tested mcp-server-time 2026.12.25 on Linux arm64 with Python 3.12.16 and MCP SDK 2.4.1. The local Docker image ID was sha256:e5d9c68db91105ffd6197bb6153c7d07b5ce89471f19af1558d63acc87791bba. The client saw exactly three tools. Current UTC, one hour ago and 12:00 UTC to 21:00 Asia/Tokyo passed. The candidate matched the reviewed release in #10. An isolated application accepted the candidate and showed the same single strict match in Chromium, REST and MCP. The active observation was left untouched.
+
+Ten offline tests passed. Maven verified nine unit and seven integration tests, including PostgreSQL.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/20
+MCPH-23,mcphere-hq/mcphere,P1,Core,Done,[MCPH-23] Verify read and write operations across isolated MCP servers,"Extend MCPH-22 with one isolated runner and explicit per-distribution checks.
+
+## Acceptance criteria
+
+- [x] Keep Time reproducible and reject unreviewed images, revisions and tool inventories.
+- [x] Demonstrate observable writes with Filesystem, Git and Memory using disposable fixtures only.
+- [x] Verify write-capable profiles stay out of strict read-only results across UI, REST and MCP.
+- [x] Cover failure cases offline and document the operator workflow without replacing active evidence.
+
+## Local results on 2026-12-31
+
+Codex CLI 0.180.0 tested STDIO on Linux arm64 with networking disabled. Each write probe used its own 8 MiB tmpfs without host mounts. All four candidates were byte-identical across two runs. Inventory checks covered all names. Only exercised operations are recorded in evidence.
+
+- Filesystem 2.6.0 listed 18 tools. list_directory, write_file and read_text_file confirmed creation and content. Image sha256:41f34c82533ab482221418d2f59d4614893b42c9316c81581dc7bdd6686e2ee6.
+- Git 2026.12.25 listed 15 tools. git_status showed sample.txt move from untracked to staged after git_add. No commit was created. Image sha256:2081978a0701510fde9e8bd85415f1bd7f495a7763c42bca79ba6218afeb8430.
+- Memory 2.2.4 listed nine tools. read_graph confirmed creation and deletion after create_entities and delete_entities. Image sha256:920db652d20e91f86a7243365b9363aa9d8fb5a451aab63b837aece5cce62a73.
+- Time retained its three read operations and existing CLI entry point.
+
+A separate application loaded the three write candidates with environment linux-docker-isolated-fixtures. Chromium, REST and MCP agreed on all three exact profile IDs. Each required write access and disappeared under the strict read-only filter. Free text server-git matched multiple records, so it was unsuitable for identity checks. Active evidence was unchanged. All 23 offline checks, 45 core checks, 32 demo checks and 16 Maven tests passed locally.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/21
 MCPH-26,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links currently have no preview image.
 
 ## Acceptance criteria

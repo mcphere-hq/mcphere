@@ -12,14 +12,14 @@ Reproduce the build with an empty database. The web UI, REST and MCP must agree 
 |---|---|---|---|---|---|
 | [MCPH-01](issues/MCPH-01.md) | [#1](https://github.com/mcphere-hq/mcphere/issues/1) | v0.1.0 | P0 | Done | Verify the Spring Boot build on a clean machine |
 | [MCPH-02](issues/MCPH-02.md) | [#2](https://github.com/mcphere-hq/mcphere/issues/2) | v0.2.0 | P0 | Done | Verify MCP Registry synchronization |
-| [MCPH-03](issues/MCPH-03.md) | [#3](https://github.com/mcphere-hq/mcphere/issues/3) | v0.2.0 | P1 | Todo | Separate operator, editor and reader permissions |
+| [MCPH-03](issues/MCPH-03.md) | [#3](https://github.com/mcphere-hq/mcphere/issues/3) | v0.2.0 | P1 | In Progress | Separate operator, editor and reader permissions |
 | [MCPH-04](issues/MCPH-04.md) | [#4](https://github.com/mcphere-hq/mcphere/issues/4) | v0.2.0 | P0 | Done | Bind permission evidence to the exact distribution |
 | [MCPH-05](issues/MCPH-05.md) | [#5](https://github.com/mcphere-hq/mcphere/issues/5) | v0.4.0 | P1 | Todo | Measure search quality in English and Russian |
 | [MCPH-07](issues/MCPH-07.md) | [#6](https://github.com/mcphere-hq/mcphere/issues/6) | v1.0.0 | P0 | In Progress | Prepare the core repository for public access |
 | [MCPH-09](issues/MCPH-09.md) | [#7](https://github.com/mcphere-hq/mcphere/issues/7) | v0.4.0 | P1 | Done | Group search results by server |
 | [MCPH-10](issues/MCPH-10.md) | [#8](https://github.com/mcphere-hq/mcphere/issues/8) | v0.2.0 | P1 | Done | Show connection requirements from the Registry |
 | [MCPH-11](issues/MCPH-11.md) | [#9](https://github.com/mcphere-hq/mcphere/issues/9) | v0.3.0 | P1 | In Progress | Extract tool and permission claims from GitHub |
-| [MCPH-12](issues/MCPH-12.md) | [#10](https://github.com/mcphere-hq/mcphere/issues/10) | v0.2.0 | P1 | Todo | Independently verify one real distribution |
+| [MCPH-12](issues/MCPH-12.md) | [#10](https://github.com/mcphere-hq/mcphere/issues/10) | v0.2.0 | P1 | Done | Independently verify one real distribution |
 | [MCPH-13](issues/MCPH-13.md) | [#11](https://github.com/mcphere-hq/mcphere/issues/11) | v0.4.0 | P1 | Todo | Test MCPHere in Codex |
 | [MCPH-14](issues/MCPH-14.md) | [#12](https://github.com/mcphere-hq/mcphere/issues/12) | v0.4.0 | P1 | Todo | Bind setup requests to the displayed revision |
 | [MCPH-15](issues/MCPH-15.md) | [#13](https://github.com/mcphere-hq/mcphere/issues/13) | v0.2.0 | P1 | Todo | Test a full Registry scan and recovery |
@@ -29,4 +29,6 @@ Reproduce the build with an empty database. The web UI, REST and MCP must agree 
 | [MCPH-19](issues/MCPH-19.md) | [#17](https://github.com/mcphere-hq/mcphere/issues/17) | v0.2.0 | P0 | Done | Verify integrated changes in GitHub Actions |
 | [MCPH-20](issues/MCPH-20.md) | [#18](https://github.com/mcphere-hq/mcphere/issues/18) | v1.0.0 | P2 | Todo | Prepare the first public OSS release |
 | [MCPH-21](issues/MCPH-21.md) | [#19](https://github.com/mcphere-hq/mcphere/issues/19) | v1.0.0 | P1 | Tested locally | Align catalog and documentation branding and favicons |
+| [MCPH-22](issues/MCPH-22.md) | [#20](https://github.com/mcphere-hq/mcphere/issues/20) | v0.2.0 | P1 | Done | Automate isolated MCP profile verification |
+| [MCPH-23](issues/MCPH-23.md) | [#21](https://github.com/mcphere-hq/mcphere/issues/21) | v0.2.0 | P1 | Done | Verify read and write operations across isolated MCP servers |
 | [MCPH-26](issues/MCPH-26.md) | [#24](https://github.com/mcphere-hq/mcphere/issues/24) | v0.2.0 | P1 | Tested locally | Add localized social previews to the documentation portal |
