@@ -11,6 +11,7 @@ import ru.mcphere.compatibility.ProfileResolver;
 import ru.mcphere.compatibility.ProfileResolver.*;
 import ru.mcphere.configuration.Setup;
 import ru.mcphere.identity.AccessPolicy;
+import ru.mcphere.sources.GitHubClaims;
 
 public final class CatalogQuery {
     public record Match(UUID serverId, String name, String version, String profileId, String title,
@@ -18,7 +19,8 @@ public final class CatalogQuery {
                         Transport transport, String target, Auth auth, List<String> tools,
                         List<String> requires, Access access, Reason reason, boolean verified,
                         Source source, Evidence evidence, String reference, LocalDate checkedAt,
-                        LocalDate validUntil, Status status, Instant updatedAt, RegistryFacts registry) {}
+                        LocalDate validUntil, Status status, Instant updatedAt, RegistryFacts registry,
+                        VerificationStatus verificationStatus, List<GitHubClaims.Claim> publisherClaims) {}
     public record Results(String query, List<Match> matches, int total, Integer nextOffset,
                           Map<String,Integer> profileCounts) {}
     public record Card(UUID serverId, List<Match> profiles, boolean truncated) {}
@@ -30,7 +32,21 @@ public final class CatalogQuery {
     private final CatalogStore store;
     private final AccessPolicy policy;
     private final ProfileResolver resolver;
+    private final Map<String,GitHubClaims.Binding> bindings;
+
     public CatalogQuery(CatalogStore store, AccessPolicy policy, ProfileResolver resolver) {
+        this(store, policy, resolver, List.of());
+    }
+
+    public CatalogQuery(CatalogStore store, AccessPolicy policy, ProfileResolver resolver,
+                        List<GitHubClaims.Binding> reviews) {
+        var index = new HashMap<String,GitHubClaims.Binding>();
+        for (var review : reviews) {
+            if (index.putIfAbsent(review.profileId(), review) != null) {
+                throw new IllegalArgumentException("Duplicate GitHub review");
+            }
+        }
+        bindings = Map.copyOf(index);
         this.store = store;
         this.policy = policy;
         this.resolver = resolver;
@@ -163,9 +179,11 @@ public final class CatalogQuery {
 
     private Match match(Entry e, Assessment a) {
         var p = a.profile();
+        var binding = bindings.get(p.id());
         return new Match(e.serverId(), e.name(), e.version(), p.id(), p.title(), p.description(),
                 p.category(), p.client(), p.clientVersion(), p.transport(), p.target(), p.auth(),
                 List.copyOf(p.tools().keySet()), p.requires(), a.access(), a.reason(), a.verified(), e.source(),
-                p.evidence(), p.reference(), p.checkedAt(), p.validUntil(), e.status(), e.updatedAt(), e.profile().registry());
+                p.evidence(), p.reference(), p.checkedAt(), p.validUntil(), e.status(), e.updatedAt(), e.profile().registry(),
+                a.verificationStatus(), binding == null ? List.of() : binding.claims(e));
     }
 }

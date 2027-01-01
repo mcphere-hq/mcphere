@@ -162,3 +162,11 @@ tr:nth-child(even){background:var(--soft)}
 
 #setup-client{display:block;width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid #a9bceb;border-radius:8px;background:white}
 #setup-client:focus-visible{outline:2px solid #2455df;outline-offset:2px}
+.pill.VERIFIED{background:#e5f6ef;color:#116044}
+.pill.VERIFICATION_FAILED{background:#fff0ee;color:#a52a1c}
+#panel .publisher{border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+#panel .publisher h3{margin:0;font-size:17px}
+#panel .publisher p{font-size:13px;color:#51617b;margin:6px 0 0;overflow-wrap:anywhere}
+.publisher div{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.publisher a{font-size:14px;background:var(--soft);border-radius:6px;padding:7px 10px;overflow-wrap:anywhere;max-width:100%}
+.publisher small{white-space:nowrap;color:#526486}

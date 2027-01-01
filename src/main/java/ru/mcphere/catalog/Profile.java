@@ -21,7 +21,7 @@ public record Profile(String id, String title, String description, String catego
     public enum Transport { STDIO, HTTP, SSE, UNKNOWN }
     public enum Auth { NONE, OAUTH, TOKEN, UNKNOWN }
     public enum Action { READ, WRITE, UNKNOWN }
-    public enum Evidence { TESTED, PUBLISHER_DOCS, UNKNOWN }
+    public enum Evidence { TESTED, MISMATCH, PUBLISHER_DOCS, UNKNOWN }
 
     private static final Pattern IDENTIFIER = Pattern.compile("[a-zA-Z0-9._:-]{1,100}");
     private static final Pattern PACKAGE = Pattern.compile("[a-zA-Z0-9@._/:+-]{1,250}");

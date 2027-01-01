@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+- Separate independent verification outcomes from publisher claims in search, comparison and server cards. REST and MCP keep the verified flag and add verificationStatus and publisherClaims. A current, explicit mismatch blocks configuration previews ([MCPH-34](docs/project/issues/MCPH-34.md)).
+- Build offline GitHub README line references for a pinned repository ID, tag and commit. Reject mismatched revisions and blank lines. This internal step does not change catalog results ([MCPH-11](docs/project/issues/MCPH-11.md)).
+- Validate operator-selected publisher statements against a pinned README snapshot. The [QMD replay](docs/development/MCPH-11-qmd.md) separates tools, HTTP authentication and CLI index updates.
+
 ## 0.3.0 — 2027-01-01
 
 [Connection Profiles](docs/releases/v0.3.0.md) is a source release.

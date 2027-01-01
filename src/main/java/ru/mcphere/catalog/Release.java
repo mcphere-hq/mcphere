@@ -23,6 +23,8 @@ public record Release(Source source, String name, String version, Instant update
                 profiles.stream().map(Profile::id).distinct().count() != profiles.size())
             throw new IllegalArgumentException("Expected a complete release or a tombstone");
         for (Profile p : profiles) {
+            if (p.evidence() == Profile.Evidence.MISMATCH)
+                throw new IllegalArgumentException("Only a separate observation can report a mismatch");
             if (source != Source.REGISTRY && p.registry() != null)
                 throw new IllegalArgumentException("Registry metadata requires a Registry source");
             if (source == Source.LOCAL && (!p.id().startsWith("L-") || p.id().length() < 3)

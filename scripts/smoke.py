@@ -82,6 +82,10 @@ def run():
         return call("/api/v1/servers?" + parse.urlencode(kwargs))["matches"]
     both = search(q=query)
     check([m["profileId"] for m in both] == ["A","B"],"unfiltered profiles")
+    check(all(m["verified"] and m["verificationStatus"] == "VERIFIED" for m in both), "verified status")
+    mail = search(q="почта")[0]
+    check(not mail["verified"] and mail["verificationStatus"] == "NOT_VERIFIED"
+          and not mail["publisherClaims"], "missing verification is not a failure")
     only = search(q=query,access="read-only")
     check([m["profileId"] for m in only] == ["A"],"strict search")
     check(only[0]["reason"]=="READ_ONLY_MATCH","read-only reason")

@@ -68,6 +68,7 @@ class ReviewIT {
         when(clock.instant()).thenReturn(Instant.now());
     }
 
+    @Autowired ru.mcphere.mcp.CatalogTools tools;
     @Autowired CatalogImport writer;
     @Autowired JdbcTemplate db;
     @Autowired ObjectMapper json;
@@ -89,10 +90,14 @@ class ReviewIT {
     }
 
     private Verification fixture(String id, int days) {
+        return fixture(id, days, Profile.Evidence.TESTED);
+    }
+
+    private Verification fixture(String id, int days, Profile.Evidence evidence) {
         var date = LocalDate.now(ZoneOffset.UTC).minusDays(2);
         var tested = new Profile(id, "docs", "search", "docs", Profile.Transport.STDIO, "docs",
                 Profile.Auth.NONE, "codex", "1", Map.of("find", Profile.Action.READ), List.of("docs.read"),
-                Profile.Evidence.TESTED, "https://example.invalid", date, date.plusDays(days));
+                evidence, "https://example.invalid", date, date.plusDays(days));
         boolean local = id.startsWith("L-");
         var raw = local ? tested : new Profile(id, "docs", "search", "docs", Profile.Transport.STDIO, "docs",
                 Profile.Auth.UNKNOWN, "unknown", "unknown", Map.of(), List.of(),
@@ -112,6 +117,30 @@ class ReviewIT {
     private int matches(String id) throws Exception {
         var body = request(null, "servers?profileId=" + id + "&verified=true&access=read-only", null, 200);
         return json.readTree(body).get("total").asInt();
+    }
+
+    @Test
+    void onlyAnActiveMismatchIndicatesFailure() throws Exception {
+        var candidate = fixture("R-mismatch", 5, Profile.Evidence.MISMATCH);
+        var server = candidate.revision().serverId().toString();
+        var path = submit(EDITOR, candidate);
+        var reason = Map.of("reason", "observed a mismatch");
+        assertStatus(server, "NOT_VERIFIED");
+        request(OPERATOR, path + "/approve", reason, 204);
+        assertStatus(server, "VERIFICATION_FAILED");
+        var filtered = request(null, "servers?profileId=R-mismatch&access=read-only", null, 200);
+        assertEquals(0, json.readTree(filtered).get("total").asInt());
+        request(OPERATOR, path + "/revoke", reason, 204);
+        assertStatus(server, "NOT_VERIFIED");
+    }
+
+    private void assertStatus(String server, String expected) throws Exception {
+        var rest = json.readTree(request(null, "servers/" + server, null, 200)).get("profiles").get(0);
+        assertEquals(expected, rest.get("verificationStatus").asString());
+        assertFalse(rest.get("verified").asBoolean());
+        var mcp = tools.server(server).profiles().getFirst();
+        assertEquals(expected, mcp.verificationStatus().name());
+        assertFalse(mcp.verified());
     }
 
     @Test

@@ -38,7 +38,8 @@ public record Setup(String profileId, String client, String version, String mode
         String why = switch (e.status()) {
             case DEPRECATED -> "DEPRECATED";
             case DELETED -> throw new IllegalStateException("Withdrawn");
-            case ACTIVE -> format == null ? "UNSUPPORTED_CLIENT"
+            case ACTIVE -> a.reason() == Reason.VERIFICATION_FAILED ? "VERIFICATION_FAILED"
+                    : format == null ? "UNSUPPORTED_CLIENT"
                     : !a.verified() ? a.reason() == Reason.EVIDENCE_EXPIRED ? "EVIDENCE_EXPIRED" : "NOT_VERIFIED"
                     : !FORMATS.containsKey(p.client()) ? "UNSUPPORTED_PROFILE"
                     : p.transport() != Transport.HTTP ? "UNSUPPORTED_TRANSPORT"
@@ -50,6 +51,7 @@ public record Setup(String profileId, String client, String version, String mode
             case "UNSUPPORTED_CLIENT" -> "Choose vscode, claude-code or codex.";
             case "UNSUPPORTED_PROFILE" -> "Choose a profile tested with VS Code, Claude Code or Codex.";
             case "UNSUPPORTED_TRANSPORT" -> "Select an HTTP profile.";
+            case "VERIFICATION_FAILED" -> "Resolve the observed mismatch before configuring this profile.";
             case "NOT_VERIFIED", "EVIDENCE_EXPIRED" -> "Obtain current evidence for this revision and environment.";
             case "MANUAL_CONFIGURATION" -> "Check the publisher instructions and configure inputs locally.";
             case "FORMAT_ONLY" -> "Only the format was converted. Verify permissions in the selected client before use.";

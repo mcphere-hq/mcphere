@@ -26,10 +26,31 @@ const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&q
 const label=m=>m.source==='DEMO'?'Профиль '+m.profileId:m.source==='LOCAL'?m.profileId:m.name;
 const client=m=>({vscode:'VS Code','claude-code':'Claude Code',codex:'Codex',desktop:'Desktop',unknown:'Клиент не указан'}[m.client]||m.client);
 const auth=m=>({OAUTH:'OAuth',TOKEN:'Токен',NONE:'Без авторизации',UNKNOWN:'Нет данных'}[m.auth]);
-const evidence=m=>m.verified?(m.source==='DEMO'?'Учебная проверка':'Проверено'):({PUBLISHER_DOCS:'По документации',TESTED:'Нет действующего подтверждения',UNKNOWN:'Нет данных'}[m.evidence]);
+const verification=m=>({
+  VERIFIED:m.source==='DEMO'?'Проверено в демо':'Проверено',
+  NOT_VERIFIED:'Нет подтверждения',
+  VERIFICATION_FAILED:'Проверка не пройдена'
+}[m.verificationStatus]||'Нет подтверждения');
+const verificationBadge=m=>`<span class="pill ${esc(m.verificationStatus)}">${esc(verification(m))}</span>`;
+function publisherSources(m){
+  const claims=m.publisherClaims||[];
+  if(!claims.length)return '';
+  const links=claims.map(c=>{
+    const url=new URL(c.citation);
+    const line=url.hash.slice(1).replaceAll('L','').replace('-','–');
+    const text=c.kind==='MCP_TOOL'?c.tool:c.kind==='HTTP_UNAUTHENTICATED'?'HTTP без встроенной авторизации':'Обновление индекса через CLI';
+    return `<a class="link" href="${esc(c.citation)}" target="_blank" rel="noopener noreferrer">${esc(text)} <small>стр. ${esc(line)} ↗</small></a>`;
+  });
+  const sha=new URL(claims[0].citation).pathname.split('/')[4];
+  return `<section class="publisher"><h3>По данным автора</h3>
+    <p>GitHub · ${esc(m.registry.githubRepository)} · README · ${esc(sha.slice(0,7))}</p>
+    <div>${links.join('')}</div>
+    <p>Ссылки ведут к описанию этой версии. Они не подтверждают права процесса на изменение файлов.</p></section>`;
+}
+const evidence=m=>m.verified?(m.source==='DEMO'?'Учебная проверка':'Проверено'):({MISMATCH:'Зафиксировано расхождение',PUBLISHER_DOCS:'По документации',TESTED:'Нет действующего подтверждения',UNKNOWN:'Нет данных'}[m.evidence]);
 const secretLabel=m=>({REQUIRED:'Секрет обязателен',DECLARED:'Указан секрет'}[m.registry?.secret]||'Нет сведений');
 const declaredInputs=m=>[m.registry?.headers?'HTTP-заголовки':'',m.registry?.environmentVariables?'Переменные окружения':''].filter(Boolean).join(', ')||'Нет сведений';
-const explanation=m=>({READ_ONLY_MATCH:'Все заявленные операции доступны на чтение.',WRITE_ACCESS_REQUIRED:'Нужно право записи. Фильтр «Только чтение» исключает этот профиль.',INSUFFICIENT_EVIDENCE:'Данных о правах недостаточно. Профиль не проходит фильтр «Только чтение».',EVIDENCE_EXPIRED:'Срок проверки истёк. Нужна повторная проверка.'}[m.reason]);
+const explanation=m=>({VERIFICATION_FAILED:'При проверке обнаружено расхождение. Настройка заблокирована.',READ_ONLY_MATCH:'Все заявленные операции доступны на чтение.',WRITE_ACCESS_REQUIRED:'Нужно право записи. Фильтр «Только чтение» исключает этот профиль.',INSUFFICIENT_EVIDENCE:'Данных о правах недостаточно. Профиль не проходит фильтр «Только чтение».',EVIDENCE_EXPIRED:'Срок проверки истёк. Нужна повторная проверка.'}[m.reason]);
 const access=m=>`<span class="pill ${esc(m.access)}">${icon(({READ_ONLY:'lock',WRITE:'write',UNKNOWN:'unknown'})[m.access])}${({READ_ONLY:'Только чтение',WRITE:'Есть запись',UNKNOWN:'Права неизвестны'})[m.access]}</span>`;
 const detailsUrl=m=>'/servers/'+encodeURIComponent(m.serverId)+'#'+encodeURIComponent(m.profileId);
 let rows=[], next=null, savedMode=false, viewRequest=0, dialogRequest=0, notice;
@@ -70,7 +91,7 @@ function renderCard(m){
       <button class="icon" aria-label="${pinned?'Удалить из сохранённых':'Сохранить'} · ${esc(label(m))}" aria-pressed="${pinned}" data-action="save">${icon('bookmark')}</button>
     </div>
     <p>${esc(m.description)}</p>
-    <div class="pills">${access(m)}<span class="pill">${esc(m.transport)}</span>
+    <div class="pills">${access(m)}${verificationBadge(m)}<span class="pill">${esc(m.transport)}</span>
     ${m.client!=='unknown'?`<span class="pill">${esc(client(m))}</span>`:''}
     ${m.registry?.headers||m.registry?.environmentVariables?`<span class="pill">${m.registry.secret==='UNSPECIFIED'?declaredInputs(m):secretLabel(m)}</span>`:''}
     ${m.registry?.packageRegistry?`<span class="pill">${esc(m.registry.packageRegistry)}</span>`:''}
@@ -238,6 +259,7 @@ function connection(m,token){
     UNSUPPORTED_CLIENT:'Выберите VS Code, Claude Code или Codex.',
     UNSUPPORTED_PROFILE:'Выберите профиль, проверенный в VS Code, Claude Code или Codex.',
     UNSUPPORTED_TRANSPORT:'Выберите профиль с транспортом HTTP.',
+    VERIFICATION_FAILED:'До подключения устраните расхождение и повторите проверку.',
     NOT_VERIFIED:'Для этой версии и среды нужна проверка прав.',
     EVIDENCE_EXPIRED:'Срок проверки истёк. Проверьте права заново.',
     MANUAL_CONFIGURATION:'Настройте подключение вручную по инструкции автора.',
@@ -302,8 +324,9 @@ async function detail(serverId,id){
       fields.push(['Параметры подключения',declaredInputs(m)],['Секрет по данным автора',secretLabel(m)]);
     }
     const canReview=m.source==='REGISTRY'&&m.status==='ACTIVE'&&m.transport!=='UNKNOWN';
-    panel.innerHTML=`<p>${esc(m.description)}</p>${access(m)}
+    panel.innerHTML=`<p>${esc(m.description)}</p><div class="pills">${access(m)}${verificationBadge(m)}</div>
       <p class="note">${esc(explanation(m))}</p>
+      ${publisherSources(m)}
       <dl>${fields.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
       ${demo?'':'<a class="link" rel="noopener noreferrer" target="_blank" href="'+esc(m.reference)+'">Открыть источник ↗</a>'}
       ${canReview?`<h3>Проверка прав</h3>
@@ -330,7 +353,7 @@ async function compare(ids){
     const parts=[['Версия',m=>m.version],['Клиент',client],['Транспорт',m=>m.transport],['Авторизация',auth],
       ['Инструменты',m=>m.tools.join(', ')||'Нет данных'],['Права',m=>m.requires.join(', ')||'Нет данных'],
       ['Новые права',(m,i)=>i===0?'Базовый профиль':!m.requires.length||!data.profiles[0].requires.length?'Нет данных':data.additionalPermissions[m.profileId].join(', ')||'Нет'],
-      ['Только чтение',explanation],['Основание',evidence],['Дата',m=>m.checkedAt],['Адрес или пакет',m=>m.target]];
+      ['Проверка',verification],['Только чтение',explanation],['Основание',evidence],['Дата',m=>m.checkedAt],['Адрес или пакет',m=>m.target]];
     if(data.profiles.some(m=>m.registry))parts.push(['GitHub по данным автора',m=>m.registry?.githubRepository||'Нет сведений'],
       ['Реестр пакета',m=>m.registry?.packageRegistry||'Нет сведений'],['Параметры подключения',declaredInputs],['Секрет по данным автора',secretLabel]);
     panel.innerHTML=`<p>Новые права показаны относительно первого профиля.</p>

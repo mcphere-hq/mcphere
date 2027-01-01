@@ -17,7 +17,7 @@ public record Verification(String environment, Release revision, Profile tested)
                 || !p.title().equals(tested.title()) || !p.description().equals(tested.description())
                 || !p.category().equals(tested.category()) || !p.target().equals(tested.target()) || tested.transport() == Transport.UNKNOWN
                 || tested.auth() == Auth.UNKNOWN || "unknown".equalsIgnoreCase(tested.client())
-                || "unknown".equalsIgnoreCase(tested.clientVersion()) || tested.evidence() != Evidence.TESTED
+                || "unknown".equalsIgnoreCase(tested.clientVersion()) || (tested.evidence() != Evidence.TESTED && tested.evidence() != Evidence.MISMATCH)
                 || tested.validUntil() == null || tested.checkedAt().isBefore(revision.updatedAt().atZone(ZoneOffset.UTC).toLocalDate())
                 || tested.tools().isEmpty() || tested.tools().containsValue(Action.UNKNOWN)
                 || tested.requires().isEmpty())

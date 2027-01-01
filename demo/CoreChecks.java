@@ -58,7 +58,39 @@ public final class CoreChecks {
                 () -> new GitHubReadme.Revision(12, "example/docs", "v1.0", "main"), "reject mutable source ref");
     }
 
+    private static void outcomes() {
+        var record = Samples.verifications("demo").getFirst();
+        var p = record.tested();
+        var mismatch = new Profile(p.id(), p.title(), p.description(), p.category(), p.transport(), p.target(),
+                p.auth(), p.client(), p.clientVersion(), p.tools(), p.requires(), Profile.Evidence.MISMATCH,
+                p.reference(), p.checkedAt(), p.validUntil());
+        var failed = new ru.mcphere.compatibility.Verification("demo", record.revision(), mismatch);
+        var db = new MemoryStore();
+        db.apply(Samples.releases());
+        var service = new CatalogQuery(db, new AccessPolicy(false), new ProfileResolver(NOW, "demo", List.of(failed)));
+        var card = service.server(record.subject().serverId().toString());
+        var a = card.profiles().stream().filter(m -> m.profileId().equals(p.id())).findFirst().orElseThrow();
+        test(!a.verified() && a.verificationStatus() == ProfileResolver.VerificationStatus.VERIFICATION_FAILED
+                && a.access() == ProfileResolver.Access.UNKNOWN, "explicit mismatch blocks read access");
+        test(!ids(service, Map.of("access", "read-only")).contains(p.id())
+                && !ids(service, Map.of("verified", "true")).contains(p.id()), "failed profile excluded");
+        var setup = service.setup(p.id(), "vscode", a.updatedAt().toString());
+        test(setup.reason().equals("VERIFICATION_FAILED") && setup.configuration().isEmpty(), "failed setup blocked");
+        test(service.compare(List.of("A","B")).profiles().getFirst().equals(a), "comparison preserves failure");
+        var other = new ProfileResolver(NOW, "other", List.of(failed));
+        var later = new ProfileResolver(Clock.offset(NOW, Duration.ofDays(4000)), "demo", List.of(failed));
+        test(other.assess(record.subject()).verificationStatus() == ProfileResolver.VerificationStatus.NOT_VERIFIED
+                && later.assess(record.subject()).verificationStatus() == ProfileResolver.VerificationStatus.NOT_VERIFIED,
+                "foreign and expired observations are not failures");
+        var original = record.revision();
+        db.apply(List.of(new Release(original.source(), original.name(), original.version(),
+                original.updatedAt().plusSeconds(1), original.status(), original.profiles())));
+        test(service.server(a.serverId().toString()).profiles().getFirst().verificationStatus()
+                == ProfileResolver.VerificationStatus.NOT_VERIFIED, "new revision clears failure");
+    }
+
     public static void main(String[] args) {
+        outcomes();
         publisherClaims();
         var db = new MemoryStore();
         var c = service(db,false,NOW);

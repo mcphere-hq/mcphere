@@ -25,6 +25,10 @@ public final class Demo {
             }
         }
         var catalog = new CatalogQuery(store, new AccessPolicy(false), new ProfileResolver(Clock.systemUTC(), "demo", Samples.verifications("demo")));
+        serve(port, catalog);
+    }
+
+    static void serve(int port, CatalogQuery catalog) throws IOException {
         var server = HttpServer.create(new InetSocketAddress("127.0.0.1", port),32);
         server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
         server.createContext("/", x -> {
