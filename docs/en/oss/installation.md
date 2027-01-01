@@ -1,6 +1,6 @@
 # Run MCPHere locally
 
-Download and extract the [v0.2.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). If upgrading from 0.1.0, [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.2.0/docs/releases/v0.2.0.md#installation-and-upgrade-from-v010) before running the Flyway V3 migration.
+Extract the [v0.3.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.3.0). Before upgrading from 0.2.0, [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.3.0/docs/releases/v0.3.0.md#upgrade-from-v020).
 
 Use a local catalog to compare server permissions before configuring a client. Start with synthetic data. You need Bash and JDK 21 in the project directory.
 

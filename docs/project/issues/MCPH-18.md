@@ -33,3 +33,8 @@ The [v0.2.0 release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) 
 - [x] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.
 
 Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphere.ru/ru/) guides for v0.2.0 on 2027-01-01 UTC after [deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53175148591). Both version indexes and all 0.1 and 0.2 topics passed HTTPS checks at 390 and 1440 pixels. CI verified language switching on both versions.
+
+## v0.3.0 guide preparation
+
+- [x] Preview Connection Profiles in English and Russian. Preserve the 0.1 and 0.2 guide routes. Verify both root and subpath builds, search and version switching.
+- [ ] After v0.3.0 publication and separate deployment approval, verify live HTTPS routes and record the tag and UTC date.

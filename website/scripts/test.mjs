@@ -2,7 +2,7 @@ import { testSocial } from './test-social.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { start } from './preview.mjs'
-import { guides, route, versionLink } from './guides.mjs'
+import { current, guides, route, versionLink } from './guides.mjs'
 
 const server = await start(0)
 const url = 'http://127.0.0.1:' + server.httpServer.address().port + (process.env.DOCS_BASE || '/')
@@ -97,14 +97,17 @@ try {
       await toggle.press('Enter')
       await menu.locator('a').filter({ hasText: 'v' + target }).press('Enter')
       await page.waitForURL(url + 'en/oss/' + target + '/mcp/')
-      await page.locator('.vp-doc h1').filter({ hasText: target === '0.1' ? '(0.1)' : 'Connect' }).waitFor()
+      await page.locator('.vp-doc h1').filter({ hasText: target === current ? 'Connect' : '(' + target + ')' }).waitFor()
     }
     await switchVersion('0.1')
     await switchVersion('0.2')
+    assert.doesNotMatch(await page.locator('.vp-doc').innerText(), /FORMAT_ONLY/)
+    await switchVersion(current)
+    await page.locator('.vp-doc').getByText('FORMAT_ONLY', { exact: true }).waitFor()
     if (width === 1440) {
       await page.locator('.VPNavBarTranslations').hover()
       await page.locator('.VPNavBarTranslations').getByText('Русский').click()
-      await page.waitForURL(url + 'ru/oss/0.2/mcp/')
+      await page.waitForURL(url + 'ru/oss/' + current + '/mcp/')
       assert.match(await page.locator('.vp-doc').innerText(), /updatedAt/)
       assert.equal(await page.locator('.vp-doc a[href*="/oss/0.1/"]').count(), 0)
       await page.goto(url + 'ru/oss/0.1/mcp/')
@@ -115,13 +118,13 @@ try {
       await page.locator('.VPNavBarTranslations').hover()
       await page.locator('.VPNavBarTranslations').getByText('English').click()
       await page.waitForURL(url + 'en/oss/0.1/mcp/')
-      await page.locator('.vp-doc a[href$="/en/oss/0.2/mcp/"]').click()
-      await page.waitForURL(url + 'en/oss/0.2/mcp/')
-      await page.goto(url + 'ru/oss/0.2/mcp/')
+      await page.locator('.vp-doc a[href$="/en/oss/' + current + '/mcp/"]').click()
+      await page.waitForURL(url + 'en/oss/' + current + '/mcp/')
+      await page.goto(url + 'ru/oss/' + current + '/mcp/')
       await page.waitForLoadState('networkidle')
       await page.keyboard.press('Control+k')
       await page.locator('#localsearch-input').fill('documents.write')
-      await page.locator('.VPLocalSearchBox a[href*="/ru/oss/0.2/search/"]').first().waitFor()
+      await page.locator('.VPLocalSearchBox a[href*="/ru/oss/' + current + '/search/"]').first().waitFor()
     }
     await page.goto(url + versionLink('ru', 'missing', '0.1').slice(1))
     await page.locator('#topic-unavailable').waitFor()
