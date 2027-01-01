@@ -26,6 +26,8 @@ try {
     for (const lang of ['ru', 'en']) {
       const landing = url + lang + '/'
       await page.goto(landing)
+      assert.deepEqual(await page.locator('.site-footer a').allTextContents(),
+        ['© 2027 MCPHere', 'Apache License 2.0', lang === 'ru' ? 'Безопасность' : 'Security'])
       const portal = page.locator('.portal')
       const filter = portal.getByRole('switch')
       await filter.focus()
