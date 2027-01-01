@@ -34,9 +34,11 @@ async function prepareGuide(lang, version) {
   function addTopic(topic, text) {
     const path = route(lang, topic, version)
     if (!archived) return add(path, text)
-    const label = ru ? 'Открыть актуальную версию' : 'View current version'
-    const link = '[' + label + ' ' + current + '](' + versionLink(lang, topic, current) + ')'
-    const note = ' (' + version + ')\n\n> ' + (ru ? 'Архив' : 'Archive') + ' · ' + link
+    const link = '[' + current + '](' + versionLink(lang, topic, current) + ')'
+    const message = ru
+      ? 'Вы читаете документацию версии ' + version + '. Доступна версия ' + link + '.'
+      : 'You are reading the documentation for version ' + version + '. Version ' + link + ' is available.'
+    const note = ' (' + version + ')\n\n> ' + message
     add(path, text.replace(/^# .+/, '$&' + note))
   }
   const links = []

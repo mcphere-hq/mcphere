@@ -34,7 +34,7 @@ function close() {
         :aria-current="line === version ? 'true' : undefined"
         @click="open = false; closeScreen()">
         <span>v{{ line }}</span>
-        <span>{{ line === current ? (ru ? 'Актуальная' : 'Current') : (ru ? 'Архив' : 'Archived') }}</span>
+        <span>{{ line === current ? (ru ? 'Актуальная' : 'Current') : '' }}</span>
         <span v-if="line === version" aria-hidden="true">✓</span>
       </a>
     </div>
