@@ -63,5 +63,5 @@ for (const [path, content] of pages) {
 }
 await mkdir(out + '/.vitepress/theme', { recursive: true })
 await writeFile(out + '/.vitepress/theme/index.js',
-  "import 'vitepress/theme'\nimport '../../../.vitepress/brand.css'\nexport { default } from 'vitepress/theme'\n")
+  "export { default } from '../../../.vitepress/theme.js'\n")
 await writeFile(out + '/.vitepress/config.mjs', "export { default } from '../../.vitepress/config.mjs'\n")

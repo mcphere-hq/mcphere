@@ -44,6 +44,8 @@ Completed issues follow the version that shipped them. The Codex check and revis
 
 ## Upcoming work
 
+- [MCPH-29](project/issues/MCPH-29.md) · [#27](https://github.com/mcphere-hq/mcphere/issues/27) · Tested locally · P2 · v1.0.0 — Add a bilingual documentation footer with copyright, license and security links.
+
 **Tested locally** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
 
 | Task | Acceptance criteria |
