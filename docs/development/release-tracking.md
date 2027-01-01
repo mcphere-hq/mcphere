@@ -23,3 +23,10 @@ For each issue, ask whether the release would still meet its goal without it. Mo
 ## After publication
 
 Verify the signed tag target, release visibility, notes and source archives. Verify checksums for uploaded artifacts and digests for published images. Record the UTC publication date, tag, commit, CI and release links on the release issue. Close the milestone after its scope is resolved. Preserve earlier notes. Start the next version from the published tag.
+
+## Website checks for every stable release
+
+- [ ] Before tagging, plan the bilingual site and guide updates. Preview the intended release version and supported behavior. Keep the current version visible until the release is public.
+- [ ] After publication, resolve [GitHub Latest](https://github.com/mcphere-hq/mcphere/releases/latest). Check the vMAJOR.MINOR label on [Russian](https://mcphere.ru/) and [English](https://mcphere.ru/en/) homepages, including patch releases. Link the label to the exact release tag and review changed examples, claims and metadata.
+- [ ] Verify the [Russian](https://docs.mcphere.ru/ru/) and [English](https://docs.mcphere.ru/en/) guides against the released source. Follow the [versioning rules](../VERSIONING.md). Preserve earlier URLs and check installation, search, permissions and MCP setup. Confirm that language switching keeps the same topic and version.
+- [ ] Obtain separate publication approval. Verify the matching guides over HTTPS before switching homepage links. Check the live pages on desktop and mobile, then record the tag, URLs and UTC verification date on the release issue. If a site lags, record the discrepancy and keep its follow-up open until verified.

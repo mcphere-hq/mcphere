@@ -30,3 +30,5 @@ Use English for all project management, including GitHub project titles, descrip
 Plan one major feature per release. If a capability delivers independent value and has its own acceptance scenario, give it a separate milestone. Include only supporting fixes, tests, documentation and migration work required for the chosen outcome.
 
 Use the [release workflow](docs/development/release-tracking.md). Before implementation, define a user outcome, scope, exclusions and acceptance scenario for each planned version. Link issues and PRs to one milestone. Keep proposals separate from released behavior. Update the roadmap, issue index, CSV, changelog and versioned notes as work lands. Verify the approved tag, release, artifacts and CI before closing a milestone. Record the UTC publication date. Planning does not authorize publication.
+
+For every stable release, follow the website checks in the release workflow. Verify the public release label, release notes and links to matching bilingual guides. Record any gap on the release issue until the live checks pass.
