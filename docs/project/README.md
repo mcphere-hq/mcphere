@@ -35,4 +35,4 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-29](issues/MCPH-29.md) | [#27](https://github.com/mcphere-hq/mcphere/issues/27) | v1.0.0 | P2 | Done | Add a bilingual footer to the documentation portal |
 | [MCPH-30](issues/MCPH-30.md) | [#28](https://github.com/mcphere-hq/mcphere/issues/28) | v1.0.0 | P2 | Done | Add project email contacts to the documentation footer |
 | [MCPH-31](issues/MCPH-31.md) | [#29](https://github.com/mcphere-hq/mcphere/issues/29) | v1.0.0 | P2 | Done | Publish the OSS changelog on the documentation portal |
-| [MCPH-32](issues/MCPH-32.md) | [#30](https://github.com/mcphere-hq/mcphere/issues/30) | v1.0.0 | P2 | Tested locally | Switch guide versions without losing the language or topic |
+| [MCPH-32](issues/MCPH-32.md) | [#30](https://github.com/mcphere-hq/mcphere/issues/30) | v1.0.0 | P2 | Done | Switch guide versions without losing the language or topic |
