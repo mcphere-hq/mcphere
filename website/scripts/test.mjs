@@ -2,7 +2,7 @@ import { testSocial } from './test-social.mjs'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { start } from './preview.mjs'
-import { guides, route } from './guides.mjs'
+import { guides, route, versionLink } from './guides.mjs'
 
 const server = await start(0)
 const url = 'http://127.0.0.1:' + server.httpServer.address().port + (process.env.DOCS_BASE || '/')
@@ -45,6 +45,7 @@ try {
     await page.waitForURL(url + 'ru/')
     for (const lang of ['ru', 'en']) {
       await page.goto(url + lang + '/changelog/')
+      assert.equal(await page.locator('.guide-version').count(), 0)
       assert.equal((await page.locator('.vp-doc h1').innerText()).replace(/\u200b/g,'').trim(),
         lang === 'ru' ? 'История изменений' : 'Changelog')
       assert.match(await page.locator('.vp-doc').innerText(), /Unreleased[\s\S]*0\.2\.0[\s\S]*0\.1\.0/)
@@ -85,6 +86,21 @@ try {
       }
       assert.match(await page.locator('.vp-doc').innerText(), /search_servers/)
     }
+    async function switchVersion(target) {
+      if (width === 390) await page.locator('.VPNavBarHamburger').click()
+      const menu = page.locator('.guide-version:visible')
+      const toggle = menu.locator('button')
+      await toggle.press('Enter')
+      await menu.locator('.choices').waitFor()
+      await toggle.press('Escape')
+      await menu.locator('.choices').waitFor({state:'hidden'})
+      await toggle.press('Enter')
+      await menu.locator('a').filter({ hasText: 'v' + target }).press('Enter')
+      await page.waitForURL(url + 'en/oss/' + target + '/mcp/')
+      await page.locator('.vp-doc h1').filter({ hasText: target === '0.1' ? '(0.1)' : 'Connect' }).waitFor()
+    }
+    await switchVersion('0.1')
+    await switchVersion('0.2')
     if (width === 1440) {
       await page.locator('.VPNavBarTranslations').hover()
       await page.locator('.VPNavBarTranslations').getByText('Русский').click()
@@ -107,11 +123,14 @@ try {
       await page.locator('#localsearch-input').fill('documents.write')
       await page.locator('.VPLocalSearchBox a[href*="/ru/oss/0.2/search/"]').first().waitFor()
     }
+    await page.goto(url + versionLink('ru', 'missing', '0.1').slice(1))
+    await page.locator('#topic-unavailable').waitFor()
+    assert.equal(new URL(page.url()).pathname, new URL(url + 'ru/oss/0.1/').pathname)
     await page.close()
   }
   assert.deepEqual(failures, [])
   assert.equal((await fetch(url + 'missing/')).status, 404)
-  console.log('Passed: EN/RU, 1440/390, profile filter, navigation, language switch, search, 404')
+  console.log('Passed: EN/RU, 1440/390, profile filter, navigation, language and version switching, topic fallback, search, 404')
 } finally {
   await browser?.close()
   server.httpServer.close()

@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { copyFile, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { current, guides, route, versions } from './guides.mjs'
+import { current, guidesFor, route, versionLink, versions } from './guides.mjs'
 
 const out = resolve('.generated')
 if (fileURLToPath(new URL('../', import.meta.url)) !== process.cwd() + '/') {
@@ -35,12 +35,12 @@ async function prepareGuide(lang, version) {
     const path = route(lang, topic, version)
     if (!archived) return add(path, text)
     const label = ru ? 'Открыть актуальную версию' : 'View current version'
-    const link = '[' + label + ' ' + current + '](' + route(lang, topic) + ')'
+    const link = '[' + label + ' ' + current + '](' + versionLink(lang, topic, current) + ')'
     const note = ' (' + version + ')\n\n> ' + (ru ? 'Архив' : 'Archive') + ' · ' + link
     add(path, text.replace(/^# .+/, '$&' + note))
   }
   const links = []
-  for (const guide of guides) {
+  for (const guide of guidesFor(version)) {
     if (!/^(common|oss)\/[a-z0-9-]+$/.test(guide.source)) throw new Error(guide.source)
     const source = resolve(root, lang, guide.source + '.md')
     if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
@@ -53,7 +53,10 @@ async function prepareGuide(lang, version) {
   const heading = lang === 'ru' ? 'Руководство MCPHere' : 'MCPHere guide'
   const intro = lang === 'ru' ? 'Начните с локальной установки и выберите профиль без права записи.' :
     'Start locally and find a connection profile without write access.'
-  addTopic('', '# ' + heading + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
+  const unavailable = ru ? 'В этой версии нет выбранной темы. Выберите раздел ниже.' :
+    'This topic is unavailable in this version. Choose a guide below.'
+  const notice = '<p id="topic-unavailable" role="status">' + unavailable + '</p>'
+  addTopic('', '# ' + heading + '\n\n' + notice + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
 }
 const repo = 'https://github.com/mcphere-hq/mcphere/blob/main/'
 const source = resolve('../CHANGELOG.md')

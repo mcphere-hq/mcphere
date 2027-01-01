@@ -16,6 +16,8 @@ Preview the landing page in [English](http://127.0.0.1:4173/en/) or [Русск�
 
 Open [English](http://127.0.0.1:4173/en/oss/0.2/) or [Русский](http://127.0.0.1:4173/ru/oss/0.2/). Use `PORT=4187 npm run preview` to change the loopback port. Stop with Ctrl+C before rebuilding.
 
+The navigation menu reads the major.minor lines from [guides.mjs](scripts/guides.mjs). Update the full release tag for a patch. When adding a new line, freeze the previous topics under archive/ and keep their line in versions. Restrict a topic to specific lines with its optional versions array if it is missing from older snapshots. Check the same topic in both languages and the fallback to the localized guide index.
+
 Open **Project → Changelog** in [English](http://127.0.0.1:4173/en/changelog/) or [Русский](http://127.0.0.1:4173/ru/changelog/). Both views use the original English entries. Keep release headings at level two so the outline lists releases and leaves change categories in the body.
 
 To check a path prefix, use `DOCS_BASE=/mcphere/ npm run build` and `DOCS_BASE=/mcphere/ npm test` in the same directory. Rebuild without DOCS_BASE before serving at the root. The test starts its own temporary server. It checks both languages, desktop and mobile layouts, navigation, search, a language switch and a missing route.

@@ -1,6 +1,6 @@
 import { social } from '../scripts/social.mjs'
 import { defineConfig } from 'vitepress'
-import { guides, route, versions } from '../scripts/guides.mjs'
+import { guidesFor, route, versions } from '../scripts/guides.mjs'
 
 function locale(lang, label) {
   const ru = lang === 'ru'
@@ -13,10 +13,11 @@ function locale(lang, label) {
         { text: ru ? 'Проект' : 'Project', items: [
           { text: ru ? 'История изменений' : 'Changelog', link: '/' + lang + '/changelog/' },
           { text: ru ? 'Релизы' : 'Releases', link: 'https://github.com/mcphere-hq/mcphere/releases' }
-        ] }
+        ] },
+        { component: 'GuideVersion' }
       ],
       sidebar: Object.fromEntries(versions.map(version => [
-        route(lang, '', version), [{ text: 'MCPHere OSS · ' + version, items: guides.map(guide => ({
+        route(lang, '', version), [{ text: 'MCPHere OSS · ' + version, items: guidesFor(version).map(guide => ({
           text: guide[lang], link: route(lang, guide.source.split('/')[1], version)
         })) }]
       ])),

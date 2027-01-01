@@ -9,6 +9,13 @@ export const current = release.split('.').slice(0, 2).join('.')
 export const versions = [current, '0.1']
 export const route = (lang, topic = '', version = current) =>
   '/' + lang + '/oss/' + version + '/' + (topic ? topic + '/' : '')
+// A guide can limit its availability to specific major.minor lines.
+export const guidesFor = version => guides.filter(g => !g.versions || g.versions.includes(version))
+export function versionLink(lang, topic, version) {
+  if (!topic || guidesFor(version).some(g => g.source.split('/')[1] === topic))
+    return route(lang, topic, version)
+  return route(lang, '', version) + '#topic-unavailable'
+}
 export const documentPaths = lang => ['/' + lang + '/changelog/', ...versions.flatMap(version => [
-  route(lang, '', version), ...guides.map(g => route(lang, g.source.split('/')[1], version))
+  route(lang, '', version), ...guidesFor(version).map(g => route(lang, g.source.split('/')[1], version))
 ])]

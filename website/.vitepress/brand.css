@@ -25,3 +25,6 @@ html {
   --vp-c-brand-2: #bdd9ff;
   --vp-c-brand-soft: #255be638;
 }
+
+#topic-unavailable { display:none }
+#topic-unavailable:target { display:block; padding:12px; background:var(--vp-c-brand-soft); border-radius:8px }
