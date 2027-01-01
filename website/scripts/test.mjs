@@ -8,6 +8,26 @@ const server = await start(0)
 const url = 'http://127.0.0.1:' + server.httpServer.address().port + (process.env.DOCS_BASE || '/')
 let browser
 try {
+  // Headless Chromium hides scrollbars by default, masking layout shifts.
+  browser = await chromium.launch({
+    ignoreDefaultArgs: ['--hide-scrollbars'],
+    args: ['--disable-features=OverlayScrollbar']
+  })
+  const desktop = await browser.newPage({ viewport: { width: 1512, height: 850 } })
+  const positions = () => desktop.evaluate(async () => {
+    await document.fonts.ready
+    return ['.VPNavBarTitle img', '.VPNavBarSearch', '.vp-doc h1'].map(
+      selector => document.querySelector(selector).getBoundingClientRect().left)
+  })
+  for (const lang of ['ru', 'en']) {
+    await desktop.goto(url + route(lang).slice(1))
+    const before = await positions()
+    await desktop.locator('.vp-doc a[href$="/installation/"]').click()
+    await desktop.waitForURL(url + route(lang, 'installation').slice(1))
+    await desktop.locator('.vp-doc pre').first().waitFor()
+    assert.deepEqual(await positions(), before, lang + ' guide navigation shifted horizontally')
+  }
+  await browser.close()
   browser = await chromium.launch()
   await testSocial(browser, url)
   const failures = []

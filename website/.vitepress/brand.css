@@ -1,3 +1,14 @@
+/* Keep the centered navigation aligned across short and long guides. */
+html {
+  scrollbar-gutter: stable;
+}
+
+@supports not (scrollbar-gutter: stable) {
+  html {
+    overflow-y: scroll;
+  }
+}
+
 :root {
   --vp-c-text-1: #102148;
   --vp-c-text-2: #475978;
