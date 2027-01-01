@@ -21,7 +21,7 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-15](issues/MCPH-15.md) | [#13](https://github.com/mcphere-hq/mcphere/issues/13) | v0.6.0 | P1 | Todo | Test a full Registry scan and recovery |
 | [MCPH-16](issues/MCPH-16.md) | [#14](https://github.com/mcphere-hq/mcphere/issues/14) | v0.5.0 | P2 | Todo | Improve English and Russian search |
 | [MCPH-17](issues/MCPH-17.md) | [#15](https://github.com/mcphere-hq/mcphere/issues/15) | v0.6.0 | P2 | Todo | Keep pagination stable during catalog updates |
-| [MCPH-18](issues/MCPH-18.md) | [#16](https://github.com/mcphere-hq/mcphere/issues/16) | v1.0.0 | P1 | In Progress | Prepare bilingual OSS 0.2 guides and retain 0.1 URLs ([live portal](https://docs.mcphere.ru/)) |
+| [MCPH-18](issues/MCPH-18.md) | [#16](https://github.com/mcphere-hq/mcphere/issues/16) | v1.0.0 | P1 | In Progress | OSS 0.2 and 0.1 guides verified over HTTPS on 2027-01-01 UTC ([live portal](https://docs.mcphere.ru/)) |
 | [MCPH-19](issues/MCPH-19.md) | [#17](https://github.com/mcphere-hq/mcphere/issues/17) | v0.1.0 | P0 | Done | Verify integrated changes in GitHub Actions |
 | [MCPH-20](issues/MCPH-20.md) | [#18](https://github.com/mcphere-hq/mcphere/issues/18) | v1.0.0 | P2 | Todo | Prepare the first stable OSS distribution |
 | [MCPH-21](issues/MCPH-21.md) | [#19](https://github.com/mcphere-hq/mcphere/issues/19) | v0.1.0 | P1 | Done | Align catalog and documentation branding and favicons |
@@ -34,3 +34,5 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-28](issues/MCPH-28.md) | [#26](https://github.com/mcphere-hq/mcphere/issues/26) | v0.3.0 | P1 | Todo | Release v0.3.0 — Connection Profiles |
 | [MCPH-29](issues/MCPH-29.md) | [#27](https://github.com/mcphere-hq/mcphere/issues/27) | v1.0.0 | P2 | Done | Add a bilingual footer to the documentation portal |
 | [MCPH-30](issues/MCPH-30.md) | [#28](https://github.com/mcphere-hq/mcphere/issues/28) | v1.0.0 | P2 | Done | Add project email contacts to the documentation footer |
+| [MCPH-31](issues/MCPH-31.md) | [#29](https://github.com/mcphere-hq/mcphere/issues/29) | v1.0.0 | P2 | Tested locally | Publish the OSS changelog on the documentation portal |
+| [MCPH-32](issues/MCPH-32.md) | [#30](https://github.com/mcphere-hq/mcphere/issues/30) | v1.0.0 | P2 | Todo | Switch guide versions without losing the language or topic |

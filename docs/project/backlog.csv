@@ -222,8 +222,10 @@ A classic scrollbar shifted the logo by 7.5 CSS pixels between the index and Ins
 The [v0.2.0 release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) is public. On 2027-01-01 UTC the documentation portal still showed OSS 0.1.
 
 - [ ] Prepare English and Russian OSS 0.2 guides for Verified Permissions. Test installation, strict search and the updatedAt requirement for get_setup against the tag.
-- [ ] Keep existing 0.1 URLs available and verify language switching preserves version and topic.
-- [ ] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
+- [x] Keep existing 0.1 URLs available and verify language switching preserves version and topic.
+- [x] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.
+
+Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphere.ru/ru/) guides for v0.2.0 on 2027-01-01 UTC after [deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53175148591). Both version indexes and all 0.1 and 0.2 topics passed HTTPS checks at 390 and 1440 pixels. CI verified language switching on both versions.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
 MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
 
 ## Acceptance criteria
@@ -372,3 +374,24 @@ MCPH-30,mcphere-hq/mcphere,P2,Core,Done,[MCPH-30] Add project email contacts to 
 - [x] Check the three addresses and localized labels on English and Russian pages.
 - [x] Check keyboard access and layout on desktop and mobile.
 - [x] Verify the published pages after owner approval.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/28
+MCPH-31,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-31] Publish the OSS changelog on the documentation portal,"Let readers find changes by release under Project → Changelog. Keep CHANGELOG.md as the single source. The guide version selector is a separate follow-up (MCPH-32).
+
+## Acceptance criteria
+
+- [x] Generate /ru/changelog/ and /en/changelog/ with localized navigation, an English source notice on the Russian page and a link to the original on GitHub.
+- [x] Show Unreleased and dated releases in the outline. Resolve repository-relative links against GitHub.
+- [x] Remove the archive shortcut from current guides. Preserve previous URLs, the archive notice and the link to the same topic in the current version.
+- [ ] Pass CI, publish after approval and verify both languages, release anchors and existing guide URLs over HTTPS.
+
+## Local verification
+
+Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. The Pages file audit passed. The Russian Project menu and the 0.1.0 outline link also passed a desktop check.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/29
+MCPH-32,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-32] Switch guide versions without losing the language or topic,"Start after MCPH-31. Readers using an earlier release need the matching instructions. Keep the changelog independent of the selected guide version.
+
+## Acceptance criteria
+
+- [ ] Add a keyboard-accessible version menu to the desktop and mobile documentation header. Show the selected major.minor line and identify the current release in both languages.
+- [ ] Switch between v0.2 and v0.1 on the same topic and in the same language. Switching languages must also preserve the selected version and topic.
+- [ ] If the target version lacks a topic, open its localized guide index with a clear explanation. Keep existing URLs, immutable snapshots and the archive notice.
+- [ ] Generate choices from the supported versions list. Update the release checklist so each new minor line is added once and patch releases reuse its entry.
+- [ ] Test both base paths, keyboard navigation, mobile layout and deep links. Verify both live locales after approval.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/30

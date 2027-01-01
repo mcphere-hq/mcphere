@@ -29,5 +29,7 @@ A classic scrollbar shifted the logo by 7.5 CSS pixels between the index and Ins
 The [v0.2.0 release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) is public. On 2027-01-01 UTC the documentation portal still showed OSS 0.1.
 
 - [ ] Prepare English and Russian OSS 0.2 guides for Verified Permissions. Test installation, strict search and the updatedAt requirement for get_setup against the tag.
-- [ ] Keep existing 0.1 URLs available and verify language switching preserves version and topic.
-- [ ] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.
+- [x] Keep existing 0.1 URLs available and verify language switching preserves version and topic.
+- [x] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.
+
+Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphere.ru/ru/) guides for v0.2.0 on 2027-01-01 UTC after [deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53175148591). Both version indexes and all 0.1 and 0.2 topics passed HTTPS checks at 390 and 1440 pixels. CI verified language switching on both versions.

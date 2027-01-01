@@ -18,7 +18,7 @@ Next up is [v0.3.0 — Connection Profiles](development/v0.3.0-plan.md). Follow 
 - **Done** — [MCPH-01](project/issues/MCPH-01.md). GitHub Actions verified the build and restart with the same volume.
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
 - **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts and design [GitHub analysis](project/issues/MCPH-11.md). Only read approved public repositories. Record stable IDs, ETags, archive status and release links. Cite specific lines without copying entire documents.
-- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). Verify the [v0.2.0](releases/v0.2.0.md) guides and preserve the 0.1 URLs.
+- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). The [v0.2.0](releases/v0.2.0.md) guides and previous 0.1 URLs passed live checks on 2027-01-01 UTC.
 - **Done** — [MCPH-21](project/issues/MCPH-21.md) updated catalog and documentation branding. [CI on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both jobs without deploying the site.
 - **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 - **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
@@ -38,7 +38,7 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines | MCPH-11 |
 | [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | Search in English and Russian | MCPH-05, MCPH-16 |
 | [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
-| [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30 |
+| [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30, MCPH-31, MCPH-32 |
 
 Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. The full scan and pagination tests share v0.6.0 because the latter depend on scan measurements.
 
@@ -46,6 +46,8 @@ Completed issues follow the version that shipped them. The Codex check and revis
 
 - [MCPH-29](project/issues/MCPH-29.md) · [#27](https://github.com/mcphere-hq/mcphere/issues/27) · Done · P2 · v1.0.0 — Add a bilingual documentation footer with copyright, license and security links.
 - [MCPH-30](project/issues/MCPH-30.md) · [#28](https://github.com/mcphere-hq/mcphere/issues/28) · Done · P2 · v1.0.0 — Add project email contacts to the documentation footer.
+- [MCPH-31](project/issues/MCPH-31.md) · [#29](https://github.com/mcphere-hq/mcphere/issues/29) · Tested locally · P2 · v1.0.0 — Publish the OSS changelog on the documentation portal.
+- [MCPH-32](project/issues/MCPH-32.md) · [#30](https://github.com/mcphere-hq/mcphere/issues/30) · Todo · P2 · v1.0.0 — Switch guide versions without losing the language or topic after MCPH-31.
 
 **Done** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
 
