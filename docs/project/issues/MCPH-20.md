@@ -1,4 +1,4 @@
-# [MCPH-20] Prepare the first public OSS release
+# [MCPH-20] Prepare the first stable OSS distribution
 
 After MCPH-07, complete acceptance testing for a specific version and obtain publication approval.
 
