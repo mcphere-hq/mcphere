@@ -20,6 +20,7 @@
 ### Fixed
 
 - Render localized social cards for shared documentation pages ([MCPH-26](docs/project/issues/MCPH-26.md)).
+- Keep guide navigation aligned across pages of different lengths. Add project email contacts, license and security links to the bilingual documentation footer.
 
 ## 0.1.0 — 2026-12-31
 

@@ -7,4 +7,4 @@ Use a compact bilingual footer on documentation landing pages and guides. Preser
 - [x] Keep only the MCPHere mark and copyright, Apache License 2.0 and Security links in both languages.
 - [x] Omit the Project, Documentation and Contact columns. Preserve external link arrows.
 - [x] Check the compact desktop row and stacking on narrow screens without horizontal overflow.
-- [ ] Verify keyboard focus and the published links in both locales after approved deployment.
+- [x] Verify keyboard focus and the published links in both locales after approved deployment.

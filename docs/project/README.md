@@ -32,4 +32,5 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-26](issues/MCPH-26.md) | [#24](https://github.com/mcphere-hq/mcphere/issues/24) | v0.2.0 | P1 | Done | Add localized social previews to the documentation portal |
 | [MCPH-27](issues/MCPH-27.md) | [#25](https://github.com/mcphere-hq/mcphere/issues/25) | v0.3.0 | P1 | Todo | Prepare a connection profile for the selected client |
 | [MCPH-28](issues/MCPH-28.md) | [#26](https://github.com/mcphere-hq/mcphere/issues/26) | v0.3.0 | P1 | Todo | Release v0.3.0 — Connection Profiles |
-| [MCPH-29](issues/MCPH-29.md) | [#27](https://github.com/mcphere-hq/mcphere/issues/27) | v1.0.0 | P2 | Tested locally | Add a bilingual footer to the documentation portal |
+| [MCPH-29](issues/MCPH-29.md) | [#27](https://github.com/mcphere-hq/mcphere/issues/27) | v1.0.0 | P2 | Done | Add a bilingual footer to the documentation portal |
+| [MCPH-30](issues/MCPH-30.md) | [#28](https://github.com/mcphere-hq/mcphere/issues/28) | v1.0.0 | P2 | Done | Add project email contacts to the documentation footer |

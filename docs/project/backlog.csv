@@ -299,7 +299,7 @@ MCPH-25,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-25] Release v0.2.0 — Veri
 
 ## Local candidate verification on 2027-01-01
 
-Local v0.2.0 candidate based on 8fdddf2 with uncommitted changes. Four isolated probes, 24 Maven tests and nine direct Codex calls passed. Chromium, REST and MCP agreed on all five profiles. Only the current read-only profile passed both filters. A V2 to V3 upgrade preserved six profiles and 11 events. Fresh install, restart and upgrade each passed 36 checks. Restoring the pre-upgrade dump separately and running v0.1.0 passed 32 checks. Rollback instructions are drafted. Final diff, CI and publication checks remain open.",v0.2.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/23
+Local v0.2.0 candidate based on 8fdddf2 with uncommitted changes. Four isolated probes, 24 Maven tests and nine direct Codex calls passed. Chromium, REST and MCP agreed on all five profiles. Only the current read-only profile passed both filters. A V2 to V3 upgrade preserved six profiles and 11 events. Fresh install, restart and upgrade each passed 36 checks. Restoring the pre-upgrade dump separately and running v0.1.0 passed 32 checks. The application fingerprint matched the earlier upgrade and rollback tests. The repeat passed 46 core, 36 demo, 23 Python and 24 Maven tests. A clean PostgreSQL installation and restart passed 36 checks each with the same six profiles and 11 events. Both documentation builds passed. The candidate diff was reviewed against v0.1.0. Final CI and publication checks remain open.",v0.2.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/23
 MCPH-26,mcphere-hq/mcphere,P1,Core,Done,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links previously had no preview image.
 
 ## Acceptance criteria
@@ -337,11 +337,18 @@ MCPH-28,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-28] Release v0.3.0 — Connection 
 - [ ] Verify manual setup guidance, permission restrictions, changed revisions and withdrawals across the web catalog, REST and MCP.
 - [ ] Test clean installation and upgrade from v0.2.0, document compatibility and rollback, and reconcile the changelog with the candidate.
 - [ ] Obtain publication approval and verify the signed tag, CI, notes and source archives. Record the UTC publication date.",v0.3.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/26
-MCPH-29,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-29] Add a bilingual footer to the documentation portal,"Use a compact bilingual footer on documentation landing pages and guides. Preserve previous and next navigation. Both root and prefixed builds passed locally.
+MCPH-29,mcphere-hq/mcphere,P2,Core,Done,[MCPH-29] Add a bilingual footer to the documentation portal,"Use a compact bilingual footer on documentation landing pages and guides. Preserve previous and next navigation. Both root and prefixed builds passed locally.
 
 ## Acceptance criteria
 
 - [x] Keep only the MCPHere mark and copyright, Apache License 2.0 and Security links in both languages.
 - [x] Omit the Project, Documentation and Contact columns. Preserve external link arrows.
 - [x] Check the compact desktop row and stacking on narrow screens without horizontal overflow.
-- [ ] Verify keyboard focus and the published links in both locales after approved deployment.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/27
+- [x] Verify keyboard focus and the published links in both locales after approved deployment.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/27
+MCPH-30,mcphere-hq/mcphere,P2,Core,Done,[MCPH-30] Add project email contacts to the documentation footer,"Add visible mailto links for hello@mcphere.ru, support@mcphere.ru and security@mcphere.ru to the bilingual footer. Keep the existing license and security policy links.
+
+## Acceptance criteria
+
+- [x] Check the three addresses and localized labels on English and Russian pages.
+- [x] Check keyboard access and layout on desktop and mobile.
+- [x] Verify the published pages after owner approval.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/28

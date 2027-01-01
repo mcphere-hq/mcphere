@@ -8,7 +8,7 @@ Next up is [v0.2.0](development/v0.2.0-plan.md). Follow the [release workflow](d
 
 ## Progress as of 2027-01-01
 
-- **In Progress** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). Final diff, CI and publication checks remain open.
+- **In Progress** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The candidate diff has been reviewed. Final CI and publication checks remain open.
 
 - **Done** — [MCPH-03](project/issues/MCPH-03.md) enforces [review permissions](development/MCPH-03-permissions.md) and records each decision with its author and reason. [CI on 5ee29bd](https://github.com/mcphere-hq/mcphere/actions/runs/53052474491) passed.
 - **Tested locally** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
@@ -44,7 +44,8 @@ Completed issues follow the version that shipped them. The Codex check and revis
 
 ## Upcoming work
 
-- [MCPH-29](project/issues/MCPH-29.md) · [#27](https://github.com/mcphere-hq/mcphere/issues/27) · Tested locally · P2 · v1.0.0 — Add a bilingual documentation footer with copyright, license and security links.
+- [MCPH-29](project/issues/MCPH-29.md) · [#27](https://github.com/mcphere-hq/mcphere/issues/27) · Done · P2 · v1.0.0 — Add a bilingual documentation footer with copyright, license and security links.
+- [MCPH-30](project/issues/MCPH-30.md) · [#28](https://github.com/mcphere-hq/mcphere/issues/28) · Done · P2 · v1.0.0 — Add project email contacts to the documentation footer.
 
 **Tested locally** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
 
