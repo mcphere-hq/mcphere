@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.3.0 — 2027-01-01
+
+[Connection Profiles](docs/releases/v0.3.0.md) is a source release.
+
 ### Added
 
 - Preview an eligible HTTP profile in VS Code Local, Claude Code or Codex format. The catalog identifies the tested client and lists manual setup requirements ([MCPH-27](docs/project/issues/MCPH-27.md)).

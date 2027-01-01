@@ -48,7 +48,7 @@ try {
       assert.equal(await page.locator('.guide-version').count(), 0)
       assert.equal((await page.locator('.vp-doc h1').innerText()).replace(/\u200b/g,'').trim(),
         lang === 'ru' ? 'История изменений' : 'Changelog')
-      assert.match(await page.locator('.vp-doc').innerText(), /Unreleased[\s\S]*0\.2\.0[\s\S]*0\.1\.0/)
+      assert.match(await page.locator('.vp-doc').innerText(), /Unreleased[\s\S]*0\.3\.0[\s\S]*0\.2\.0[\s\S]*0\.1\.0/)
       assert(await page.locator('.vp-doc a[href*="blob/main/docs/"]').count() > 0)
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       if (width === 1440) await page.locator('.VPDocAsideOutline a').filter({hasText:'0.2.0'}).waitFor()
