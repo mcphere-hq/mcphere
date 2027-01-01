@@ -2,7 +2,7 @@
 
 The [public GitHub board](https://github.com/orgs/mcphere-hq/projects/1/views/2) tracks current work. The [CSV snapshot](backlog.csv) and task files reflect the current release plan. Use the stable MCPH key to identify each task across releases.
 
-See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan](../development/v0.2.0-plan.md) and [v0.3.0 plan](../development/v0.3.0-plan.md).
+See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](../development/v0.2.0-plan.md), [v0.3.0 plan](../development/v0.3.0-plan.md) and [v0.4.0 plan](../development/v0.4.0-plan.md).
 
 | ID | Issue | Milestone | Priority | Status | Task |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-07](issues/MCPH-07.md) | [#6](https://github.com/mcphere-hq/mcphere/issues/6) | v1.0.0 | P0 | In Progress | Prepare the core repository for public access |
 | [MCPH-09](issues/MCPH-09.md) | [#7](https://github.com/mcphere-hq/mcphere/issues/7) | v0.1.0 | P1 | Done | Group search results by server |
 | [MCPH-10](issues/MCPH-10.md) | [#8](https://github.com/mcphere-hq/mcphere/issues/8) | v0.1.0 | P1 | Done | Show connection requirements from the Registry |
-| [MCPH-11](issues/MCPH-11.md) | [#9](https://github.com/mcphere-hq/mcphere/issues/9) | v0.4.0 | P1 | In Progress | Extract tool and permission claims from GitHub |
+| [MCPH-11](issues/MCPH-11.md) | [#9](https://github.com/mcphere-hq/mcphere/issues/9) | v0.4.0 | P1 | In Progress | Extract tool and permission claims from GitHub, including the QMD case |
 | [MCPH-12](issues/MCPH-12.md) | [#10](https://github.com/mcphere-hq/mcphere/issues/10) | v0.2.0 | P1 | Done | Independently verify one real distribution |
 | [MCPH-13](issues/MCPH-13.md) | [#11](https://github.com/mcphere-hq/mcphere/issues/11) | v0.2.0 | P1 | Done | Test MCPHere in Codex |
 | [MCPH-14](issues/MCPH-14.md) | [#12](https://github.com/mcphere-hq/mcphere/issues/12) | v0.2.0 | P1 | Done | Bind setup requests to the displayed revision |
@@ -36,3 +36,5 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-30](issues/MCPH-30.md) | [#28](https://github.com/mcphere-hq/mcphere/issues/28) | v1.0.0 | P2 | Done | Add project email contacts to the documentation footer |
 | [MCPH-31](issues/MCPH-31.md) | [#29](https://github.com/mcphere-hq/mcphere/issues/29) | v1.0.0 | P2 | Done | Publish the OSS changelog on the documentation portal |
 | [MCPH-32](issues/MCPH-32.md) | [#30](https://github.com/mcphere-hq/mcphere/issues/30) | v1.0.0 | P2 | Done | Switch guide versions without losing the language or topic |
+| [MCPH-33](issues/MCPH-33.md) | [#31](https://github.com/mcphere-hq/mcphere/issues/31) | v0.4.0 | P1 | Todo | Release v0.4.0 — GitHub permission claims |
+| [MCPH-34](issues/MCPH-34.md) | [#32](https://github.com/mcphere-hq/mcphere/issues/32) | v0.4.0 | P1 | Tested locally | Distinguish verification outcomes from GitHub publisher claims |

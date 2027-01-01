@@ -19,7 +19,11 @@
 
 - **Done** — [MCPH-01](project/issues/MCPH-01.md). GitHub Actions verified the build and restart with the same volume.
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
-- **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts and design [GitHub analysis](project/issues/MCPH-11.md). Only read approved public repositories. Record stable IDs, ETags, archive status and release links. Cite specific lines without copying entire documents.
+- **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts.
+
+- **In Progress** — [GitHub analysis](project/issues/MCPH-11.md) has local checks for pinned README line references and claims-only filtering. The [offline QMD replay](development/MCPH-11-qmd.md) returned seven citations. A synthetic registry profile now shows these citations locally. Independent QMD observations remain open.
+
+- **Tested locally** — [MCPH-34](project/issues/MCPH-34.md) separates missing checks, active mismatches and verified profiles. REST and MCP agreed on the QMD card.
 - **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). The [v0.2.0](releases/v0.2.0.md) guides and previous 0.1 URLs passed live checks on 2027-01-01 UTC.
 - **Done** — [MCPH-21](project/issues/MCPH-21.md) updated catalog and documentation branding. [CI on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both jobs without deploying the site.
 - **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
@@ -37,7 +41,7 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.1.0](https://github.com/mcphere-hq/mcphere/milestone/1) | Compare MCP permissions locally | MCPH-01, MCPH-02, MCPH-04, MCPH-09, MCPH-10, MCPH-19, MCPH-21, MCPH-24 |
 | [v0.2.0](https://github.com/mcphere-hq/mcphere/milestone/2) | Verified Permissions | MCPH-03, MCPH-12, MCPH-13, MCPH-14, MCPH-22, MCPH-23, MCPH-25, MCPH-26 |
 | [v0.3.0](https://github.com/mcphere-hq/mcphere/milestone/7) | [Connection Profiles](development/v0.3.0-plan.md) | MCPH-27, MCPH-28 |
-| [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines | MCPH-11 |
+| [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines using [QMD](project/issues/MCPH-11.md) as a case study | [MCPH-11](project/issues/MCPH-11.md) · [MCPH-34](project/issues/MCPH-34.md) · [MCPH-33](project/issues/MCPH-33.md) · [Plan](development/v0.4.0-plan.md) |
 | [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | Search in English and Russian | MCPH-05, MCPH-16 |
 | [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
 | [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30, MCPH-31, MCPH-32 |

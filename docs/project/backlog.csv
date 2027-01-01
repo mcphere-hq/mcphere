@@ -94,7 +94,25 @@ MCPH-11,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-11] Extract tool and permis
 - [ ] Match the server and version to a repository and exact revision. Record the stable ID, ETag, archive status and release association.
 - [ ] Extract only explicit tool, authentication and permission claims. Link each claim to the source lines at that revision.
 - [ ] Check that a README alone cannot verify permissions. Test changed sources and unavailable repositories.
-- [ ] Never execute repository code or publish README contents or secrets.",v0.4.0,"feature,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/9
+- [ ] Never execute repository code or publish README contents or secrets.
+
+## QMD case for v0.4.0
+
+- [ ] Pin one [QMD](https://github.com/tobi/qmd) release and commit. Cite exact lines for exposed search and retrieval tools, document writes and index writes. Mark missing evidence as unknown.
+- [ ] Compare claims with independent observations for the same profile, revision and environment where available. Separate tool capabilities from process permissions. Without current independent evidence, exclude the profile from read-only results.
+- [ ] Test the claims-only case and a changed revision using offline fixtures. Record reproducible results without running third-party code or adding a runtime dependency.
+
+## Local progress — 2027-01-01
+
+Offline root README citations require a matching repository ID, name, release tag and commit. Tests cover a moved tag, replacement repository, blank lines and a synthetic registry description claiming verified read-only access. The profile remains discoverable but fails both filters.
+
+Passed 52 core checks, 53 demo checks and 25 Maven tests including PostgreSQL. An isolated Compose install passed 53 checks before and after restart with the same volume.
+
+## Offline QMD review
+
+Replayed the separately obtained README for [QMD v2.9.0](https://github.com/tobi/qmd/releases/tag/v2.9.0) at aa247d0ee2e5dc3b83e1270714c0f06ca94e2514. Operator-selected lines yielded five tool citations, an HTTP authentication warning and a CLI index update. The synthetic profile remained UNKNOWN and unverified. No third-party code ran.
+
+Local checks passed (52 core, 53 demo, 27 Maven including PostgreSQL). Offline tests reject missing, archived, mismatched and changed sources. The MCPH-34 local preview shows seven source links. Independent evidence remains open.",v0.4.0,"feature,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/9
 MCPH-12,mcphere-hq/mcphere,P1,Core,Done,[MCPH-12] Independently verify one real distribution,"Use the evidence mechanism from MCPH-04 with an independently reproducible test record.
 
 ## Acceptance criteria
@@ -424,3 +442,26 @@ Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. Verified
 ## Live verification on 2027-01-01 UTC
 
 [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53179702204) and [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53179961919) passed on signed commit 6d18f9a. Chromium verified 32 version transitions between 0.1 and 0.2 across both languages, the guide index and three topics at 390 and 1440 pixels. Switching from [English](https://docs.mcphere.ru/en/oss/0.1/search/) to [Russian](https://docs.mcphere.ru/ru/oss/0.1/search/) retained the topic and version on both lines. The changelog remains independent.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/30
+MCPH-33,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-33] Release v0.4.0 — GitHub permission claims,"Ship one outcome from [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9). Readers can trace a publisher claim to the exact source revision and distinguish it from independent verification.
+
+## Acceptance criteria
+
+- [ ] Reproduce the pinned QMD example offline, including document access, index writes and missing evidence.
+- [ ] Verify that claims alone never grant read-only eligibility. Cover changed revisions and unavailable sources.
+- [ ] Check the web, REST and MCP results, both guide languages, clean installation, upgrade from v0.3.0 and rollback.
+- [ ] Review the changelog, draft notes, CI and source archives against the tested revision.
+- [ ] After approval, verify the signed tag, GitHub release, UTC publication date and both live sites.",v0.4.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/31
+MCPH-34,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-34] Distinguish verification outcomes from GitHub publisher claims,"Support [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9) in v0.4.0. Readers need to tell a missing check from a documented mismatch.
+
+## Acceptance criteria
+
+- [x] Return NOT_VERIFIED, VERIFIED or VERIFICATION_FAILED consistently in catalog results, REST and MCP. Preserve the verified boolean.
+- [x] Require an explicit current mismatch for failure. Missing, stale or unrelated observations must never imply failure.
+- [x] Keep GitHub citations separate from access decisions. Show pinned links on the profile card after visibility checks.
+- [x] Demonstrate the QMD case locally without executing it. Verify strict read-only filtering, changed revisions and client parity.
+
+## Local verification
+
+The synthetic QMD 2.9.0 card returned the same seven pinned publisher citations over REST and MCP. Status was NOT_VERIFIED. Both verified-only and read-only searches excluded it. Chromium checked the dialog at 390 and 1280 px. No QMD code ran.
+
+An integration test covered pending, approved and revoked mismatches through PostgreSQL, REST and the MCP adapter. Core checks covered stale or unrelated observations and blocked setup. Passed 58 core checks, 55 demo checks, 29 Maven tests and 55 checks before and after Compose restart with volume reuse. CI pending.",v0.4.0,"enhancement,api,web,mcp,testing,P1",https://github.com/mcphere-hq/mcphere/issues/32
