@@ -37,3 +37,5 @@ With samples and scheduled imports disabled, a one-off import through RegistryPa
 ## Local candidate verification on 2027-01-01
 
 Codex CLI 0.180.0 discovered four read-only tools over Streamable HTTP. All nine direct calls passed against the local v0.2.0 candidate, including profile comparison, OAuth instructions, exclusion of unknown access and empty configuration for missing or stale updatedAt. This repeat did not test model-driven selection.
+
+Released in [v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). [CI on 92bd594](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) passed.

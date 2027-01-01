@@ -118,7 +118,7 @@ Registry release `io.github.modelcontextprotocol/server-time` 2026.12.25, update
 4. Repeat with separate test copies of the observation. Change only the evidence release version to 0.0.0-test for a revision mismatch. For expiry set checkedAt to 2026-12-29 and validUntil to 2026-12-30. Do not overwrite the live record.
 
 All three interfaces agreed. Unfiltered search always returned the same profile. Strict search returned one profile for current evidence (READ_ONLY_MATCH) and none without evidence or with a different version (INSUFFICIENT_EVIDENCE) or expired evidence (EVIDENCE_EXPIRED). These observations apply only to the tested distribution and environment. They do not establish the behavior of an unrestricted installation.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/10
-MCPH-13,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
+MCPH-13,mcphere-hq/mcphere,P1,Core,Done,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
 
 ## Acceptance criteria
 
@@ -154,8 +154,10 @@ With samples and scheduled imports disabled, a one-off import through RegistryPa
 
 ## Local candidate verification on 2027-01-01
 
-Codex CLI 0.180.0 discovered four read-only tools over Streamable HTTP. All nine direct calls passed against the local v0.2.0 candidate, including profile comparison, OAuth instructions, exclusion of unknown access and empty configuration for missing or stale updatedAt. This repeat did not test model-driven selection.",v0.2.0,"testing,mcp,P1",https://github.com/mcphere-hq/mcphere/issues/11
-MCPH-14,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
+Codex CLI 0.180.0 discovered four read-only tools over Streamable HTTP. All nine direct calls passed against the local v0.2.0 candidate, including profile comparison, OAuth instructions, exclusion of unknown access and empty configuration for missing or stale updatedAt. This repeat did not test model-driven selection.
+
+Released in [v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). [CI on 92bd594](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) passed.",v0.2.0,"testing,mcp,P1",https://github.com/mcphere-hq/mcphere/issues/11
+MCPH-14,mcphere-hq/mcphere,P1,Core,Done,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
 
 ## Acceptance criteria
 
@@ -167,7 +169,9 @@ MCPH-14,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-14] Bind setup requests 
 
 The web catalog sends the exact updatedAt from the selected profile. REST and MCP withhold configuration and return REFRESH_REQUIRED for missing or stale revisions. A withdrawn or hidden ID remains unavailable. In Chromium, a simulated stale card showed a refresh action and no template. Reloading the current card restored the preview.
 
-All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. Publication and CI are pending.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
+All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. The revision guard shipped in v0.2.0.
+
+Released in [v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). [CI on 92bd594](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) passed.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
 MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
 
 ## Acceptance criteria
@@ -287,19 +291,23 @@ MCPH-24,mcphere-hq/mcphere,P1,Core,Done,[MCPH-24] Release MCPHere OSS v0.1.0 fro
 - [x] Verify clean installation, sample profile comparison, REST, MCP, snapshot round trip and persistence.
 - [x] Sign and verify tag v0.1.0 at d19e79913d5911ba329a0789b58cc8fe739216b64e6724c086093e0e8f4dbea4.
 - [x] Verify both source archives against the 139 files in the tag. No prebuilt binaries or site deployment.",v0.1.0,"testing,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/22
-MCPH-25,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-25] Release v0.2.0 — Verified Permissions,"Users can tell which permissions were observed for a specific profile and environment before connecting. Track #3, #10, #11, #12, #20 and #21. The revision check in #12 protects the existing preview. New client formats and connection guidance belong to v0.3.0.
+MCPH-25,mcphere-hq/mcphere,P1,Core,Done,[MCPH-25] Release v0.2.0 — Verified Permissions,"Users can tell which permissions were observed for a specific profile and environment before connecting. Track #3, #10, #11, #12, #20 and #21. The revision check in #12 protects the existing preview. New client formats and connection guidance belong to v0.3.0.
 
 ## Acceptance criteria
 
 - [x] Repeat isolated read and write checks and validate the reader, editor and operator roles, denied writes and audit history.
 - [x] Compare current, write-capable, unknown, expired and mismatched evidence in the UI, REST and MCP. Repeat the Codex scenario.
 - [x] Verify that existing previews disclose no configuration for a missing, changed or withdrawn revision.
-- [ ] Test installation and upgrade from v0.1.0, document rollback and reconcile the changelog with the tagged diff.
-- [ ] Obtain publication approval, verify the signed tag, CI, notes and source archives, then record the UTC publication date.
+- [x] Test installation and upgrade from v0.1.0, document rollback and reconcile the changelog with the tagged diff.
+- [x] Obtain publication approval, verify the signed tag, CI, notes and source archives, then record the UTC publication date.
 
 ## Local candidate verification on 2027-01-01
 
-Local v0.2.0 candidate based on 8fdddf2 with uncommitted changes. Four isolated probes, 24 Maven tests and nine direct Codex calls passed. Chromium, REST and MCP agreed on all five profiles. Only the current read-only profile passed both filters. A V2 to V3 upgrade preserved six profiles and 11 events. Fresh install, restart and upgrade each passed 36 checks. Restoring the pre-upgrade dump separately and running v0.1.0 passed 32 checks. The application fingerprint matched the earlier upgrade and rollback tests. The repeat passed 46 core, 36 demo, 23 Python and 24 Maven tests. A clean PostgreSQL installation and restart passed 36 checks each with the same six profiles and 11 events. Both documentation builds passed. The candidate diff was reviewed against v0.1.0. Final CI and publication checks remain open.",v0.2.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/23
+Local v0.2.0 candidate based on 8fdddf2 with uncommitted changes. Four isolated probes, 24 Maven tests and nine direct Codex calls passed. Chromium, REST and MCP agreed on all five profiles. Only the current read-only profile passed both filters. A V2 to V3 upgrade preserved six profiles and 11 events. Fresh install, restart and upgrade each passed 36 checks. Restoring the pre-upgrade dump separately and running v0.1.0 passed 32 checks. The application fingerprint matched the earlier upgrade and rollback tests. The repeat passed 46 core, 36 demo, 23 Python and 24 Maven tests. A clean PostgreSQL installation and restart passed 36 checks each with the same six profiles and 11 events. Both documentation builds passed. The final diff was reviewed against v0.1.0.
+
+## Publication
+
+Published on 2027-01-01 UTC as a source release. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) · [commit 92bd594](https://github.com/mcphere-hq/mcphere/commit/92bd5943e2a4c59d69d48054b3ce14740779f417587919e8e1951a5e807e93d7) · [main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) · [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53171631012). The signed tag `v0.2.0` resolves to `92bd5943e2a4c59d69d48054b3ce14740779f417587919e8e1951a5e807e93d7`. Verified all 180 tracked files and executable flags in both GitHub source archives, accounting for the Windows line endings of `mvnw.cmd`.",v0.2.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/23
 MCPH-26,mcphere-hq/mcphere,P1,Core,Done,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links previously had no preview image.
 
 ## Acceptance criteria

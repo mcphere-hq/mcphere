@@ -16,8 +16,8 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-10](issues/MCPH-10.md) | [#8](https://github.com/mcphere-hq/mcphere/issues/8) | v0.1.0 | P1 | Done | Show connection requirements from the Registry |
 | [MCPH-11](issues/MCPH-11.md) | [#9](https://github.com/mcphere-hq/mcphere/issues/9) | v0.4.0 | P1 | In Progress | Extract tool and permission claims from GitHub |
 | [MCPH-12](issues/MCPH-12.md) | [#10](https://github.com/mcphere-hq/mcphere/issues/10) | v0.2.0 | P1 | Done | Independently verify one real distribution |
-| [MCPH-13](issues/MCPH-13.md) | [#11](https://github.com/mcphere-hq/mcphere/issues/11) | v0.2.0 | P1 | Tested locally | Test MCPHere in Codex |
-| [MCPH-14](issues/MCPH-14.md) | [#12](https://github.com/mcphere-hq/mcphere/issues/12) | v0.2.0 | P1 | Tested locally | Bind setup requests to the displayed revision |
+| [MCPH-13](issues/MCPH-13.md) | [#11](https://github.com/mcphere-hq/mcphere/issues/11) | v0.2.0 | P1 | Done | Test MCPHere in Codex |
+| [MCPH-14](issues/MCPH-14.md) | [#12](https://github.com/mcphere-hq/mcphere/issues/12) | v0.2.0 | P1 | Done | Bind setup requests to the displayed revision |
 | [MCPH-15](issues/MCPH-15.md) | [#13](https://github.com/mcphere-hq/mcphere/issues/13) | v0.6.0 | P1 | Todo | Test a full Registry scan and recovery |
 | [MCPH-16](issues/MCPH-16.md) | [#14](https://github.com/mcphere-hq/mcphere/issues/14) | v0.5.0 | P2 | Todo | Improve English and Russian search |
 | [MCPH-17](issues/MCPH-17.md) | [#15](https://github.com/mcphere-hq/mcphere/issues/15) | v0.6.0 | P2 | Todo | Keep pagination stable during catalog updates |
@@ -28,7 +28,7 @@ See the [release workflow](../development/release-tracking.md) and [v0.2.0 plan]
 | [MCPH-22](issues/MCPH-22.md) | [#20](https://github.com/mcphere-hq/mcphere/issues/20) | v0.2.0 | P1 | Done | Automate isolated MCP profile verification |
 | [MCPH-23](issues/MCPH-23.md) | [#21](https://github.com/mcphere-hq/mcphere/issues/21) | v0.2.0 | P1 | Done | Verify read and write operations across isolated MCP servers |
 | [MCPH-24](issues/MCPH-24.md) | [#22](https://github.com/mcphere-hq/mcphere/issues/22) | v0.1.0 | P1 | Done | Release MCPHere OSS v0.1.0 from source |
-| [MCPH-25](issues/MCPH-25.md) | [#23](https://github.com/mcphere-hq/mcphere/issues/23) | v0.2.0 | P1 | In Progress | Release v0.2.0 — Verified Permissions |
+| [MCPH-25](issues/MCPH-25.md) | [#23](https://github.com/mcphere-hq/mcphere/issues/23) | v0.2.0 | P1 | Done | Release v0.2.0 — Verified Permissions |
 | [MCPH-26](issues/MCPH-26.md) | [#24](https://github.com/mcphere-hq/mcphere/issues/24) | v0.2.0 | P1 | Done | Add localized social previews to the documentation portal |
 | [MCPH-27](issues/MCPH-27.md) | [#25](https://github.com/mcphere-hq/mcphere/issues/25) | v0.3.0 | P1 | Todo | Prepare a connection profile for the selected client |
 | [MCPH-28](issues/MCPH-28.md) | [#26](https://github.com/mcphere-hq/mcphere/issues/26) | v0.3.0 | P1 | Todo | Release v0.3.0 — Connection Profiles |

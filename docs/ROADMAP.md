@@ -1,17 +1,17 @@
-# MCPHere roadmap after 0.1.0
+# MCPHere roadmap after 0.2.0
 
-[v0.1.0](releases/v0.1.0.md) shipped on 2026-12-31 as a [source release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.1.0). See the [verification report](development/v0.1.0-review.md).
+[v0.2.0](releases/v0.2.0.md) shipped on 2027-01-01 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) · [Verification report](development/v0.2.0-review.md) · [Previous release](releases/v0.1.0.md)
 
-Next up is [v0.2.0](development/v0.2.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/23).
+Next up is [v0.3.0 — Connection Profiles](development/v0.3.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/26).
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)
 
 ## Progress as of 2027-01-01
 
-- **In Progress** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The candidate diff has been reviewed. Final CI and publication checks remain open.
+- **Done** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The signed tag and both source archives were verified.
 
 - **Done** — [MCPH-03](project/issues/MCPH-03.md) enforces [review permissions](development/MCPH-03-permissions.md) and records each decision with its author and reason. [CI on 5ee29bd](https://github.com/mcphere-hq/mcphere/actions/runs/53052474491) passed.
-- **Tested locally** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
+- **Done** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
 
 - **Done** — [MCPH-26](project/issues/MCPH-26.md) published localized social previews for all 11 documentation pages. [Deployment and verification](https://github.com/mcphere-hq/mcphere/actions/runs/53042633375) passed.
 
@@ -24,7 +24,7 @@ Next up is [v0.2.0](development/v0.2.0-plan.md). Follow the [release workflow](d
 - **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 - **Done** — [MCPH-23](project/issues/MCPH-23.md) added [isolated write checks](VERIFY-PROFILES.md) for Filesystem, Git and Memory. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 
-All 26 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
+All 28 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
 
 ## GitHub milestones
 
@@ -38,16 +38,18 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines | MCPH-11 |
 | [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | Search in English and Russian | MCPH-05, MCPH-16 |
 | [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
-| [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20 |
+| [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30 |
 
 Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. The full scan and pagination tests share v0.6.0 because the latter depend on scan measurements.
 
-## Upcoming work
+## Documentation and client checks
 
 - [MCPH-29](project/issues/MCPH-29.md) · [#27](https://github.com/mcphere-hq/mcphere/issues/27) · Done · P2 · v1.0.0 — Add a bilingual documentation footer with copyright, license and security links.
 - [MCPH-30](project/issues/MCPH-30.md) · [#28](https://github.com/mcphere-hq/mcphere/issues/28) · Done · P2 · v1.0.0 — Add project email contacts to the documentation footer.
 
-**Tested locally** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
+**Done** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
+
+## Acceptance scenarios
 
 | Task | Acceptance criteria |
 |---|---|
