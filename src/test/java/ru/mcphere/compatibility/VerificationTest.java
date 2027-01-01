@@ -21,7 +21,9 @@ class VerificationTest {
     private void denied(ProfileResolver service, Entry entry) {
         var result = service.assess(entry);
         assertFalse(result.verified());
-        assertTrue(Setup.resolve(entry,result,"vscode").configuration().isEmpty());
+        for (var client : List.of("vscode","claude-code","codex")) {
+            assertTrue(Setup.resolve(entry,result,client).configuration().isEmpty());
+        }
     }
 
     @Test void requiresIndependentCurrentEvidenceForThisEnvironment() {
@@ -33,6 +35,16 @@ class VerificationTest {
         denied(new ProfileResolver(now,"other",List.of(proof)),entry);
         denied(new ProfileResolver(Clock.offset(now,Duration.ofDays(1800)),"lab",List.of(proof)),entry);
         assertThrows(IllegalArgumentException.class, () -> new ProfileResolver(now,"lab",List.of(proof,proof)));
+    }
+
+    @Test void codexKeepsPunctuationInOneServerName() {
+        var record = json.readValue(json.writeValueAsString(proof)
+                .replace("L-wiki-v1", "L-wiki.v1:local").replace("vscode", "codex"), Verification.class);
+        var assessment = new ProfileResolver(now,"lab",List.of(record)).assess(record.subject());
+        var setup = Setup.resolve(record.subject(), assessment, "codex");
+        assertEquals("VERIFIED_TEMPLATE", setup.reason());
+        assertEquals("[mcp_servers.\"mcphere-L-wiki.v1:local\"]\nurl = \"https://wiki.example.invalid/mcp\"\n", setup.toml());
+        assertNull(Setup.resolve(record.subject(), assessment, "vscode").toml());
     }
 
     @Test void bindsEveryMaterialFieldEvenAtTheSameTimestamp() {

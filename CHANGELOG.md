@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Preview an eligible HTTP profile in VS Code Local, Claude Code or Codex format. The catalog identifies the tested client and lists manual setup requirements ([MCPH-27](docs/project/issues/MCPH-27.md)).
+
 ## 0.2.0 — 2027-01-01
 
 [Verified Permissions](docs/releases/v0.2.0.md) is a source release. Review the setup compatibility change before upgrading.

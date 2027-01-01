@@ -24,7 +24,7 @@ const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="c
 document.querySelectorAll('i[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','&':'&amp;'}[k]));
 const label=m=>m.source==='DEMO'?'Профиль '+m.profileId:m.source==='LOCAL'?m.profileId:m.name;
-const client=m=>({vscode:'VS Code',desktop:'Desktop',unknown:'Клиент не указан'}[m.client]||m.client);
+const client=m=>({vscode:'VS Code','claude-code':'Claude Code',codex:'Codex',desktop:'Desktop',unknown:'Клиент не указан'}[m.client]||m.client);
 const auth=m=>({OAUTH:'OAuth',TOKEN:'Токен',NONE:'Без авторизации',UNKNOWN:'Нет данных'}[m.auth]);
 const evidence=m=>m.verified?(m.source==='DEMO'?'Учебная проверка':'Проверено'):({PUBLISHER_DOCS:'По документации',TESTED:'Нет действующего подтверждения',UNKNOWN:'Нет данных'}[m.evidence]);
 const secretLabel=m=>({REQUIRED:'Секрет обязателен',DECLARED:'Указан секрет'}[m.registry?.secret]||'Нет сведений');
@@ -231,6 +231,54 @@ async function exactProfile(serverId,profileId){
   const data=await request('/servers?'+new URLSearchParams({serverId,profileId}));
   return data.matches[0];
 }
+function connection(m,token){
+  const select=byId('setup-client'), output=byId('setup-output');
+  const steps={
+    DEPRECATED:'Выберите действующий профиль.',
+    UNSUPPORTED_CLIENT:'Выберите VS Code, Claude Code или Codex.',
+    UNSUPPORTED_PROFILE:'Выберите профиль, проверенный в VS Code, Claude Code или Codex.',
+    UNSUPPORTED_TRANSPORT:'Выберите профиль с транспортом HTTP.',
+    NOT_VERIFIED:'Для этой версии и среды нужна проверка прав.',
+    EVIDENCE_EXPIRED:'Срок проверки истёк. Проверьте права заново.',
+    MANUAL_CONFIGURATION:'Настройте подключение вручную по инструкции автора.',
+    FORMAT_ONLY:'Изменён только формат. Проверьте права в выбранном клиенте перед подключением.',
+    VERIFIED_TEMPLATE:'Добавьте запись сервера в файл, сохранив остальные настройки.'
+  };
+  const labels={OAUTH:'OAuth',TOKEN:'токен',CHECK_AUTH:'уточнить способ входа',HEADERS:'заголовки',
+    ENVIRONMENT:'переменные окружения',CHECK_SECRET:'уточнить требования к секрету'};
+  if([...select.options].some(o=>o.value===m.client))select.value=m.client;
+  let sequence=0;
+  async function load(copy=false){
+    const current=++sequence;
+    const params=new URLSearchParams({client:select.value,updatedAt:m.updatedAt});
+    output.textContent='Проверяем профиль…';
+    try{
+      const setup=await request('/profiles/'+encodeURIComponent(m.profileId)+'/setup?'+params);
+      if(token!==dialogRequest||current!==sequence)return;
+      if(setup.reason==='REFRESH_REQUIRED'){
+        panel.innerHTML='<p>Профиль изменился. Обновите карточку и проверьте разрешения ещё раз.</p><button class="outline" id="refresh-profile">Обновить карточку</button>';
+        byId('refresh-profile').onclick=()=>detail(m.serverId,m.profileId);
+        return;
+      }
+      const inputs=setup.manualInputs.map(k=>labels[k]||k).join(', ');
+      output.innerHTML='<p>'+esc(steps[setup.reason]||setup.nextStep)+'</p>'+
+        (inputs?'<p>Проверьте вручную — '+esc(inputs)+'. Не передавайте секреты в каталог.</p>':'');
+      if(setup.mode!=='PREVIEW')return;
+      const config=setup.toml??JSON.stringify(setup.configuration,null,2);
+      const format=setup.toml?'TOML':'JSON';
+      output.insertAdjacentHTML('beforeend',`<p>${esc(setup.file)} · ${esc(setup.transport)}</p>
+        <pre>${esc(config)}</pre><button id="copy" class="outline">Скопировать ${format}</button>`);
+      const button=byId('copy');
+      button.onclick=()=>load(true);
+      if(copy){
+        try{await navigator.clipboard.writeText(config);button.textContent='Скопировано';}
+        catch{button.textContent='Выделите текст вручную';}
+      }
+    }catch(error){if(token===dialogRequest&&current===sequence)output.textContent=error.message;}
+  }
+  select.onchange=()=>load();
+  load();
+}
 async function detail(serverId,id){
   const token=openPanel('Карточка сервера');
   try{
@@ -238,15 +286,8 @@ async function detail(serverId,id){
     let m=id?card.profiles.find(p=>p.profileId===id):card.profiles[0];
     if(!m&&id&&card.truncated)m=await exactProfile(serverId,id);
     if(!m)throw new Error('Профиль недоступен.');
-    const params=new URLSearchParams({client:m.client,updatedAt:m.updatedAt});
-    const setup=await request('/profiles/'+encodeURIComponent(m.profileId)+'/setup?'+params);
     if(token!==dialogRequest)return;
-    if(setup.reason==='REFRESH_REQUIRED'){
-      panel.innerHTML='<p>Профиль изменился. Обновите карточку и проверьте разрешения ещё раз.</p><button class="outline" id="refresh-profile">Обновить карточку</button>';
-      byId('refresh-profile').onclick=()=>detail(serverId,m.profileId);
-      return;
-    }
-    const config=JSON.stringify(setup.configuration,null,2),demo=m.source==='DEMO';
+    const demo=m.source==='DEMO';
     byId('modal-title').textContent=m.title+' · '+label(m);
     const fields=[
       ['Сервер',m.name+' · '+m.version],['Клиент',client(m)+(m.clientVersion!=='unknown'?' '+m.clientVersion:'')],
@@ -270,12 +311,14 @@ async function detail(serverId,id){
       <a class="outline" download="review-draft.json" href="/api/v1/profiles/${encodeURIComponent(m.profileId)}/review-draft?updatedAt=${encodeURIComponent(m.updatedAt)}">Скачать черновик проверки</a>`:''}
       <h3>Подключение</h3>
       ${demo?'<p>Это учебный профиль. Адрес example.invalid не работает в сети.</p>':''}
-      ${setup.mode==='PREVIEW'?`<p>Пример для .vscode/mcp.json</p><pre>${esc(config)}</pre>
-      ${demo?'':'<button id="copy" class="outline">Скопировать JSON</button>'}`:
-      '<p>Готового шаблона нет. Сверьте клиент, адрес и способ входа с инструкцией автора.</p>'}
+      <label for="setup-client">Формат для клиента</label>
+      <select id="setup-client"><option value="vscode">VS Code (.vscode/mcp.json)</option>
+        <option value="claude-code">Claude Code (.mcp.json)</option>
+        <option value="codex">Codex (.codex/config.toml)</option></select>
+      <div id="setup-output" aria-live="polite"></div>
       <div class="row"><a class="outline" href="${detailsUrl(m)}">Ссылка на карточку</a>
       ${card.profiles.length===2?'<button id="pair" class="outline">Сравнить оба профиля</button>':''}</div>`;
-    if(byId('copy'))copyButton(config);
+    connection(m,token);
     if(byId('pair'))byId('pair').onclick=()=>compare(card.profiles.map(p=>p.profileId));
   }catch(e){if(token===dialogRequest)panel.textContent=e.message;}
 }

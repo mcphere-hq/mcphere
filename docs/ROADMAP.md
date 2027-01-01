@@ -2,6 +2,8 @@
 
 [v0.2.0](releases/v0.2.0.md) shipped on 2027-01-01 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) · [Verification report](development/v0.2.0-review.md) · [Previous release](releases/v0.1.0.md)
 
+**Tested locally** — [MCPH-27](project/issues/MCPH-27.md) covers VS Code Local, Claude Code and Codex HTTP previews. CI is pending.
+
 Next up is [v0.3.0 — Connection Profiles](development/v0.3.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/26).
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)

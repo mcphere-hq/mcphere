@@ -159,3 +159,6 @@ tr:nth-child(even){background:var(--soft)}
 .versions{display:inline-flex;align-items:center;gap:6px;align-self:start;font-size:13px;font-weight:600}
 .versions svg{width:15px;height:15px}
 #back-to-servers{font-size:14px;font-weight:600}
+
+#setup-client{display:block;width:100%;margin:8px 0 12px;padding:10px 12px;border:1px solid #a9bceb;border-radius:8px;background:white}
+#setup-client:focus-visible{outline:2px solid #2455df;outline-offset:2px}

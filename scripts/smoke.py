@@ -129,8 +129,36 @@ def run():
     check(tool("get_server",id=card["serverId"])["profiles"]==card["profiles"],"MCP card equals REST")
     check(tool("compare_profiles",profiles="A,B")["additionalPermissions"]==pair["additionalPermissions"],
           "MCP comparison equals REST")
-    check(tool("get_setup",id="A",client="vscode",updatedAt=revision)["configuration"]==preview["configuration"],
-          "MCP setup equals REST")
+    for name,file,reason in [("vscode",".vscode/mcp.json","VERIFIED_TEMPLATE"),
+                             ("claude-code",".mcp.json","FORMAT_ONLY")]:
+        expected=json.loads((ROOT/"scripts/fixtures/setup"/(name+".json")).read_text())
+        params={"client":name,"updatedAt":revision}
+        rest=call("/api/v1/profiles/A/setup?"+parse.urlencode(params))
+        check(rest==tool("get_setup",id="A",**params),name+" MCP matches REST")
+        check(rest["configuration"]==expected and rest["file"]==file and rest["reason"]==reason
+              and rest["transport"]=="HTTP" and rest["testedClient"]=="vscode"
+              and rest["manualInputs"]==[] and rest["mode"]=="PREVIEW",name+" fixture")
+    codex_params={"client":"codex","updatedAt":revision}
+    codex=call("/api/v1/profiles/A/setup?"+parse.urlencode(codex_params))
+    check(codex==tool("get_setup",id="A",**codex_params),"Codex MCP matches REST")
+    check(codex["file"]==".codex/config.toml" and codex["reason"]=="FORMAT_ONLY"
+          and codex["testedClient"]=="vscode" and codex["mode"]=="PREVIEW"
+          and codex["toml"]==(ROOT/"scripts/fixtures/setup/codex.toml").read_text()
+          and codex["configuration"]=={"mcp_servers":{"mcphere-A":{"url":"https://example.invalid/docs/A/mcp"}}},
+          "Codex TOML and structured configuration")
+    for profile,name,stamp,reason in [
+            ("B","codex",both[1]["updatedAt"],"MANUAL_CONFIGURATION"),
+            ("A","codex","stale","REFRESH_REQUIRED"),
+            ("B","claude-code",both[1]["updatedAt"],"MANUAL_CONFIGURATION"),
+            ("A","desktop",revision,"UNSUPPORTED_CLIENT"),
+            ("A","claude-code","stale","REFRESH_REQUIRED")]:
+        params={"client":name,"updatedAt":stamp}
+        rest=call("/api/v1/profiles/"+profile+"/setup?"+parse.urlencode(params))
+        check(rest==tool("get_setup",id=profile,**params),reason+" MCP matches REST")
+        check(rest["reason"]==reason and rest["nextStep"] and not rest["configuration"]
+              and not rest.get("toml") and rest["mode"]=="INSTRUCTIONS",reason)
+        if profile=="B":
+            check(rest["manualInputs"]==["OAUTH"],"OAuth guidance")
     for args in [{},{"updatedAt":"2000-01-01T00:00:00Z"}]:
         stale=tool("get_setup",id="A",client="vscode",**args)
         check(stale["reason"]=="REFRESH_REQUIRED" and not stale["configuration"],"MCP requires reviewed revision")

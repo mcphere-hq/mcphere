@@ -148,7 +148,7 @@ public final class CatalogQuery {
         if (!Profile.identifier(client) || !Profile.identifier(id)) throw new IllegalArgumentException("Missing client or profile");
         var entry = profiles(List.of(id)).getFirst();
         if (!entry.updatedAt().toString().equals(updatedAt)) {
-            return new Setup(id, client, null, "INSTRUCTIONS", "REFRESH_REQUIRED", null, Map.of());
+            return Setup.refresh(id, client);
         }
         return Setup.resolve(entry, resolver.assess(entry), client.toLowerCase(Locale.ROOT));
     }

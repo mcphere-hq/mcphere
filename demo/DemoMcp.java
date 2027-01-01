@@ -11,7 +11,7 @@ final class DemoMcp {
             List.of("q","access","client","transport","auth","verified","limit","offset","group","serverId","profileId","declaration"), List.of()),
         tool("get_server","Read the server by UUID.",List.of("id"),List.of("id")),
         tool("compare_profiles","Compare two or three comma-separated profile IDs.",List.of("profiles"),List.of("profiles")),
-        tool("get_setup","Use updatedAt from the selected profile. Refresh on REFRESH_REQUIRED.",List.of("id","client","updatedAt"),List.of("id","client"))
+        tool("get_setup","Choose vscode, claude-code or codex. FORMAT_ONLY does not verify the selected client. Use updatedAt from the selected profile. Refresh on REFRESH_REQUIRED.",List.of("id","client","updatedAt"),List.of("id","client"))
     );
 
     static Map<String,Object> tool(String name, String description, List<String> keys, List<String> required) {
