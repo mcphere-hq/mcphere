@@ -26,7 +26,9 @@ try {
     for (const lang of ['ru', 'en']) {
       const landing = url + lang + '/'
       await page.goto(landing)
-      assert.deepEqual(await page.locator('.site-footer a').allTextContents(),
+      assert.deepEqual(await page.locator('.footer-contacts a').evaluateAll(links => links.map(a => [a.textContent, a.href])),
+        ['hello', 'support', 'security'].map(name => [name+'@mcphere.ru', 'mailto:'+name+'@mcphere.ru']))
+      assert.deepEqual(await page.locator('.footer-legal a').allTextContents(),
         ['© 2027 MCPHere', 'Apache License 2.0', lang === 'ru' ? 'Безопасность' : 'Security'])
       const portal = page.locator('.portal')
       const filter = portal.getByRole('switch')
