@@ -6,7 +6,8 @@ The first public release should help users choose a working MCP connection profi
 
 ## Progress as of 2027-01-01
 
-- **In Progress** — [MCPH-03](project/issues/MCPH-03.md) defines reader, editor and operator permissions and audit requirements.
+- **Done** — [MCPH-03](project/issues/MCPH-03.md) enforces [review permissions](development/MCPH-03-permissions.md) and records each decision with its author and reason. [CI on 5ee29bd](https://github.com/mcphere-hq/mcphere/actions/runs/53052474491) passed.
+- **In Progress** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
 
 - **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 - **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
@@ -29,9 +30,9 @@ Milestones group planned work. They do not set release dates or publish artifact
 | Milestone | Scope | Tasks |
 |---|---|---|
 | v0.1.0 | Core MVP | MCPH-01 |
-| v0.2.0 | Registry & Verification | MCPH-02, MCPH-03, MCPH-04, MCPH-10, MCPH-12, MCPH-15, MCPH-19, MCPH-22, MCPH-23, MCPH-26 |
+| v0.2.0 | Registry & Verification | MCPH-02, MCPH-03, MCPH-04, MCPH-10, MCPH-12, MCPH-14, MCPH-15, MCPH-19, MCPH-22, MCPH-23, MCPH-26 |
 | v0.3.0 | GitHub Discovery | MCPH-11 |
-| v0.4.0 | Search & Client Integration | MCPH-05, MCPH-09, MCPH-13, MCPH-14, MCPH-16, MCPH-17 |
+| v0.4.0 | Search & Client Integration | MCPH-05, MCPH-09, MCPH-13, MCPH-16, MCPH-17 |
 | v1.0.0 | Public Release | MCPH-07, MCPH-18, MCPH-20, MCPH-21 |
 
 ## Next iteration

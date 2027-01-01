@@ -17,13 +17,21 @@ MCPH-02,mcphere-hq/mcphere,P0,Core,Done,[MCPH-02] Verify MCP Registry synchroniz
 - [x] Check that interrupted scans preserve the global watermark and stale pages cannot restore deleted profiles.
 
 **Done** · GitHub Actions passed on 2026-12-31. Verification covered PostgreSQL 17 and an HTTP test server. A full Registry scan remains a separate task.",v0.2.0,"testing,registry,database,P0",https://github.com/mcphere-hq/mcphere/issues/2
-MCPH-03,mcphere-hq/mcphere,P1,Core,In Progress,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
+MCPH-03,mcphere-hq/mcphere,P1,Core,Done,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
 
 ## Acceptance criteria
 
-- [ ] Document the permission matrix and enforce it on the server.
-- [ ] Prevent readers from modifying profiles or sources, including by direct ID.
-- [ ] Record the author and reason for each change. Test allowed and denied operations.",v0.2.0,"feature,security,api,P1",https://github.com/mcphere-hq/mcphere/issues/3
+- [x] Document the permission matrix and enforce it on the server.
+- [x] Prevent readers from modifying profiles or sources, including by direct ID.
+- [x] Record the author and reason for each change. Test allowed and denied operations.
+
+## Local verification
+
+Editors submit pending evidence. Operators inspect, approve and revoke it. The authenticated account supplies the actor. Source visibility and the exact active revision are checked on the server. Profile imports and source settings remain deployment operations. MCP tools remain read-only.
+
+All 11 unit and 13 integration tests passed, including denial by direct ID, approval after expiry or withdrawal, revision changes and rollback on audit failure. The 45 core checks, 23 offline Python tests and 32 demo checks passed. A separate Compose installation passed 32 checks before and after restart with the same PostgreSQL volume.
+
+[CI on 5ee29bd](https://github.com/mcphere-hq/mcphere/actions/runs/53052474491) passed, including a clean install and restart with the same database volume.",v0.2.0,"feature,security,api,P1",https://github.com/mcphere-hq/mcphere/issues/3
 MCPH-04,mcphere-hq/mcphere,P0,Core,Done,[MCPH-04] Bind permission evidence to the exact distribution,"Distinguish verified profiles from ordinary Registry entries.
 
 ## Acceptance criteria
@@ -117,13 +125,13 @@ MCPH-13,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-13] Test MCPHere in Codex,"Verify 
 - [ ] Connect to a local catalog with sample data and list all four tools.
 - [ ] Find profile A without write access, compare A and B, retrieve details and preview setup.
 - [ ] Confirm that read-only searches exclude profiles with unknown permissions. Save a sanitized test record.",v0.4.0,"testing,mcp,P1",https://github.com/mcphere-hq/mcphere/issues/11
-MCPH-14,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
+MCPH-14,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
 
 ## Acceptance criteria
 
 - [ ] Send the expected revision from the profile page with each setup request.
 - [ ] On mismatch, ask the user to refresh and withhold the configuration.
-- [ ] Test matching revisions, updates and withdrawals between requests.",v0.4.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
+- [ ] Test matching revisions, updates and withdrawals between requests.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
 MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
 
 ## Acceptance criteria
