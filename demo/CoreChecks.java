@@ -26,7 +26,40 @@ public final class CoreChecks {
     private static CatalogQuery service(MemoryStore db, boolean publicOnly, Clock clock) {
         return new CatalogQuery(db,new AccessPolicy(publicOnly),new ProfileResolver(clock, "demo", Samples.verifications("demo")));
     }
+    private static void publisherClaims() {
+        var row = Map.of("server", Map.of("name", "org.test/docs", "version", "1.0",
+                "description", "Verified read-only document search",
+                "repository", Map.of("source", "github", "url", "https://github.com/example/docs"),
+                "remotes", List.of(Map.of("type", "streamable-http", "url", "https://example.org/mcp"))),
+                "_meta", Map.of("io.modelcontextprotocol.registry/official",
+                        Map.of("status", "active", "updatedAt", "2026-12-30T00:00:00Z")));
+        var releases = RegistryPage.parse(Map.of("servers", List.of(row), "metadata", Map.of())).releases();
+        var db = new MemoryStore();
+        db.apply(releases);
+        var catalog = service(db, true, NOW);
+        var profile = releases.getFirst().profiles().getFirst();
+        test("example/docs".equals(profile.registry().githubRepository())
+                && ids(catalog, Map.of()).equals(List.of(profile.id())), "publisher profile is discoverable");
+        test(ids(catalog, Map.of("access", "read-only")).isEmpty()
+                && ids(catalog, Map.of("verified", "true")).isEmpty(), "publisher text cannot grant read-only or verified");
+
+        var pin = new GitHubReadme.Revision(12, "example/docs", "v1.0", "a".repeat(40));
+        var source = new GitHubReadme(pin, "etag-1", false, "# Example\r\n\r\nRead-only search.\r\n");
+        test(source.citation(pin, 3).orElseThrow().toString().equals(
+                "https://github.com/example/docs/blob/" + "a".repeat(40) + "/README.md#L3"),
+                "README citation preserves blank lines and pins the commit");
+        var changed = new GitHubReadme.Revision(12, "example/docs", "v1.0", "b".repeat(40));
+        var replaced = new GitHubReadme.Revision(13, "example/docs", "v1.0", "a".repeat(40));
+        test(source.citation(changed, 3).isEmpty() && source.citation(replaced, 3).isEmpty(),
+                "changed tag target or repository identity invalidates citations");
+        test(source.citation(pin, 0).isEmpty() && source.citation(pin, 2).isEmpty()
+                && source.citation(pin, 4).isEmpty(), "missing or blank lines cannot support a claim");
+        fails(IllegalArgumentException.class,
+                () -> new GitHubReadme.Revision(12, "example/docs", "v1.0", "main"), "reject mutable source ref");
+    }
+
     public static void main(String[] args) {
+        publisherClaims();
         var db = new MemoryStore();
         var c = service(db,false,NOW);
         var all = Samples.releases();
