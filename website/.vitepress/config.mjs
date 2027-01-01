@@ -8,7 +8,13 @@ function locale(lang, label) {
   return {
     lang, label, link: '/' + lang + '/',
     themeConfig: {
-      nav: [{ text: ru ? 'Руководство' : 'Guide', link: home }],
+      nav: [
+        { text: ru ? 'Руководство' : 'Guide', link: home },
+        { text: ru ? 'Проект' : 'Project', items: [
+          { text: ru ? 'История изменений' : 'Changelog', link: '/' + lang + '/changelog/' },
+          { text: ru ? 'Релизы' : 'Releases', link: 'https://github.com/mcphere-hq/mcphere/releases' }
+        ] }
+      ],
       sidebar: Object.fromEntries(versions.map(version => [
         route(lang, '', version), [{ text: 'MCPHere OSS · ' + version, items: guides.map(guide => ({
           text: guide[lang], link: route(lang, guide.source.split('/')[1], version)

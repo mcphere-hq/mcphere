@@ -2,13 +2,13 @@ import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { lstat, readFile, readdir } from 'node:fs/promises'
 import { join } from 'node:path'
-import { guidePaths } from './guides.mjs'
+import { documentPaths } from './guides.mjs'
 
 // Only the root build is eligible for the custom domain.
 const root = '.generated/.vitepress/dist'
 const locales = ['en', 'ru']
 const routes = ['/', ...locales.flatMap(lang => [
-  '/' + lang + '/', ...guidePaths(lang)
+  '/' + lang + '/', ...documentPaths(lang)
 ])]
 const expected = new Set(['mark.svg', 'favicon.ico', 'apple-touch-icon.png',
   'docs-en.png', 'docs-ru.png', '404.html', 'hashmap.json', 'vp-icons.css',
@@ -36,7 +36,7 @@ async function inspect(dir) {
       const content = data.toString()
       const ids = JSON.parse(content.match(/"documentIds":(\{[^}]*\})/)[1])
       const urls = Object.values(ids).map(id => id.split('#')[0])
-      const allowed = lang === 'root' ? [] : [...guidePaths(lang)]
+      const allowed = lang === 'root' ? [] : [...documentPaths(lang)]
       assert.deepEqual(new Set(urls), new Set(allowed), name)
     }
   }

@@ -32,12 +32,12 @@ async function prepareGuide(lang, version) {
   const root = archived ? resolve('archive', version) : docs
   const ru = lang === 'ru'
   function addTopic(topic, text) {
-    const other = archived ? current : '0.1'
-    const label = archived ? (ru ? 'Открыть актуальную версию' : 'View current version')
-      : (ru ? 'Архив' : 'Archive')
-    const link = '[' + label + ' ' + other + '](' + route(lang, topic, other) + ')'
-    const note = archived ? ' (' + version + ')\n\n> ' + (ru ? 'Архив' : 'Archive') + ' · ' + link : ''
-    add(route(lang, topic, version), archived ? text.replace(/^# .+/, '$&' + note) : text + '\n' + link + '\n')
+    const path = route(lang, topic, version)
+    if (!archived) return add(path, text)
+    const label = ru ? 'Открыть актуальную версию' : 'View current version'
+    const link = '[' + label + ' ' + current + '](' + route(lang, topic) + ')'
+    const note = ' (' + version + ')\n\n> ' + (ru ? 'Архив' : 'Archive') + ' · ' + link
+    add(path, text.replace(/^# .+/, '$&' + note))
   }
   const links = []
   for (const guide of guides) {
@@ -55,7 +55,17 @@ async function prepareGuide(lang, version) {
     'Start locally and find a connection profile without write access.'
   addTopic('', '# ' + heading + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
 }
+const repo = 'https://github.com/mcphere-hq/mcphere/blob/main/'
+const source = resolve('../CHANGELOG.md')
+if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
+const changelog = (await readFile(source, 'utf8'))
+  .replace(/^# Changelog\s+/, '')
+  .replace(/\]\((?!https?:|#)([^)]+)\)/g, '](' + repo + '$1)')
 for (const lang of ['ru', 'en']) {
+  const title = lang === 'ru' ? 'История изменений' : 'Changelog'
+  const credit = lang === 'ru' ? 'На английском языке · [Оригинал на GitHub]' : '[View source on GitHub]'
+  add('/' + lang + '/changelog/', '---\nsidebar: false\noutline: 2\n---\n# ' + title +
+    '\n\n*' + credit + '(' + repo + 'CHANGELOG.md)*\n\n' + changelog)
   for (const version of versions) await prepareGuide(lang, version)
   add('/' + lang + '/', landing(lang, '../../'))
 }

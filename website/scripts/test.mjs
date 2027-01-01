@@ -44,6 +44,13 @@ try {
     await page.locator('.portal a[lang="ru"]').click()
     await page.waitForURL(url + 'ru/')
     for (const lang of ['ru', 'en']) {
+      await page.goto(url + lang + '/changelog/')
+      assert.equal((await page.locator('.vp-doc h1').innerText()).replace(/\u200b/g,'').trim(),
+        lang === 'ru' ? 'История изменений' : 'Changelog')
+      assert.match(await page.locator('.vp-doc').innerText(), /Unreleased[\s\S]*0\.2\.0[\s\S]*0\.1\.0/)
+      assert(await page.locator('.vp-doc a[href*="blob/main/docs/"]').count() > 0)
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
+      if (width === 1440) await page.locator('.VPDocAsideOutline a').filter({hasText:'0.2.0'}).waitFor()
       const landing = url + lang + '/'
       await page.goto(landing)
       assert.deepEqual(await page.locator('.footer-contacts a').evaluateAll(links => links.map(a => [a.textContent, a.href])),
@@ -83,7 +90,9 @@ try {
       await page.locator('.VPNavBarTranslations').getByText('Русский').click()
       await page.waitForURL(url + 'ru/oss/0.2/mcp/')
       assert.match(await page.locator('.vp-doc').innerText(), /updatedAt/)
-      await page.locator('.vp-doc a[href$="/ru/oss/0.1/mcp/"]').click()
+      assert.equal(await page.locator('.vp-doc a[href*="/oss/0.1/"]').count(), 0)
+      await page.goto(url + 'ru/oss/0.1/mcp/')
+      await page.waitForLoadState('networkidle')
       await page.waitForURL(url + 'ru/oss/0.1/mcp/')
       await page.locator('.vp-doc h1').filter({ hasText: '(0.1)' }).waitFor()
       assert.doesNotMatch(await page.locator('.vp-doc').innerText(), /updatedAt/)

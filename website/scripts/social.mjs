@@ -1,4 +1,5 @@
 const descriptions = {
+  changelog: ['See what changed in each MCPHere OSS release.', 'История изменений и даты выпусков MCPHere OSS.'],
   installation: ['Run MCPHere locally with Java 21 and try the sample catalog.',
     'Запустите MCPHere локально на Java 21 и изучите учебный каталог.'],
   search: ['Find MCP servers and compare read and write permissions before connecting.',

@@ -9,6 +9,6 @@ export const current = release.split('.').slice(0, 2).join('.')
 export const versions = [current, '0.1']
 export const route = (lang, topic = '', version = current) =>
   '/' + lang + '/oss/' + version + '/' + (topic ? topic + '/' : '')
-export const guidePaths = lang => versions.flatMap(version => [
+export const documentPaths = lang => ['/' + lang + '/changelog/', ...versions.flatMap(version => [
   route(lang, '', version), ...guides.map(g => route(lang, g.source.split('/')[1], version))
-])
+])]

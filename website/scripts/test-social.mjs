@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { guidePaths } from './guides.mjs'
+import { documentPaths } from './guides.mjs'
 
 export async function testSocial(browser, url) {
   const page = await browser.newPage({ javaScriptEnabled: false })
@@ -16,7 +16,7 @@ export async function testSocial(browser, url) {
       return [image.width, image.height]
     }, url + file)
     assert.deepEqual(size, [1200, 630])
-    const paths = ['/' + lang + '/', ...guidePaths(lang)]
+    const paths = ['/' + lang + '/', ...documentPaths(lang)]
     if (lang === 'en') paths.push('/')
     for (const path of paths) {
       assert.equal((await page.goto(url + path.slice(1))).status(), 200)
