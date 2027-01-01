@@ -10,6 +10,11 @@ const site = computed(() => 'https://mcphere.ru/' + t('', 'en/'))
 <template>
   <footer class="site-footer">
     <div class="footer-inner">
+      <div class="footer-contacts">
+        <div>{{ t('Общие вопросы', 'General inquiries') }}<a href="mailto:hello@mcphere.ru">hello@mcphere.ru</a></div>
+        <div>{{ t('Поддержка', 'Support') }}<a href="mailto:support@mcphere.ru">support@mcphere.ru</a></div>
+        <div>{{ t('Сообщить об уязвимости', 'Report a vulnerability') }}<a href="mailto:security@mcphere.ru">security@mcphere.ru</a></div>
+      </div>
       <div class="footer-legal">
         <a :href="site"><img :src="withBase('/mark.svg')" width="22" height="22" alt="">© 2027 MCPHere</a>
         <a href="https://github.com/mcphere-hq/mcphere/blob/main/LICENSE">Apache License 2.0</a>
@@ -49,6 +54,19 @@ const site = computed(() => 'https://mcphere.ru/' + t('', 'en/'))
 }
 .site-footer a:hover,.site-footer a:focus-visible { color:var(--vp-c-brand-1); text-decoration:underline; text-underline-offset:4px }
 .site-footer a:focus-visible { outline:2px solid var(--vp-c-brand-1); outline-offset:3px }
+.footer-contacts {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:16px 32px;
+  padding:22px 0;
+  border-bottom:1px solid var(--vp-c-divider);
+}
+.footer-contacts div { display:grid; justify-items:start; gap:4px }
+.footer-contacts a { color:var(--vp-c-brand-1); font-weight:550 }
+@media (max-width:760px) {
+  .footer-contacts { flex-direction:column }
+}
 .footer-legal { display:flex; flex-wrap:wrap; gap:12px 24px; align-items:center; padding:20px 0 }
 .footer-legal a:first-child { margin-right:auto; display:flex; align-items:center; gap:10px; font-weight:450; color:var(--vp-c-text-2) }
 @media (max-width:640px) {
