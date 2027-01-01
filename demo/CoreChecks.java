@@ -31,6 +31,7 @@ public final class CoreChecks {
         var c = service(db,false,NOW);
         var all = Samples.releases();
         var doc = all.getFirst();
+        String revision = doc.updatedAt().toString();
         test(db.apply(all)==5 && db.apply(all)==0, "idempotent import");
         test(ids(c,Map.of("q","поиск по документам")).equals(List.of("A","B")), "two profiles, one release");
         test(ids(c,Map.of("q","поиск по документам","access","read-only")).equals(List.of("A")), "Russian read-only");
@@ -44,9 +45,9 @@ public final class CoreChecks {
         test(ids(c,Map.of("q","несуществующий")).isEmpty(), "no automatic broadening");
         test(ids(c,Map.of("limit","1","offset","1")).equals(List.of("B")), "stable order");
         test(c.compare(List.of("A","B")).additionalPermissions().get("B").equals(List.of("documents.write")), "extra grant");
-        test(c.setup("A","vscode").mode().equals("PREVIEW"), "allowlisted preview");
-        test(c.setup("A","desktop").configuration().isEmpty(), "unsupported client");
-        test(c.setup("B","vscode").configuration().isEmpty(), "no automatic OAuth template");
+        test(c.setup("A","vscode",revision).mode().equals("PREVIEW"), "allowlisted preview");
+        test(c.setup("A","desktop",revision).configuration().isEmpty(), "unsupported client");
+        test(c.setup("B","vscode",revision).configuration().isEmpty(), "no automatic OAuth template");
         fails(IllegalArgumentException.class, () -> c.compare(List.of("A","A")), "duplicate comparison");
         fails(IllegalArgumentException.class, () -> Query.from(Map.of("access","read")), "unknown filter");
         fails(IllegalArgumentException.class, () -> Query.from(Map.of("limit","500")), "page bound");
@@ -55,7 +56,7 @@ public final class CoreChecks {
                 && !Profile.safeUrl("https://host/path?token=abc"), "no credentials, query strings or active links");
         var expired = service(db,false,Clock.offset(NOW,Duration.ofDays(4000)));
         test(ids(expired,Map.of("access","read-only")).isEmpty()
-            && expired.setup("A","vscode").configuration().isEmpty(), "expiry blocks endorsement");
+            && expired.setup("A","vscode",revision).configuration().isEmpty(), "expiry blocks endorsement");
         var grouped = c.search(Query.from(Map.of("group","server","limit","1")));
         var second = c.search(Query.from(Map.of("group","server","offset","1","limit","1")));
         test(grouped.total()==5 && grouped.nextOffset()==1 && second.total()==5
@@ -68,18 +69,20 @@ public final class CoreChecks {
         test(pub.search(Query.from(Map.of("serverId",doc.serverId().toString(),"group","server"))).profileCounts().isEmpty(),
                 "hidden server has no group counts");
         test(ids(pub,Map.of()).isEmpty(), "public scope excludes sample and local rows");
-        fails(CatalogQuery.Missing.class, () -> pub.setup("A","vscode"), "direct ID respects scope");
+        fails(CatalogQuery.Missing.class, () -> pub.setup("A","vscode",revision), "direct ID respects scope");
         fails(CatalogQuery.Missing.class, () -> pub.compare(List.of("A","B")), "comparison respects scope");
         var version = new Release(Source.DEMO,doc.name(),"2.0",doc.updatedAt(),Status.ACTIVE,doc.profiles());
         fails(IllegalArgumentException.class, () -> db.apply(List.of(version)), "profile IDs cannot alias live versions");
         var deprecated = new Release(doc.source(),doc.name(),doc.version(),doc.updatedAt().plusSeconds(5),
                 Status.DEPRECATED,doc.profiles());
-        test(db.apply(List.of(deprecated))==1 && c.setup("A","vscode").reason().equals("DEPRECATED"), "deprecation");
+        test(db.apply(List.of(deprecated))==1 && c.setup("A","vscode",deprecated.updatedAt().toString()).reason().equals("DEPRECATED"), "deprecation");
+        var stale = c.setup("A","vscode",revision);
+        test(stale.configuration().isEmpty() && stale.reason().equals("REFRESH_REQUIRED"), "revision changed");
         var gone = new Release(doc.source(),doc.name(),doc.version(),deprecated.updatedAt(),Status.DELETED,List.of());
         test(db.apply(List.of(gone))==1 && db.apply(all)==0 && db.apply(List.of(deprecated))==0,"withdrawal wins and persists");
         test(ids(c,Map.of("q","document")).isEmpty(), "withdrawn search");
         fails(CatalogQuery.Missing.class, () -> c.server(doc.serverId().toString()), "withdrawn direct lookup");
-        fails(CatalogQuery.Missing.class, () -> c.setup("A","vscode"), "withdrawn setup");
+        fails(CatalogQuery.Missing.class, () -> c.setup("A","vscode",revision), "withdrawn setup");
         fails(CatalogQuery.Missing.class, () -> c.compare(List.of("A","B")), "withdrawn comparison");
         var url = RegistryPage.uri(Instant.parse("2026-12-31T00:05:00Z"),"x/y+=&");
         test(url.toString().endsWith("updated_since=2026-12-31T00%3A00%3A00Z&cursor=x%2Fy%2B%3D%26"),"stable watermark and opaque cursor");

@@ -1,4 +1,4 @@
-# MCPHere · Контракты 0.1.0
+# MCPHere · Контракты версии 0.2.0
 
 ## Чтение каталога
 
@@ -9,7 +9,9 @@
 | `/api/v1/servers` | `search_servers` | Фильтры из таблицы ниже, все необязательные |
 | `/api/v1/servers/{id}` | `get_server` | `id` – UUID из `serverId` |
 | `/api/v1/compare?profiles=A,B` | `compare_profiles` | `profiles` – строка из 2–3 разных ID через запятую |
-| `/api/v1/profiles/A/setup?client=vscode` | `get_setup` | `id` – ID профиля, `client` – код клиента |
+| `/api/v1/profiles/A/setup?client=vscode&updatedAt=2026-12-30T12:00:00Z` | `get_setup` | `id` – ID профиля, `client` – код клиента, `updatedAt` – точное значение из выбранного профиля |
+
+В версии 0.2.0 передавайте в REST и `get_setup` строку `updatedAt` из того же профиля, который пользователь проверил. Сохраняйте дробную часть секунды. При отсутствующей или несовпадающей ревизии ответ содержит `reason=REFRESH_REQUIRED` и пустой объект `configuration`. Загрузите карточку заново и покажите пользователю актуальные разрешения перед повторным запросом. Для скрытых или отозванных профилей REST возвращает 404. При совпадении ревизии сервер всё равно проверяет действующие подтверждения и ограничения клиента.
 
 | Фильтр | Правило |
 |---|---|
@@ -33,7 +35,7 @@
 curl -fsSG http://127.0.0.1:8080/api/v1/servers \
   --data-urlencode 'q=поиск по документам' -d 'access=read-only'
 curl -fsS 'http://127.0.0.1:8080/api/v1/compare?profiles=A,B'
-curl -fsS 'http://127.0.0.1:8080/api/v1/profiles/A/setup?client=vscode'
+curl -fsS 'http://127.0.0.1:8080/api/v1/profiles/A/setup?client=vscode&updatedAt=2026-12-30T12:00:00Z'
 ```
 
 ## Сведения издателя

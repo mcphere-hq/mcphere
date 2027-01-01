@@ -90,7 +90,7 @@ class PostgresIT {
         var changed = new Release(doc.source(), doc.name(), doc.version(),
                 doc.updatedAt().plusSeconds(10), Release.Status.ACTIVE, List.of(doc.profiles().getFirst()));
         assertEquals(1,writer.apply(List.of(changed)));
-        assertEquals(404,get("/api/v1/profiles/B/setup?client=vscode").statusCode());
+        assertEquals(404,get("/api/v1/profiles/B/setup?client=vscode&updatedAt=" + doc.updatedAt()).statusCode());
         assertEquals(7,db.queryForObject("SELECT count(*) FROM profile_revision",Integer.class));
         var invalid = new Release(doc.source(),"another/server","1",doc.updatedAt(),doc.status(),doc.profiles());
         assertThrows(RuntimeException.class, () -> writer.apply(List.of(invalid)));
@@ -100,7 +100,7 @@ class PostgresIT {
         assertEquals(0,writer.apply(all));
         assertEquals(0,catalog.search(Query.from(Map.of("q","document"))).total());
         assertEquals(404,get("/api/v1/servers/"+doc.serverId()).statusCode());
-        assertEquals(404,get("/api/v1/profiles/A/setup?client=vscode").statusCode());
+        assertEquals(404,get("/api/v1/profiles/A/setup?client=vscode&updatedAt=" + doc.updatedAt()).statusCode());
         assertEquals(404,get("/api/v1/compare?profiles=A,C").statusCode());
         assertEquals(1,db.queryForObject("SELECT count(*) FROM catalog_event WHERE event_type='ListingWithdrawn'",Integer.class));
     }

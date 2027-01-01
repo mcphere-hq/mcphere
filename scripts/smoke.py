@@ -104,9 +104,14 @@ def run():
     check(call("/api/v1/servers?group=bad",expected=400)==400,"unknown grouping")
     pair=call("/api/v1/compare?profiles=A,B")
     check(pair["additionalPermissions"]["B"]==["documents.write"],"additional permission")
-    preview=call("/api/v1/profiles/A/setup?client=vscode")
+    setup_path="/api/v1/profiles/A/setup?client=vscode"
+    revision=only[0]["updatedAt"]
+    preview=call(setup_path+"&"+parse.urlencode({"updatedAt":revision}))
+    for suffix in ["", "&updatedAt=2000-01-01T00:00:00Z"]:
+        stale=call(setup_path+suffix)
+        check(stale["reason"]=="REFRESH_REQUIRED" and not stale["configuration"],"unbound setup withheld")
     check(preview["mode"]=="PREVIEW" and "example.invalid" in str(preview["configuration"]),"sample preview")
-    check(not call("/api/v1/profiles/B/setup?client=vscode")["configuration"],"manual OAuth")
+    check(not call("/api/v1/profiles/B/setup?client=vscode&"+parse.urlencode({"updatedAt":both[1]["updatedAt"]}))["configuration"],"manual OAuth")
     check(call("/mcp",{"jsonrpc":"2.0","id":9,"method":"tools/list"},expected=403,
                origin="https://other.invalid")==403,"Origin rejection")
     init = rpc("initialize",{"protocolVersion":"2025-11-25","capabilities":{},
@@ -124,8 +129,11 @@ def run():
     check(tool("get_server",id=card["serverId"])["profiles"]==card["profiles"],"MCP card equals REST")
     check(tool("compare_profiles",profiles="A,B")["additionalPermissions"]==pair["additionalPermissions"],
           "MCP comparison equals REST")
-    check(tool("get_setup",id="A",client="vscode")["configuration"]==preview["configuration"],
+    check(tool("get_setup",id="A",client="vscode",updatedAt=revision)["configuration"]==preview["configuration"],
           "MCP setup equals REST")
+    for args in [{},{"updatedAt":"2000-01-01T00:00:00Z"}]:
+        stale=tool("get_setup",id="A",client="vscode",**args)
+        check(stale["reason"]=="REFRESH_REQUIRED" and not stale["configuration"],"MCP requires reviewed revision")
     print(f"{n} checks passed")
 
 

@@ -144,9 +144,12 @@ public final class CatalogQuery {
         return List.of(new ReviewDraft("",revision,entry.profile()));
     }
 
-    public Setup setup(String id, String client) {
+    public Setup setup(String id, String client, String updatedAt) {
         if (!Profile.identifier(client) || !Profile.identifier(id)) throw new IllegalArgumentException("Missing client or profile");
         var entry = profiles(List.of(id)).getFirst();
+        if (!entry.updatedAt().toString().equals(updatedAt)) {
+            return new Setup(id, client, null, "INSTRUCTIONS", "REFRESH_REQUIRED", null, Map.of());
+        }
         return Setup.resolve(entry, resolver.assess(entry), client.toLowerCase(Locale.ROOT));
     }
 

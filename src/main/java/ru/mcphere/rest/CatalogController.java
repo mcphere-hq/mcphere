@@ -37,8 +37,9 @@ public class CatalogController {
 
     @GetMapping("/profiles/{id}/setup")
     public Setup setup(@PathVariable String id, @RequestParam MultiValueMap<String,String> params) {
-        var client = Query.singleValues(params).get("client");
+        var values = Query.singleValues(params);
+        var client = values.get("client");
         if (client == null) throw new IllegalArgumentException("Missing client");
-        return catalog.setup(id,client);
+        return catalog.setup(id, client, values.get("updatedAt"));
     }
 }

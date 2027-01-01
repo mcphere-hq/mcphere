@@ -4,6 +4,12 @@ Prevent setup for a different version if a profile changes between requests.
 
 ## Acceptance criteria
 
-- [ ] Send the expected revision from the profile page with each setup request.
-- [ ] On mismatch, ask the user to refresh and withhold the configuration.
-- [ ] Test matching revisions, updates and withdrawals between requests.
+- [x] Send the expected revision from the profile page with each setup request.
+- [x] On mismatch, ask the user to refresh and withhold the configuration.
+- [x] Test matching revisions, updates and withdrawals between requests.
+
+## Local verification
+
+The web catalog sends the exact updatedAt from the selected profile. REST and MCP withhold configuration and return REFRESH_REQUIRED for missing or stale revisions. A withdrawn or hidden ID remains unavailable. In Chromium, a simulated stale card showed a refresh action and no template. Reloading the current card restored the preview.
+
+All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. Publication and CI are pending.

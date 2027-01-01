@@ -66,11 +66,15 @@ class VerificationIT {
         String id = review.tested().id();
         check(id,true);
         String setup = "/api/v1/profiles/"+id+"/setup?client=vscode";
-        assertTrue(request(setup,null).contains("VERIFIED_TEMPLATE"));
+        String pinned = setup + "&updatedAt=" + r.updatedAt();
+        assertTrue(request(pinned,null).contains("VERIFIED_TEMPLATE"));
         var changed = new Release(r.source(),r.name(),r.version(),r.updatedAt().plusSeconds(1),r.status(),r.profiles());
         assertEquals(1,writer.apply(List.of(changed)));
         check(id,false);
-        assertTrue(request(setup,null).contains("NOT_VERIFIED"));
+        var stale = json.readTree(request(pinned, null));
+        assertEquals("REFRESH_REQUIRED", stale.get("reason").asString());
+        assertTrue(stale.get("configuration").isEmpty());
+        assertTrue(request(setup + "&updatedAt=" + changed.updatedAt(),null).contains("NOT_VERIFIED"));
         assertTrue(request("/api/v1/servers",null).contains(id));
     }
 

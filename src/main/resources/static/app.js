@@ -238,8 +238,14 @@ async function detail(serverId,id){
     let m=id?card.profiles.find(p=>p.profileId===id):card.profiles[0];
     if(!m&&id&&card.truncated)m=await exactProfile(serverId,id);
     if(!m)throw new Error('Профиль недоступен.');
-    const setup=await request('/profiles/'+encodeURIComponent(m.profileId)+'/setup?client='+encodeURIComponent(m.client));
+    const params=new URLSearchParams({client:m.client,updatedAt:m.updatedAt});
+    const setup=await request('/profiles/'+encodeURIComponent(m.profileId)+'/setup?'+params);
     if(token!==dialogRequest)return;
+    if(setup.reason==='REFRESH_REQUIRED'){
+      panel.innerHTML='<p>Профиль изменился. Обновите карточку и проверьте разрешения ещё раз.</p><button class="outline" id="refresh-profile">Обновить карточку</button>';
+      byId('refresh-profile').onclick=()=>detail(serverId,m.profileId);
+      return;
+    }
     const config=JSON.stringify(setup.configuration,null,2),demo=m.source==='DEMO';
     byId('modal-title').textContent=m.title+' · '+label(m);
     const fields=[

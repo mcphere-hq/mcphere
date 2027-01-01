@@ -11,7 +11,7 @@ final class DemoMcp {
             List.of("q","access","client","transport","auth","verified","limit","offset","group","serverId","profileId","declaration"), List.of()),
         tool("get_server","Read the server by UUID.",List.of("id"),List.of("id")),
         tool("compare_profiles","Compare two or three comma-separated profile IDs.",List.of("profiles"),List.of("profiles")),
-        tool("get_setup","Preview setup without credentials or execution.",List.of("id","client"),List.of("id","client"))
+        tool("get_setup","Use updatedAt from the selected profile. Refresh on REFRESH_REQUIRED.",List.of("id","client","updatedAt"),List.of("id","client"))
     );
 
     static Map<String,Object> tool(String name, String description, List<String> keys, List<String> required) {
@@ -49,7 +49,7 @@ final class DemoMcp {
                 String proposed = obj.get("params") instanceof Map<?,?> p ? String.valueOf(p.get("protocolVersion")) : "";
                 result = Map.of("protocolVersion", List.of("2025-03-26","2025-06-18",VERSION).contains(proposed)
                                 ? proposed : VERSION, "capabilities",Map.of("tools", Map.of("listChanged",false)),
-                        "serverInfo",Map.of("name","mcphere-demo","version","0.1.0"));
+                        "serverInfo",Map.of("name","mcphere-demo","version","0.2.0"));
             }
             case "ping" -> result = Map.of();
             case "tools/list" -> result = Map.of("tools",TOOLS);
@@ -79,7 +79,7 @@ final class DemoMcp {
                         case "search_servers" -> catalog.search(Query.from(a));
                         case "get_server" -> catalog.server(a.get("id"));
                         case "compare_profiles" -> catalog.compare(List.of(a.get("profiles").split(",",-1)));
-                        case "get_setup" -> catalog.setup(a.get("id"),a.get("client"));
+                        case "get_setup" -> catalog.setup(a.get("id"),a.get("client"),a.get("updatedAt"));
                         default -> throw new IllegalArgumentException();
                     };
                     result = Map.of("content",List.of(Map.of("type","text","text",WireJson.encode(data))),
