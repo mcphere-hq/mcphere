@@ -10,7 +10,7 @@
   </parent>
   <groupId>ru.mcphere</groupId>
   <artifactId>mcphere-oss</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <name>MCPHere</name>
   <description>Self-hosted MCP catalog and connection profile discovery</description>
   <licenses>

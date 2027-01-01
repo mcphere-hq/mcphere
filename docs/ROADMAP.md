@@ -4,7 +4,7 @@
 
 **Done** — [MCPH-27](project/issues/MCPH-27.md) covers VS Code Local, Claude Code and Codex HTTP previews. [CI on 479dfbd](https://github.com/mcphere-hq/mcphere/actions/runs/53192217495) passed both jobs, including clean installation and PostgreSQL volume reuse.
 
-Next up is [v0.3.0 — Connection Profiles](development/v0.3.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/26).
+**Tested locally** — [MCPH-28](development/v0.3.0-review.md) covers upgrade, restore and client checks for [v0.3.0 — Connection Profiles](development/v0.3.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/26).
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)
 

@@ -5,6 +5,11 @@
 ### Added
 
 - Preview an eligible HTTP profile in VS Code Local, Claude Code or Codex format. The catalog identifies the tested client and lists manual setup requirements ([MCPH-27](docs/project/issues/MCPH-27.md)).
+- Switch between guide versions while keeping the language and topic ([MCPH-32](docs/project/issues/MCPH-32.md)). Browse the [changelog](https://docs.mcphere.ru/en/changelog/) from either language ([MCPH-31](docs/project/issues/MCPH-31.md)).
+
+### Changed
+
+- Recheck the reviewed revision when copying a preview. Return manual setup guidance for missing inputs and mark cross-client conversions as `FORMAT_ONLY`. See [compatibility and upgrade steps](docs/releases/v0.3.0.md).
 
 ## 0.2.0 — 2027-01-01
 

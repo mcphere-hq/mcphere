@@ -362,14 +362,20 @@ MCPH-27,mcphere-hq/mcphere,P1,Core,Done,[MCPH-27] Prepare a connection profile f
 VS Code Local, Claude Code and Codex fixtures cover the same anonymous HTTP revision. FORMAT_ONLY keeps the original tested client visible. OAuth, stale revisions and unsupported clients return no configuration.
 
 Core (46) and demo (53) checks passed. Maven verified 12 unit and 13 integration tests including PostgreSQL. All 53 API checks passed before and after the Compose restart on the same volume. Chromium covered all three formats, simulated TOML clipboard writes, OAuth and a simulated stale copy at 320, 390 and 1440 px. Codex CLI 0.180.0 parsed the generated TOML as Streamable HTTP in an isolated CODEX_HOME. No connection to the sample endpoint was attempted. [CI on 479dfbd](https://github.com/mcphere-hq/mcphere/actions/runs/53192217495) passed both jobs, including clean installation and PostgreSQL volume reuse. Live client compatibility belongs to #26.",v0.3.0,"feature,api,web,mcp,security,P1",https://github.com/mcphere-hq/mcphere/issues/25
-MCPH-28,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-28] Release v0.3.0 — Connection Profiles,"Users can prepare a connection profile for their chosen client after reviewing permissions. Track #25. This source release builds on Verified Permissions.
+MCPH-28,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-28] Release v0.3.0 — Connection Profiles,"Users can prepare a connection profile for their chosen client after reviewing permissions. Track #25. This source release builds on Verified Permissions.
 
 ## Acceptance criteria
 
-- [ ] Demonstrate the same eligible revision in two supported client formats and validate each preview against its documented format.
-- [ ] Verify manual setup guidance, permission restrictions, changed revisions and withdrawals across the web catalog, REST and MCP.
-- [ ] Test clean installation and upgrade from v0.2.0, document compatibility and rollback, and reconcile the changelog with the candidate.
-- [ ] Obtain publication approval and verify the signed tag, CI, notes and source archives. Record the UTC publication date.",v0.3.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/26
+- [x] Demonstrate the same eligible revision in three supported client formats and validate each preview against its documented format.
+- [x] Verify manual setup guidance, permission restrictions, changed revisions and withdrawals across the web catalog, REST and MCP.
+- [x] Test clean installation and upgrade from v0.2.0, document compatibility and rollback, and reconcile the changelog with the candidate.
+- [ ] Obtain publication approval and verify the signed tag, CI, notes and source archives. Record the UTC publication date.
+
+## Local candidate verification
+
+Based on 479dfbd with local version and documentation changes. Verified VS Code CLI import, Claude Code project discovery pending user approval and Codex CLI TOML parsing without connecting to a sample endpoint. Core 46/46, demo 53/53, Python 23/23, Maven 25/25. Clean installation and restart passed 53 checks each. Upgrade and restore passed 36/53/36 checks with six profiles and 11 events unchanged. Flyway remained at V3.
+
+The changelog is under Unreleased. Final revision CI, publication approval, signed tag, archive checks and UTC release date remain pending. Guide preview and live checks are tracked in #16.",v0.3.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/26
 MCPH-29,mcphere-hq/mcphere,P2,Core,Done,[MCPH-29] Add a bilingual footer to the documentation portal,"Use a compact bilingual footer on documentation landing pages and guides. Preserve previous and next navigation. Both root and prefixed builds passed locally.
 
 ## Acceptance criteria
