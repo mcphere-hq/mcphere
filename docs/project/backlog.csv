@@ -374,24 +374,32 @@ MCPH-30,mcphere-hq/mcphere,P2,Core,Done,[MCPH-30] Add project email contacts to 
 - [x] Check the three addresses and localized labels on English and Russian pages.
 - [x] Check keyboard access and layout on desktop and mobile.
 - [x] Verify the published pages after owner approval.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/28
-MCPH-31,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-31] Publish the OSS changelog on the documentation portal,"Let readers find changes by release under Project → Changelog. Keep CHANGELOG.md as the single source. The guide version selector is a separate follow-up (MCPH-32).
+MCPH-31,mcphere-hq/mcphere,P2,Core,Done,[MCPH-31] Publish the OSS changelog on the documentation portal,"Let readers find changes by release under Project → Changelog. Keep CHANGELOG.md as the single source. The guide version selector is a separate follow-up (MCPH-32).
 
 ## Acceptance criteria
 
 - [x] Generate /ru/changelog/ and /en/changelog/ with localized navigation, an English source notice on the Russian page and a link to the original on GitHub.
 - [x] Show Unreleased and dated releases in the outline. Resolve repository-relative links against GitHub.
 - [x] Remove the archive shortcut from current guides. Preserve previous URLs, the archive notice and the link to the same topic in the current version.
-- [ ] Pass CI, publish after approval and verify both languages, release anchors and existing guide URLs over HTTPS.
+- [x] Pass CI, publish after approval and verify both languages, release anchors and existing guide URLs over HTTPS.
 
 ## Local verification
 
-Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. The Pages file audit passed. The Russian Project menu and the 0.1.0 outline link also passed a desktop check.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/29
-MCPH-32,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-32] Switch guide versions without losing the language or topic,"Start after MCPH-31. Readers using an earlier release need the matching instructions. Keep the changelog independent of the selected guide version.
+Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. The Pages file audit passed. The Russian Project menu and the 0.1.0 outline link also passed a desktop check.
+
+## Live verification on 2027-01-01 UTC
+
+[CI](https://github.com/mcphere-hq/mcphere/actions/runs/53178563314) and [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53178803203) passed on signed commit 104c0bf. Chromium verified [Russian](https://docs.mcphere.ru/ru/changelog/) and [English](https://docs.mcphere.ru/en/changelog/) layouts at 390 and 1440 pixels, desktop menu navigation, all three outline anchors and both guide versions over HTTPS.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/29
+MCPH-32,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-32] Switch guide versions without losing the language or topic,"Start after MCPH-31. Readers using an earlier release need the matching instructions. Keep the changelog independent of the selected guide version.
 
 ## Acceptance criteria
 
-- [ ] Add a keyboard-accessible version menu to the desktop and mobile documentation header. Show the selected major.minor line and identify the current release in both languages.
-- [ ] Switch between v0.2 and v0.1 on the same topic and in the same language. Switching languages must also preserve the selected version and topic.
-- [ ] If the target version lacks a topic, open its localized guide index with a clear explanation. Keep existing URLs, immutable snapshots and the archive notice.
-- [ ] Generate choices from the supported versions list. Update the release checklist so each new minor line is added once and patch releases reuse its entry.
-- [ ] Test both base paths, keyboard navigation, mobile layout and deep links. Verify both live locales after approval.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/30
+- [x] Add a keyboard-accessible version menu to the desktop and mobile documentation header. Show the selected major.minor line and identify the current release in both languages.
+- [x] Switch between v0.2 and v0.1 on the same topic and in the same language. Switching languages must also preserve the selected version and topic.
+- [x] If the target version lacks a topic, open its localized guide index with a clear explanation. Keep existing URLs, immutable snapshots and the archive notice.
+- [x] Generate choices from the supported versions list. Update the release checklist so each new minor line is added once and patch releases reuse its entry.
+- [ ] Test both base paths, keyboard navigation, mobile layout and deep links. Verify both live locales after approval.
+
+## Local verification
+
+Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. Verified keyboard selection, Escape, archived language switching, return to the current topic and a missing-topic fallback. The Pages file audit passed. Publication pending review.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/30
