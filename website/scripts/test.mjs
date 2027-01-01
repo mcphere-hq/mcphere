@@ -81,10 +81,22 @@ try {
     if (width === 1440) {
       await page.locator('.VPNavBarTranslations').hover()
       await page.locator('.VPNavBarTranslations').getByText('Русский').click()
+      await page.waitForURL(url + 'ru/oss/0.2/mcp/')
+      assert.match(await page.locator('.vp-doc').innerText(), /updatedAt/)
+      await page.locator('.vp-doc a[href$="/ru/oss/0.1/mcp/"]').click()
       await page.waitForURL(url + 'ru/oss/0.1/mcp/')
+      await page.locator('.vp-doc h1').filter({ hasText: '(0.1)' }).waitFor()
+      assert.doesNotMatch(await page.locator('.vp-doc').innerText(), /updatedAt/)
+      await page.locator('.VPNavBarTranslations').hover()
+      await page.locator('.VPNavBarTranslations').getByText('English').click()
+      await page.waitForURL(url + 'en/oss/0.1/mcp/')
+      await page.locator('.vp-doc a[href$="/en/oss/0.2/mcp/"]').click()
+      await page.waitForURL(url + 'en/oss/0.2/mcp/')
+      await page.goto(url + 'ru/oss/0.2/mcp/')
+      await page.waitForLoadState('networkidle')
       await page.keyboard.press('Control+k')
       await page.locator('#localsearch-input').fill('documents.write')
-      await page.locator('.VPLocalSearchBox a[href*="/ru/oss/0.1/search/"]').first().waitFor()
+      await page.locator('.VPLocalSearchBox a[href*="/ru/oss/0.2/search/"]').first().waitFor()
     }
     await page.close()
   }

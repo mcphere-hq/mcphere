@@ -1,5 +1,7 @@
 # Запуск MCPHere
 
+Скачайте [исходники v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) и распакуйте архив. При обновлении с 0.1.0 [сделайте резервную копию PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.2.0/docs/releases/v0.2.0.md#installation-and-upgrade-from-v010) до запуска миграции Flyway V3.
+
 Локальный каталог помогает сравнить права до подключения сервера. Для первого знакомства достаточно учебных данных, Bash и JDK 21. Выполните команды из корня проекта.
 
 ```sh

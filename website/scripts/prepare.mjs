@@ -1,7 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { copyFile, mkdir, readFile, realpath, rm, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
-import { guides, route } from './guides.mjs'
+import { current, guides, route, versions } from './guides.mjs'
 
 const out = resolve('.generated')
 if (fileURLToPath(new URL('../', import.meta.url)) !== process.cwd() + '/') {
@@ -27,21 +27,36 @@ import Portal from '${prefix}.vitepress/Portal.vue'
 <Portal lang="${lang}" />
 `
 }
-for (const lang of ['ru', 'en']) {
+async function prepareGuide(lang, version) {
+  const archived = version !== current
+  const root = archived ? resolve('archive', version) : docs
+  const ru = lang === 'ru'
+  function addTopic(topic, text) {
+    const other = archived ? current : '0.1'
+    const label = archived ? (ru ? 'Открыть актуальную версию' : 'View current version')
+      : (ru ? 'Архив' : 'Archive')
+    const link = '[' + label + ' ' + other + '](' + route(lang, topic, other) + ')'
+    const note = archived ? ' (' + version + ')\n\n> ' + (ru ? 'Архив' : 'Archive') + ' · ' + link : ''
+    add(route(lang, topic, version), archived ? text.replace(/^# .+/, '$&' + note) : text + '\n' + link + '\n')
+  }
   const links = []
   for (const guide of guides) {
     if (!/^(common|oss)\/[a-z0-9-]+$/.test(guide.source)) throw new Error(guide.source)
-    const source = resolve(docs, lang, guide.source + '.md')
+    const source = resolve(root, lang, guide.source + '.md')
     if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
     const content = await readFile(source, 'utf8')
-    const destination = route(lang, guide.source.split('/')[1])
-    add(destination, content)
+    const topic = guide.source.split('/')[1]
+    const destination = route(lang, topic, version)
+    addTopic(topic, content)
     links.push('- [' + guide[lang] + '](' + destination + ')')
   }
   const heading = lang === 'ru' ? 'Руководство MCPHere' : 'MCPHere guide'
   const intro = lang === 'ru' ? 'Начните с локальной установки и выберите профиль без права записи.' :
     'Start locally and find a connection profile without write access.'
-  add(route(lang), '# ' + heading + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
+  addTopic('', '# ' + heading + '\n\n' + intro + '\n\n' + links.join('\n') + '\n')
+}
+for (const lang of ['ru', 'en']) {
+  for (const version of versions) await prepareGuide(lang, version)
   add('/' + lang + '/', landing(lang, '../../'))
 }
 add('/', landing('en', '../'))

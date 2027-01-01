@@ -1,6 +1,6 @@
 import { social } from '../scripts/social.mjs'
 import { defineConfig } from 'vitepress'
-import { guides, route } from '../scripts/guides.mjs'
+import { guides, route, versions } from '../scripts/guides.mjs'
 
 function locale(lang, label) {
   const ru = lang === 'ru'
@@ -9,9 +9,11 @@ function locale(lang, label) {
     lang, label, link: '/' + lang + '/',
     themeConfig: {
       nav: [{ text: ru ? 'Руководство' : 'Guide', link: home }],
-      sidebar: [{ text: 'MCPHere OSS · 0.1', items: guides.map(guide => ({
-        text: guide[lang], link: route(lang, guide.source.split('/')[1])
-      })) }],
+      sidebar: Object.fromEntries(versions.map(version => [
+        route(lang, '', version), [{ text: 'MCPHere OSS · ' + version, items: guides.map(guide => ({
+          text: guide[lang], link: route(lang, guide.source.split('/')[1], version)
+        })) }]
+      ])),
       docFooter: ru ? { prev: 'Назад', next: 'Далее' } : {},
       sidebarMenuLabel: ru ? 'Меню' : 'Menu',
       langMenuLabel: ru ? 'Сменить язык' : 'Change language',

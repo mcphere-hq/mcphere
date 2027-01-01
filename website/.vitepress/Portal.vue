@@ -1,7 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { withBase } from 'vitepress'
-import { guides, route } from '../scripts/guides.mjs'
+import { guides, release, route } from '../scripts/guides.mjs'
 
 const props = defineProps({ lang: { type: String, required: true } })
 const ru = computed(() => props.lang === 'ru')
@@ -26,7 +26,7 @@ const icons = [
   <main class="portal">
     <div class="hero">
       <section>
-        <div class="label"><i></i>MCPHere OSS &nbsp; / &nbsp; v0.1</div>
+        <div class="label"><i></i>MCPHere OSS &nbsp; / &nbsp; v{{ release }}</div>
         <h1 v-if="ru">Документация<br><em>MCPHere</em></h1>
         <h1 v-else><em>MCPHere</em><br>Documentation</h1>
         <p>{{ ru ? 'Найдите MCP-сервер для своей задачи и выберите профиль с нужными правами до подключения агента.' :

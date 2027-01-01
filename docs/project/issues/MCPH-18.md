@@ -22,4 +22,12 @@ The first live filter check timed out. After waiting for network idle, anonymous
 
 ## Guide navigation (2027-01-01)
 
-A classic scrollbar shifted the logo by 7.5 CSS pixels between the index and Installation. A stable scrollbar gutter kept the logo, search and heading aligned in local Chromium tests at 1512 × 850 in both languages. Root and subpath builds passed. CI and publication are pending.
+A classic scrollbar shifted the logo by 7.5 CSS pixels between the index and Installation. A stable scrollbar gutter kept the logo, search and heading aligned in local Chromium tests at 1512 × 850 in both languages. Root and subpath builds passed in [release CI](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143). Publication is pending.
+
+## v0.2.0 documentation follow-up
+
+The [v0.2.0 release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0) is public. On 2027-01-01 UTC the documentation portal still showed OSS 0.1.
+
+- [ ] Prepare English and Russian OSS 0.2 guides for Verified Permissions. Test installation, strict search and the updatedAt requirement for get_setup against the tag.
+- [ ] Keep existing 0.1 URLs available and verify language switching preserves version and topic.
+- [ ] After preview and approval, verify both live entry points and record the URLs, release tag and UTC date.

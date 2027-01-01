@@ -13,6 +13,8 @@ The catalog checks stored metadata. Verify the source and date before trusting a
 
 For verified read access, also enable **Проверенные** (Verified). The demo uses simulated checks. A local installation requires a separate operator review for the exact revision and environment. A `TESTED` label in an import is insufficient.
 
+A check can also confirm write access. To find a document, combine `verified=true` and `access=read-only` in the API. This excludes writes, unknown permissions, expired checks and checks for a different revision or environment. The filters do not restrict the server itself.
+
 ## Browse by server
 
 Select **Серверы** (Servers) to see one matching profile per server. Apply filters first. Permissions on a card belong to the displayed profile only. **Все подходящие профили** opens the matching profiles of that server with your filters intact. Choose **Профили** (Profiles) for a flat list. The Registry-only web view starts in server mode. The demo starts in profile mode.
