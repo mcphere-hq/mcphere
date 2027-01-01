@@ -16,7 +16,7 @@ MCPH-02,mcphere-hq/mcphere,P0,Core,Done,[MCPH-02] Verify MCP Registry synchroniz
 - [x] Cover replay, HTTP 429, schema errors, timestamp conflicts and deletions.
 - [x] Check that interrupted scans preserve the global watermark and stale pages cannot restore deleted profiles.
 
-**Done** · GitHub Actions passed on 2026-12-31. Verification covered PostgreSQL 17 and an HTTP test server. A full Registry scan remains a separate task.",v0.2.0,"testing,registry,database,P0",https://github.com/mcphere-hq/mcphere/issues/2
+**Done** · GitHub Actions passed on 2026-12-31. Verification covered PostgreSQL 17 and an HTTP test server. A full Registry scan remains a separate task.",v0.1.0,"testing,registry,database,P0",https://github.com/mcphere-hq/mcphere/issues/2
 MCPH-03,mcphere-hq/mcphere,P1,Core,Done,"[MCPH-03] Separate operator, editor and reader permissions","Allow authorized editors to add verification evidence.
 
 ## Acceptance criteria
@@ -40,14 +40,14 @@ MCPH-04,mcphere-hq/mcphere,P0,Core,Done,[MCPH-04] Bind permission evidence to th
 - [x] Check that the web UI, REST and MCP reach the same decision for a real entry.
 - [x] Invalidate evidence when the address, package, permissions or tools change. Exclude unknown permissions from read-only results.
 
-**Done** · GitHub Actions passed on 2026-12-31. Verification covered a real entry with unknown permissions and a synthetic positive case. Release requires independent evidence for a real distribution.",v0.2.0,"feature,security,registry,P0",https://github.com/mcphere-hq/mcphere/issues/4
+**Done** · GitHub Actions passed on 2026-12-31. Verification covered a real entry with unknown permissions and a synthetic positive case. Release requires independent evidence for a real distribution.",v0.1.0,"feature,security,registry,P0",https://github.com/mcphere-hq/mcphere/issues/4
 MCPH-05,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
 
 ## Acceptance criteria
 
 - [ ] Label 30 positive queries and a separate negative set before testing.
 - [ ] Return an acceptable profile in the top three for at least 24 of 30 queries. Allow no false permission confirmations in negative cases.
-- [ ] Record the dataset version and all misses in the report.",v0.4.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
+- [ ] Record the dataset version and all misses in the report.",v0.5.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
 MCPH-07,mcphere-hq/mcphere,P0,Core,In Progress,[MCPH-07] Prepare the core repository for public access,"Define the distribution terms and publication scope before changing visibility.
 
 ## Acceptance criteria
@@ -77,7 +77,7 @@ MCPH-09,mcphere-hq/mcphere,P1,Core,Done,[MCPH-09] Group search results by server
 - [x] Preserve filters when navigating to versions and check access beyond the first 50 profiles.
 - [x] Compare web, REST and MCP results. Check for duplicate servers across pages on a fixed sample of 100 servers.
 
-**Done** · GitHub Actions passed on 2026-12-31.",v0.4.0,"enhancement,search,api,web,P1",https://github.com/mcphere-hq/mcphere/issues/7
+**Done** · GitHub Actions passed on 2026-12-31.",v0.1.0,"enhancement,search,api,web,P1",https://github.com/mcphere-hq/mcphere/issues/7
 MCPH-10,mcphere-hq/mcphere,P1,Core,Done,[MCPH-10] Show connection requirements from the Registry,"Distinguish publisher claims from verified permissions.
 
 ## Acceptance criteria
@@ -86,7 +86,7 @@ MCPH-10,mcphere-hq/mcphere,P1,Core,Done,[MCPH-10] Show connection requirements f
 - [x] Check filters and comparisons across 100 servers. Exclude unknown permissions from read-only results.
 - [x] Test downloading a draft for a specific revision and rejecting its use without independent verification.
 
-**Done** · GitHub Actions passed on 2026-12-31.",v0.2.0,"feature,registry,web,P1",https://github.com/mcphere-hq/mcphere/issues/8
+**Done** · GitHub Actions passed on 2026-12-31.",v0.1.0,"feature,registry,web,P1",https://github.com/mcphere-hq/mcphere/issues/8
 MCPH-11,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-11] Extract tool and permission claims from GitHub,"Use only approved public repositories. Treat README statements as leads for operator review.
 
 ## Acceptance criteria
@@ -94,7 +94,7 @@ MCPH-11,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-11] Extract tool and permis
 - [ ] Match the server and version to a repository and exact revision. Record the stable ID, ETag, archive status and release association.
 - [ ] Extract only explicit tool, authentication and permission claims. Link each claim to the source lines at that revision.
 - [ ] Check that a README alone cannot verify permissions. Test changed sources and unavailable repositories.
-- [ ] Never execute repository code or publish README contents or secrets.",v0.3.0,"feature,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/9
+- [ ] Never execute repository code or publish README contents or secrets.",v0.4.0,"feature,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/9
 MCPH-12,mcphere-hq/mcphere,P1,Core,Done,[MCPH-12] Independently verify one real distribution,"Use the evidence mechanism from MCPH-04 with an independently reproducible test record.
 
 ## Acceptance criteria
@@ -118,54 +118,96 @@ Registry release `io.github.modelcontextprotocol/server-time` 2026.12.25, update
 4. Repeat with separate test copies of the observation. Change only the evidence release version to 0.0.0-test for a revision mismatch. For expiry set checkedAt to 2026-12-29 and validUntil to 2026-12-30. Do not overwrite the live record.
 
 All three interfaces agreed. Unfiltered search always returned the same profile. Strict search returned one profile for current evidence (READ_ONLY_MATCH) and none without evidence or with a different version (INSUFFICIENT_EVIDENCE) or expired evidence (EVIDENCE_EXPIRED). These observations apply only to the tested distribution and environment. They do not establish the behavior of an unrestricted installation.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/10
-MCPH-13,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
+MCPH-13,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-13] Test MCPHere in Codex,"Verify all four read-only operations before adding MCP tools.
 
 ## Acceptance criteria
 
-- [ ] Connect to a local catalog with sample data and list all four tools.
-- [ ] Find profile A without write access, compare A and B, retrieve details and preview setup.
-- [ ] Confirm that read-only searches exclude profiles with unknown permissions. Save a sanitized test record.",v0.4.0,"testing,mcp,P1",https://github.com/mcphere-hq/mcphere/issues/11
-MCPH-14,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
+- [x] Connect to a local catalog with sample data and list all four tools.
+- [x] Find profile A without write access, compare A and B, retrieve details and preview setup.
+- [x] Confirm that read-only searches exclude profiles with unknown permissions. Save a sanitized test record.
+
+## Local verification on 2026-12-31
+
+Codex CLI 0.180.0 connected to a local MCPHere 0.1.0 instance over Streamable HTTP at `/mcp` with PostgreSQL 17, sample data and Registry sync disabled. The checkout was at 8ba176f. An ephemeral Codex app-server thread listed exactly four tools via `mcpServerStatus/list`. All had `readOnlyHint=true`.
+
+Seven direct calls via `mcpServer/tool/call` passed. This checks client integration without model-driven tool selection.
+
+- `search_servers` for “поиск по документам” with `access=read-only` returned only A.
+- `get_server` with the returned server ID showed A and B. B uses OAuth.
+- `compare_profiles` for A,B reported only `documents.write` as additional for B.
+- `get_setup` for VS Code returned PREVIEW for A with an example.invalid URL and INSTRUCTIONS with no generated configuration for B.
+- `search_servers` for “почта” returned F with unknown permissions without the filter and no results with the read-only filter.
+
+No sample server was contacted. The client configuration was temporary.
+
+## Model-driven check on 2026-12-31
+
+A separate Codex CLI 0.180.0 session received a Russian request for document search without write access, a comparison and VS Code settings. The prompt named no catalog or tool.
+
+The model called `search_servers` twice (read-only for VS Code, then unfiltered), `get_setup` for A and `compare_profiles` for A,B. It identified the write permission on B and explained why A's example.invalid endpoint cannot be used. It did not call `get_server` in this run.
+
+The model also consulted external documentation and recommended QMD outside the sample catalog. MCPHere did not supply or verify that recommendation. This run demonstrates automatic tool selection and demo recognition. It does not establish a working third-party connection.
+
+## Registry-only client check on 2026-12-31
+
+With samples and scheduled imports disabled, a one-off import through RegistryPage and CatalogImport added Context7 4.9.22 and GitHub MCP Server 2.4.2. Replay changed zero releases. Both the REST API and Codex CLI returned four profiles in total, one HTTP and one STDIO per server. Codex discovered all four MCPHere tools. Search and direct server lookup agreed before and after an application restart. The read-only filter excluded all four profiles because permission evidence was unknown. No third-party server was installed or run. Independent verification remains tracked in MCPH-12.
+
+## Local candidate verification on 2027-01-01
+
+Codex CLI 0.180.0 discovered four read-only tools over Streamable HTTP. All nine direct calls passed against the local v0.2.0 candidate, including profile comparison, OAuth instructions, exclusion of unknown access and empty configuration for missing or stale updatedAt. This repeat did not test model-driven selection.",v0.2.0,"testing,mcp,P1",https://github.com/mcphere-hq/mcphere/issues/11
+MCPH-14,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-14] Bind setup requests to the displayed revision,"Prevent setup for a different version if a profile changes between requests.
 
 ## Acceptance criteria
 
-- [ ] Send the expected revision from the profile page with each setup request.
-- [ ] On mismatch, ask the user to refresh and withhold the configuration.
-- [ ] Test matching revisions, updates and withdrawals between requests.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
+- [x] Send the expected revision from the profile page with each setup request.
+- [x] On mismatch, ask the user to refresh and withhold the configuration.
+- [x] Test matching revisions, updates and withdrawals between requests.
+
+## Local verification
+
+The web catalog sends the exact updatedAt from the selected profile. REST and MCP withhold configuration and return REFRESH_REQUIRED for missing or stale revisions. A withdrawn or hidden ID remains unavailable. In Chromium, a simulated stale card showed a refresh action and no template. Reloading the current card restored the preview.
+
+All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. Publication and CI are pending.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
 MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
 
 ## Acceptance criteria
 
 - [ ] Record page, version, profile and rejection counts, elapsed time and the final checkpoint.
 - [ ] Test resumption after interruption, duplicate-free replay, deletion and a subsequent incremental scan.
-- [ ] Verify diagnostics for incompatible pages without logging sensitive data.",v0.2.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
+- [ ] Verify diagnostics for incompatible pages without logging sensitive data.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
 MCPH-16,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
 
 ## Acceptance criteria
 
 - [ ] Compare methods on a fixed dataset and reserve a separate set for final evaluation.
 - [ ] Measure empty results, top-three hits, p95 latency and rows read.
-- [ ] Ensure every search method preserves access filters.",v0.4.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
+- [ ] Ensure every search method preserves access filters.",v0.5.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
 MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
 
 ## Acceptance criteria
 
 - [ ] Record PostgreSQL query plans and memory use for empty and narrow searches.
 - [ ] Compare offset pagination with a cursor bound to filters and visibility scope.
-- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.4.0,"enhancement,search,database,P2",https://github.com/mcphere-hq/mcphere/issues/15
+- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.6.0,"enhancement,search,database,P2",https://github.com/mcphere-hq/mcphere/issues/15
 MCPH-18,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
 
 ## Acceptance criteria
 
 - [ ] Verify installation, search and MCP connection instructions in English and Russian.
 - [x] Build the portal at the root and a subpath. Check links, search, language switching and mobile layout.
-- [ ] Review the page list and search index. Show a preview and obtain separate publication approval.
+- [x] Review the page list and search index. Show a preview and obtain separate publication approval.
 
 ## Progress on 2026-12-31
 
-[CI on 3313830](https://github.com/mcphere-hq/mcphere/actions/runs/52972112091) passed both portal builds and browser checks. The owner accepted the bilingual landing page design. Local checks verified the Pages file list and search routes. Domain configuration, review of distribution notices and publication approval remain open. No site has been deployed.
+[CI on 3313830](https://github.com/mcphere-hq/mcphere/actions/runs/52972112091) passed both portal builds and browser checks. The owner accepted the bilingual landing page design. Local checks verified the Pages file list and search routes. This run verified the preview only.
 
-[CI on 7461093](https://github.com/mcphere-hq/mcphere/actions/runs/52974338279) passed both verification jobs. Packaging and deployment were skipped. The documentation domain is configured in Pages. DNS, HTTPS and the first publication still require verification. Branding checks are tracked in #19.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
+[CI on 7461093](https://github.com/mcphere-hq/mcphere/actions/runs/52974338279) passed both verification jobs. Packaging and deployment were skipped. The documentation domain was configured before the first deployment. Branding checks are tracked in #19.
+
+## First publication (2026-12-31 UTC)
+
+[GitHub Actions](https://github.com/mcphere-hq/mcphere/actions/runs/53039296315) published the approved [OSS 0.1 documentation](https://docs.mcphere.ru/) from `d19e799`. The site SHA-256 was `54892350366794f65dd76fa51f56ba35cf723fe4d91658d3ab8fa8e7355bdfac`. HTTPS enforcement is active. The public homepage matched the build, and the one-time release variable was removed.
+
+The first live filter check timed out. After waiting for network idle, anonymous browser tests passed at 390 and 1440 pixels in both languages, including navigation, filtering, language switching, search and the missing-page response. Verification of the guide commands and distribution notices remains open.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
 MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
 
 ## Acceptance criteria
@@ -183,26 +225,30 @@ A clean working copy passed the following checks before commit.
 - Docker Compose on an empty database. All 32 HTTP checks passed before and after restart. The database identity, 6 visible profiles, 11 catalog events and earliest event timestamp stayed unchanged.
 - Documentation builds at / and /mcphere/ with Chromium checks in English and Russian at desktop and mobile widths.
 
-**Done** · GitHub Actions passed both verify and docs, including PostgreSQL, Compose restart and both portal builds. MCPH-02, MCPH-04, MCPH-09 and MCPH-10 passed integration.",v0.2.0,"testing,database,web,P0",https://github.com/mcphere-hq/mcphere/issues/17
-MCPH-20,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-20] Prepare the first public OSS release,"After MCPH-07, complete acceptance testing for a specific version and obtain publication approval.
+**Done** · GitHub Actions passed both verify and docs, including PostgreSQL, Compose restart and both portal builds. MCPH-02, MCPH-04, MCPH-09 and MCPH-10 passed integration.",v0.1.0,"testing,database,web,P0",https://github.com/mcphere-hq/mcphere/issues/17
+MCPH-20,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-20] Prepare the first stable OSS distribution,"After MCPH-07, complete acceptance testing for a specific version and obtain publication approval.
 
 ## Acceptance criteria
 
 - [ ] Check the version, changelog, license, upgrade guide and known limitations.
 - [ ] Verify the web UI, REST, MCP, import, export and persistence on a clean installation.
 - [ ] Prepare artifacts and checksums. Obtain separate approval for tagging, releasing and publishing documentation.",v1.0.0,"testing,documentation,P2",https://github.com/mcphere-hq/mcphere/issues/18
-MCPH-21,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-21] Align catalog and documentation branding and favicons,"Use the same cobalt palette and application mark throughout the OSS catalog, offline demo and documentation portal. Preserve distinct read and write indicators.
+MCPH-21,mcphere-hq/mcphere,P1,Core,Done,[MCPH-21] Align catalog and documentation branding and favicons,"Use the same cobalt palette and application mark throughout the OSS catalog, offline demo and documentation portal. Preserve distinct read and write indicators.
 
 ## Acceptance criteria
 
 - [x] Apply the shared mark and palette to the catalog and both documentation locales.
 - [x] Verify SVG, ICO and Apple touch icon responses in the demo and portal.
 - [x] Test navigation and icon paths at the root and under the project subpath.
-- [ ] Verify both CI jobs on the revision containing these changes.
+- [x] Verify both CI jobs on the revision containing these changes.
 
 ## Local verification on 2026-12-31
 
-The core suite passed 45 checks and the demo passed 32 smoke checks. Maven verification passed, including PostgreSQL integration tests. Both VitePress builds, browser tests and Pages output checks passed. The icon files matched across the local demo and documentation portal. Remote CI is pending.",v1.0.0,"enhancement,web,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/19
+The core suite passed 45 checks and the demo passed 32 smoke checks. Maven verification passed, including PostgreSQL integration tests. Both VitePress builds, browser tests and Pages output checks passed. The icon files matched across the local demo and documentation portal.
+
+## CI verification on 2026-12-31
+
+[GitHub Actions on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both verify and docs with the catalog and portal changes. Packaging and deployment were skipped. Publication remains tracked in #16.",v0.1.0,"enhancement,web,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/19
 MCPH-22,mcphere-hq/mcphere,P1,Core,Done,[MCPH-22] Automate isolated MCP profile verification,"Automate the independent Time check from MCPH-12 outside the catalog application.
 
 ## Acceptance criteria
@@ -236,14 +282,58 @@ Codex CLI 0.180.0 tested STDIO on Linux arm64 with networking disabled. Each wri
 - Time retained its three read operations and existing CLI entry point.
 
 A separate application loaded the three write candidates with environment linux-docker-isolated-fixtures. Chromium, REST and MCP agreed on all three exact profile IDs. Each required write access and disappeared under the strict read-only filter. Free text server-git matched multiple records, so it was unsuitable for identity checks. Active evidence was unchanged. All 23 offline checks, 45 core checks, 32 demo checks and 16 Maven tests passed locally.",v0.2.0,"testing,registry,security,P1",https://github.com/mcphere-hq/mcphere/issues/21
-MCPH-26,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links currently have no preview image.
+MCPH-24,mcphere-hq/mcphere,P1,Core,Done,[MCPH-24] Release MCPHere OSS v0.1.0 from source,"Released on 2026-12-31 UTC. [Release and notes](https://github.com/mcphere-hq/mcphere/releases/tag/v0.1.0) · [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/52996663244) · [Tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/52996985340).
+
+- [x] Verify clean installation, sample profile comparison, REST, MCP, snapshot round trip and persistence.
+- [x] Sign and verify tag v0.1.0 at d19e79913d5911ba329a0789b58cc8fe739216b64e6724c086093e0e8f4dbea4.
+- [x] Verify both source archives against the 139 files in the tag. No prebuilt binaries or site deployment.",v0.1.0,"testing,documentation,P1",https://github.com/mcphere-hq/mcphere/issues/22
+MCPH-25,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-25] Release v0.2.0 — Verified Permissions,"Users can tell which permissions were observed for a specific profile and environment before connecting. Track #3, #10, #11, #12, #20 and #21. The revision check in #12 protects the existing preview. New client formats and connection guidance belong to v0.3.0.
+
+## Acceptance criteria
+
+- [x] Repeat isolated read and write checks and validate the reader, editor and operator roles, denied writes and audit history.
+- [x] Compare current, write-capable, unknown, expired and mismatched evidence in the UI, REST and MCP. Repeat the Codex scenario.
+- [x] Verify that existing previews disclose no configuration for a missing, changed or withdrawn revision.
+- [ ] Test installation and upgrade from v0.1.0, document rollback and reconcile the changelog with the tagged diff.
+- [ ] Obtain publication approval, verify the signed tag, CI, notes and source archives, then record the UTC publication date.
+
+## Local candidate verification on 2027-01-01
+
+Local v0.2.0 candidate based on 8fdddf2 with uncommitted changes. Four isolated probes, 24 Maven tests and nine direct Codex calls passed. Chromium, REST and MCP agreed on all five profiles. Only the current read-only profile passed both filters. A V2 to V3 upgrade preserved six profiles and 11 events. Fresh install, restart and upgrade each passed 36 checks. Restoring the pre-upgrade dump separately and running v0.1.0 passed 32 checks. Rollback instructions are drafted. Final diff, CI and publication checks remain open.",v0.2.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/23
+MCPH-26,mcphere-hq/mcphere,P1,Core,Done,[MCPH-26] Add localized social previews to the documentation portal,"Shared documentation links previously had no preview image.
 
 ## Acceptance criteria
 
 - [x] Render localized Open Graph and Twitter cards in initial HTML for every public guide and landing page.
 - [x] Test canonical URLs and 1200 × 630 PNG images on both build paths.
-- [ ] Verify CI, deploy the approved revision and confirm public metadata.
+- [x] Verify CI, deploy the approved revision and confirm public metadata.
 
 ## Local verification on 2027-01-01
 
-Both builds passed all 11 page checks without JavaScript, followed by browser tests and the Pages output audit. Manual workflow titles distinguish a verification run from a publication attempt.",v0.2.0,"bug,documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/24
+Both builds passed all 11 page checks without JavaScript, followed by browser tests and the Pages output audit. Manual workflow titles distinguish a verification run from a publication attempt.
+
+## Production verification
+
+[CI](https://github.com/mcphere-hq/mcphere/actions/runs/53042367338) passed on `ad198e8`. [GitHub Pages](https://github.com/mcphere-hq/mcphere/actions/runs/53042633375) deployed the approved build on 2026-12-31 at 21:41 UTC. The temporary release variable was removed.
+
+- [x] Verified localized Open Graph and Twitter metadata on all 11 public pages without JavaScript.
+- [x] Matched the [homepage](https://docs.mcphere.ru/) and both 1200 × 630 PNG files byte for byte with the tested build using the Meta crawler user agent.
+- [x] Verified HTTPS redirection, navigation, filtering, search, language switching and the 404 response at desktop and mobile widths.
+
+Existing social network caches were not tested.",v0.2.0,"bug,documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/24
+MCPH-27,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-27] Prepare a connection profile for the selected client,"After reviewing permissions, a user can choose a supported client and preview its configuration for the same profile revision. Build on #12.
+
+## Acceptance criteria
+
+- [ ] Document the supported client and transport combinations and validate at least two client formats against fixtures.
+- [ ] Show the selected client, transport and required manual inputs. Return a copyable preview only for supported and eligible combinations.
+- [ ] Return actionable guidance without a configuration for unsupported clients or missing prerequisites. Withhold configuration on revision changes and withdrawals.
+- [ ] Keep permission checks consistent across the web catalog, REST and MCP. Never run servers, edit client files or request secret values.",v0.3.0,"feature,api,web,mcp,security,P1",https://github.com/mcphere-hq/mcphere/issues/25
+MCPH-28,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-28] Release v0.3.0 — Connection Profiles,"Users can prepare a connection profile for their chosen client after reviewing permissions. Track #25. This source release builds on Verified Permissions.
+
+## Acceptance criteria
+
+- [ ] Demonstrate the same eligible revision in two supported client formats and validate each preview against its documented format.
+- [ ] Verify manual setup guidance, permission restrictions, changed revisions and withdrawals across the web catalog, REST and MCP.
+- [ ] Test clean installation and upgrade from v0.2.0, document compatibility and rollback, and reconcile the changelog with the candidate.
+- [ ] Obtain publication approval and verify the signed tag, CI, notes and source archives. Record the UTC publication date.",v0.3.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/26

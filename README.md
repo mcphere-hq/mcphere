@@ -6,7 +6,9 @@ English · [Русский](README.ru.md) · [Documentation](docs/README.md) · 
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
 
-MCPHere 0.1.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
+MCPHere 0.2.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
+
+For REST setup and MCP `get_setup`, send the selected profile’s exact `updatedAt`. If you receive `REFRESH_REQUIRED`, refresh the profile and check permissions again. See the [v0.2.0 upgrade guide](docs/releases/v0.2.0.md).
 
 ## 1. Try the demo
 

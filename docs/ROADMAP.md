@@ -1,50 +1,58 @@
 # MCPHere roadmap after 0.1.0
 
-The first public release should help users choose a working MCP connection profile within their client and permission constraints.
+[v0.1.0](releases/v0.1.0.md) shipped on 2026-12-31 as a [source release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.1.0). See the [verification report](development/v0.1.0-review.md).
+
+Next up is [v0.2.0](development/v0.2.0-plan.md). Follow the [release workflow](development/release-tracking.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/23).
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)
 
 ## Progress as of 2027-01-01
 
+- **In Progress** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). Final diff, CI and publication checks remain open.
+
 - **Done** — [MCPH-03](project/issues/MCPH-03.md) enforces [review permissions](development/MCPH-03-permissions.md) and records each decision with its author and reason. [CI on 5ee29bd](https://github.com/mcphere-hq/mcphere/actions/runs/53052474491) passed.
-- **In Progress** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
+- **Tested locally** — [MCPH-14](project/issues/MCPH-14.md) binds setup requests to the profile revision displayed to the user.
 
-- **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
-- **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
-- **Done** — [MCPH-23](project/issues/MCPH-23.md) added [isolated write checks](VERIFY-PROFILES.md) for Filesystem, Git and Memory. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
-
-- **Tested locally** — [MCPH-26](project/issues/MCPH-26.md) adds localized social previews to the documentation. CI and publication are pending.
+- **Done** — [MCPH-26](project/issues/MCPH-26.md) published localized social previews for all 11 documentation pages. [Deployment and verification](https://github.com/mcphere-hq/mcphere/actions/runs/53042633375) passed.
 
 - **Done** — [MCPH-01](project/issues/MCPH-01.md). GitHub Actions verified the build and restart with the same volume.
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
 - **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts and design [GitHub analysis](project/issues/MCPH-11.md). Only read approved public repositories. Record stable IDs, ETags, archive status and release links. Cite specific lines without copying entire documents.
-- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) covers bilingual documentation, Pages verification and publication approval.
-- **Tested locally** — [MCPH-21](project/issues/MCPH-21.md) updates catalog and documentation branding. CI is pending for these changes.
+- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/).
+- **Done** — [MCPH-21](project/issues/MCPH-21.md) updated catalog and documentation branding. [CI on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both jobs without deploying the site.
+- **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
+- **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
+- **Done** — [MCPH-23](project/issues/MCPH-23.md) added [isolated write checks](VERIFY-PROFILES.md) for Filesystem, Git and Memory. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 
-All 24 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
+All 26 tasks are tracked as repository issues. The [issue index](project/README.md) maps each stable MCPH key to its GitHub number. The source repository, issue tracker and project board are public.
 
 ## GitHub milestones
 
-Milestones group planned work. They do not set release dates or publish artifacts.
+Each release has one primary feature. A separate user outcome gets its own milestone. They do not set release dates or publish artifacts.
 
 | Milestone | Scope | Tasks |
 |---|---|---|
-| v0.1.0 | Core MVP | MCPH-01 |
-| v0.2.0 | Registry & Verification | MCPH-02, MCPH-03, MCPH-04, MCPH-10, MCPH-12, MCPH-14, MCPH-15, MCPH-19, MCPH-22, MCPH-23, MCPH-26 |
-| v0.3.0 | GitHub Discovery | MCPH-11 |
-| v0.4.0 | Search & Client Integration | MCPH-05, MCPH-09, MCPH-13, MCPH-16, MCPH-17 |
-| v1.0.0 | Public Release | MCPH-07, MCPH-18, MCPH-20, MCPH-21 |
+| [v0.1.0](https://github.com/mcphere-hq/mcphere/milestone/1) | Compare MCP permissions locally | MCPH-01, MCPH-02, MCPH-04, MCPH-09, MCPH-10, MCPH-19, MCPH-21, MCPH-24 |
+| [v0.2.0](https://github.com/mcphere-hq/mcphere/milestone/2) | Verified Permissions | MCPH-03, MCPH-12, MCPH-13, MCPH-14, MCPH-22, MCPH-23, MCPH-25, MCPH-26 |
+| [v0.3.0](https://github.com/mcphere-hq/mcphere/milestone/7) | [Connection Profiles](development/v0.3.0-plan.md) | MCPH-27, MCPH-28 |
+| [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines | MCPH-11 |
+| [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | Search in English and Russian | MCPH-05, MCPH-16 |
+| [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
+| [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20 |
 
-## Next iteration
+Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. The full scan and pagination tests share v0.6.0 because the latter depend on scan measurements.
 
-Check the [MCP server](MCP-SERVER.md) with sample data in [Codex](project/issues/MCPH-13.md) before adding tools. This check and local role development can proceed independently of Registry imports. Network imports remain disabled by default.
+## Upcoming work
+
+**Tested locally** — [MCPH-13](project/issues/MCPH-13.md) verified all four [MCP tools](MCP-SERVER.md) in Codex CLI 0.180.0. Nine direct calls passed on the local v0.2.0 candidate. Network imports remain disabled by default.
 
 | Task | Acceptance criteria |
 |---|---|
 | [MCPH-02](project/issues/MCPH-02.md) | Cover interruption after two pages, replay, invalid cursors, HTTP 429, conflicting timestamps and deletion. Stop with a clear diagnostic on incompatible schemas. |
 | [MCPH-03](project/issues/MCPH-03.md) | Enforce operator, editor and reader permissions even by direct ID. Record the author and source of every correction. |
-| [MCPH-04](project/issues/MCPH-04.md) and [MCPH-12](project/issues/MCPH-12.md) | Bind evidence to the exact distribution, client and environment. Independently verify a real profile before release. Registry listings and publisher claims alone cannot establish safety. |
+| [MCPH-04](project/issues/MCPH-04.md) and [MCPH-12](project/issues/MCPH-12.md) | Bind evidence to the exact distribution, client and environment. Recheck the tested Time distribution before the observation expires. Registry listings and publisher claims alone cannot establish safety. |
 | [MCPH-14](project/issues/MCPH-14.md) | Withhold setup when the displayed revision has changed or been withdrawn. |
+| [MCPH-27](project/issues/MCPH-27.md) | Preview the selected revision in two supported client formats or explain the required manual steps. |
 | [MCPH-05](project/issues/MCPH-05.md) | Return an acceptable profile in the top three for at least 24 of 30 search tasks. Never confirm unknown permissions on negative cases. |
 
 ## Before public launch
@@ -53,5 +61,5 @@ Check the [MCP server](MCP-SERVER.md) with sample data in [Codex](project/issues
 - [Compare substring and full-text search](project/issues/MCPH-16.md) in English and Russian on held-out queries. Measure empty results and p95 latency at the expected catalog size.
 - Separate imports and public reads by process and database role. Enforce TLS, trusted hosts, rate and request limits, and redact sensitive log fields.
 - Test current and older MCP clients. Add templates only for reproducible setups.
-- Preview the [English and Russian guides](DOCUMENTATION-STRATEGY.md), check [version alignment](VERSIONING.md) and obtain separate approval for [portal publication](project/issues/MCPH-18.md).
+- Verify the published guide commands against the [documented version](VERSIONING.md) and review distribution notices in [MCPH-18](project/issues/MCPH-18.md).
 - The core source license is [Apache-2.0](../LICENSE). Check third-party notices and data use terms before [release acceptance](project/issues/MCPH-20.md).
