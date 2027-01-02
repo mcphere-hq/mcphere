@@ -2,9 +2,14 @@
 
 ## Unreleased
 
+## 0.7.0 — 2027-01-02
+
+[Stable Pagination](docs/releases/v0.7.0.md) is a source release.
+
 ### Added
 
 - Continue catalog searches in the web UI, REST and MCP with a five-minute, process-local cursor. Recheck filters and visibility for each page. Existing offset requests remain available ([#15](https://github.com/mcphere-hq/mcphere/issues/15)).
+- Show how to continue a search after a catalog update in [English](docs/en/common/search.md) and [Russian](docs/ru/common/search.md). Preserve the [0.6 guides](website/archive/0.6).
 
 ### Changed
 

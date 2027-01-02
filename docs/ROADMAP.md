@@ -10,9 +10,9 @@
 
 ## Progress as of 2027-01-02
 
-- **In Progress** — [MCPH-37](project/issues/MCPH-37.md) tracks v0.7.0. [Local upgrade and rollback](development/v0.7.0-review.md) passed. The signed candidate and CI are pending.
+- **In Progress** — [MCPH-37](project/issues/MCPH-37.md) tracks v0.7.0. [Local upgrade and rollback](development/v0.7.0-review.md) passed. [PR #38](https://github.com/mcphere-hq/mcphere/pull/38) passed [main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53296857649). See the [release notes](releases/v0.7.0.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/35) for final checks.
 
-- **Tested locally** — [MCPH-17](project/issues/MCPH-17.md) has a local cursor implementation for web, REST and MCP. Parallel readers passed ordering checks on 489,800 synthetic profiles. Three concurrent searches retained independent cursors. [First-page latency](project/issues/MCPH-38.md) improved in local tests. Candidate CI is pending. [Cursor capacity](project/issues/MCPH-39.md) passed local checks. [PostgreSQL baseline](development/MCPH-17-pagination.md) · [Plan](development/v0.7.0-plan.md)
+- **Tested locally** — [MCPH-17](project/issues/MCPH-17.md) uses cursors for web, REST and MCP. Parallel readers passed ordering checks on 489,800 synthetic profiles. Three concurrent searches retained independent cursors. [First-page latency](project/issues/MCPH-38.md) improved in local tests. [Cursor capacity](project/issues/MCPH-39.md) passed local checks. [PostgreSQL baseline](development/MCPH-17-pagination.md) · [Plan](development/v0.7.0-plan.md)
 
 - **Done** — [MCPH-36](project/issues/MCPH-36.md) passed the [local upgrade and restore rehearsal](development/v0.6.0-review.md) on 674fb3d. The 0.6 source candidate passed the same rehearsal, a clean installation and both guide builds. [Tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53278271285) passed and v0.6.0 was published. The 0.6 guides are live. Both mcphere.ru homepages link to v0.6.0 and the matching installation guides.
 
