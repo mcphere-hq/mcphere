@@ -2,6 +2,10 @@
 
 The [public GitHub board](https://github.com/orgs/mcphere-hq/projects/1/views/2) tracks current work. The [CSV snapshot](backlog.csv) and task files reflect the current release plan. Use the stable MCPH key to identify each task across releases.
 
+Use the native GitHub issue type for the primary outcome. Keep the `feature` and `bug` labels aligned with Feature and Bug for issue filters. Use `enhancement` for improvements tracked as Tasks. Add relevant area labels and exactly one priority label matching the board field.
+
+Filter by [release](https://github.com/mcphere-hq/mcphere/labels/release) for release coordination and by [performance](https://github.com/mcphere-hq/mcphere/labels/performance) for latency, throughput, memory and scale work. Keep the Labels column in the CSV synchronized with GitHub.
+
 See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](../development/v0.2.0-plan.md), [v0.3.0 plan](../development/v0.3.0-plan.md), [v0.4.0 plan](../development/v0.4.0-plan.md), [v0.5.0 plan](../development/v0.5.0-plan.md), [v0.6.0 plan](../development/v0.6.0-plan.md) and [v0.7.0 plan](../development/v0.7.0-plan.md).
 
 | ID | Issue | Milestone | Priority | Status | Task |
