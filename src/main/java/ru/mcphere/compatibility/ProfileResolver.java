@@ -3,6 +3,7 @@ package ru.mcphere.compatibility;
 import java.time.*;
 import java.util.*;
 import ru.mcphere.catalog.CatalogStore.Entry;
+import ru.mcphere.catalog.CatalogStore.BrowseRow;
 import ru.mcphere.catalog.Profile;
 import ru.mcphere.catalog.Profile.*;
 import ru.mcphere.catalog.Release.Status;
@@ -37,27 +38,64 @@ public final class ProfileResolver {
         return observations.containsKey(entry.revision());
     }
 
+    public boolean hasFileObservations() { return !observations.isEmpty(); }
+
+    private static boolean known(Evidence evidence, Map<String,Action> tools, List<String> requires) {
+        return evidence != Evidence.UNKNOWN && !tools.isEmpty() && !requires.isEmpty()
+                && !tools.containsValue(Action.UNKNOWN);
+    }
+
+    private static Access access(Evidence evidence, Map<String,Action> tools, List<String> requires,
+                                 boolean observed, boolean fresh, boolean known) {
+        boolean writes = tools.containsValue(Action.WRITE)
+                || requires.stream().anyMatch(s -> s.endsWith(".write"));
+        boolean reads = known && (observed || evidence == Evidence.PUBLISHER_DOCS) && requires.stream().allMatch(s -> s.endsWith(".read"));
+        return writes ? Access.WRITE : reads && fresh ? Access.READ_ONLY : Access.UNKNOWN;
+    }
+
+    private boolean fresh(LocalDate checked, LocalDate until) {
+        var today = LocalDate.now(clock);
+        return !checked.isAfter(today) && until != null && !today.isAfter(until);
+    }
+
+    /** Ranking hints only. Reassess the complete entry before rendering it. */
+    public record BrowseRank(boolean verified, Access access) {}
+    private static final BrowseRank UNREVIEWED = new BrowseRank(false,Access.UNKNOWN);
+
+    public BrowseRank browseRank(BrowseRow row) {
+        if (row.approved() != null) {
+            var review = assess(row.approved(),row.status(),true);
+            return new BrowseRank(review.verified(),review.access());
+        }
+        var facts = row.facts();
+        if (facts == null) return UNREVIEWED;
+        boolean known = known(facts.evidence(),facts.tools(),facts.requires());
+        return new BrowseRank(false,access(facts.evidence(),facts.tools(),facts.requires(),false,
+                fresh(facts.checkedAt(),facts.validUntil()),known));
+    }
+
     public Assessment assess(Entry entry) {
         Profile observed = observations.getOrDefault(entry.revision(), entry.approved());
         Profile p = observed == null ? entry.profile() : observed;
-        var today = LocalDate.now(clock);
-        boolean fresh = !p.checkedAt().isAfter(today) && p.validUntil() != null && !today.isAfter(p.validUntil());
-        if (observed != null && p.evidence() == Evidence.MISMATCH) {
-            boolean failed = fresh && entry.status() == Status.ACTIVE;
+        return assess(p,entry.status(),observed != null);
+    }
+
+    private Assessment assess(Profile p, Status status, boolean observed) {
+        boolean fresh = fresh(p.checkedAt(),p.validUntil());
+        if (observed && p.evidence() == Evidence.MISMATCH) {
+            boolean failed = fresh && status == Status.ACTIVE;
             return new Assessment(Access.UNKNOWN, failed ? Reason.VERIFICATION_FAILED
                     : fresh ? Reason.INSUFFICIENT_EVIDENCE : Reason.EVIDENCE_EXPIRED,
                     failed ? VerificationStatus.VERIFICATION_FAILED : VerificationStatus.NOT_VERIFIED, fresh, p);
         }
-        boolean known = p.evidence() != Evidence.UNKNOWN && !p.tools().isEmpty() && !p.requires().isEmpty()
-                && !p.tools().containsValue(Action.UNKNOWN);
-        boolean writes = p.tools().containsValue(Action.WRITE)
-                || p.requires().stream().anyMatch(s -> s.endsWith(".write"));
-        boolean reads = known && (observed != null || p.evidence() == Evidence.PUBLISHER_DOCS) && p.requires().stream().allMatch(s -> s.endsWith(".read"));
-        var access = writes ? Access.WRITE : reads && fresh ? Access.READ_ONLY : Access.UNKNOWN;
+        boolean known = known(p.evidence(),p.tools(),p.requires());
+        var access = access(p.evidence(),p.tools(),p.requires(),observed,fresh,known);
+        boolean writes = access == Access.WRITE;
+        boolean reads = access == Access.READ_ONLY;
         var reason = writes ? Reason.WRITE_ACCESS_REQUIRED : !fresh && known ? Reason.EVIDENCE_EXPIRED
                 : reads ? Reason.READ_ONLY_MATCH : Reason.INSUFFICIENT_EVIDENCE;
-        boolean verified = observed != null && fresh && known && access != Access.UNKNOWN && p.evidence() == Evidence.TESTED
-                && entry.status() == Status.ACTIVE && p.transport() != Transport.UNKNOWN
+        boolean verified = observed && fresh && known && access != Access.UNKNOWN && p.evidence() == Evidence.TESTED
+                && status == Status.ACTIVE && p.transport() != Transport.UNKNOWN
                 && p.auth() != Auth.UNKNOWN && !"unknown".equals(p.client()) && !"unknown".equals(p.clientVersion());
         return new Assessment(access, reason,
                 verified ? VerificationStatus.VERIFIED : VerificationStatus.NOT_VERIFIED, fresh, p);
