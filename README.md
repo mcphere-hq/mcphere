@@ -6,13 +6,15 @@ English · [Русский](README.ru.md) · [Documentation](docs/README.md) · 
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
 
+In 0.7.0, the catalog preserves result order between pages and skips withdrawn profiles. [Continue a search](docs/en/common/search.md) · [Upgrade from 0.6.0](docs/releases/v0.7.0.md)
+
 In v0.6.0, an interrupted Registry import resumes from the last saved page boundary. See [Registry sync](docs/en/oss/registry.md) to enable imports, check progress and understand quarantine.
 
 Try `database schema` and «схема базы данных» in v0.5.0. Both find demo profile D. [Search comparison](docs/development/MCPH-16-search.md).
 
 In v0.4.0, GitHub links show where a publisher describes a tool or permission. Check the independent verification status separately. [Replay the offline QMD example](docs/development/MCPH-11-qmd.md).
 
-MCPHere 0.6.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
+MCPHere 0.7.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
 
 For REST setup and MCP `get_setup`, send the selected profile’s exact `updatedAt`. If you receive `REFRESH_REQUIRED`, refresh the profile and check permissions again. See the [v0.6.0 upgrade guide](docs/releases/v0.6.0.md).
 
