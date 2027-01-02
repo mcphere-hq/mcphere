@@ -14,7 +14,9 @@
 
 - **Done** — [MCPH-15](project/issues/MCPH-15.md) matched interrupted and uninterrupted imports in controlled tests. [Live verification](development/MCPH-15-registry.md) completed 4,326 pages with 74 quarantined entries. The incremental scan applied 137 changes and advanced the checkpoint. [CI on 674fb3d](https://github.com/mcphere-hq/mcphere/actions/runs/53274234061) passed.
 
-- **Tested locally** — [MCPH-05](project/issues/MCPH-05.md) and [MCPH-16](project/issues/MCPH-16.md) improved [baseline search](development/MCPH-05-search.md) from 14/30 to 30/30. The [comparison](development/MCPH-16-search.md) recorded 16/20 on separate queries and no false read-only matches in eight controls. CI pending.
+- **Done** — [MCPH-05](project/issues/MCPH-05.md) and [MCPH-16](project/issues/MCPH-16.md) improved [baseline search](development/MCPH-05-search.md) from 14/30 to 30/30. The [comparison](development/MCPH-16-search.md) recorded 16/20 on separate queries and no false read-only matches in eight controls. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.
+
+- **Done** — [MCPH-35](project/issues/MCPH-35.md) published v0.5.0 after [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53255432381) passed. Both source archives matched the signed tag. Both sites passed live checks in English and Russian.
 
 - **Done** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The signed tag and both source archives were verified.
 

@@ -41,7 +41,7 @@ MCPH-04,mcphere-hq/mcphere,P0,Core,Done,[MCPH-04] Bind permission evidence to th
 - [x] Invalidate evidence when the address, package, permissions or tools change. Exclude unknown permissions from read-only results.
 
 **Done** · GitHub Actions passed on 2026-12-31. Verification covered a real entry with unknown permissions and a synthetic positive case. Release requires independent evidence for a real distribution.",v0.1.0,"feature,security,registry,P0",https://github.com/mcphere-hq/mcphere/issues/4
-MCPH-05,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
+MCPH-05,mcphere-hq/mcphere,P1,Core,Done,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
 
 ## Acceptance criteria
 
@@ -49,7 +49,7 @@ MCPH-05,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-05] Measure search quali
 - [x] Return an acceptable profile in the top three for at least 24 of 30 queries. Allow no false permission confirmations in negative cases.
 - [x] Record the dataset version and all misses in the report.
 
-2027-01-02 UTC: Dataset v1 on 1bcb927 scored 14/30 (RU 9/15, EN 5/15). All 16 misses were empty. No false read-only results in 8 controls. The bilingual candidate reached 30/30 on v1 and 16/20 on separate queries with 0/8 false read-only results. Local verification passed. CI pending.",v0.5.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
+2027-01-02 UTC: Dataset v1 on 1bcb927 scored 14/30 (RU 9/15, EN 5/15). All 16 misses were empty. No false read-only results in 8 controls. The bilingual candidate reached 30/30 on v1 and 16/20 on separate queries with 0/8 false read-only results. Local verification passed. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.",v0.5.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
 MCPH-07,mcphere-hq/mcphere,P0,Core,In Progress,[MCPH-07] Prepare the core repository for public access,"Define the distribution terms and publication scope before changing visibility.
 
 ## Acceptance criteria
@@ -227,7 +227,7 @@ On 2027-01-02 the live worker committed 110 pages, then a second worker in the s
 Tested locally on 2027-01-02 UTC. Workers resumed after pages 3, 2,003 and 4,003. Full scan completed in 3,078.756 seconds with 4,326 pages, 114,665 servers, 432,468 versions, 489,800 visible profiles and 74 unsupported records quarantined. No retries.
 
 The incremental scan took 3.164 seconds across three pages with 215 accepted records, 137 changes and no additional quarantine entries or retries. Final totals were 114,691 servers, 432,599 versions and 489,961 visible profiles. Both scans cleared cursor history and the active position. The completed watermark advanced from 07:48:54 to 08:40:13 UTC. No masked profiles were visible. Targeted Maven verification passed. [CI on 674fb3d](https://github.com/mcphere-hq/mcphere/actions/runs/53274234061) passed verification, clean installation, PostgreSQL volume reuse and both documentation builds. Deployment was skipped.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
-MCPH-16,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
+MCPH-16,mcphere-hq/mcphere,P2,Core,Done,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
 
 ## Acceptance criteria
 
@@ -235,7 +235,7 @@ MCPH-16,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-16] Improve English and 
 - [x] Measure empty results, top-three hits, p95 latency and rows read.
 - [x] Ensure every search method preserves access filters.
 
-2027-01-02 UTC: Tested locally on six synthetic profiles. Substring, full-text and bilingual methods scored 14/30, 17/30 and 30/30. On 20 separate queries they scored 9, 10 and 16 hits. Each method passed 8 negative controls. Candidate p95 on the separate queries was 256, 328 and 346 microseconds respectively, with six logical rows per query. All four bilingual misses were empty. Maven, demo, upgrade and restart checks passed. CI pending.",v0.5.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
+2027-01-02 UTC: Tested locally on six synthetic profiles. Substring, full-text and bilingual methods scored 14/30, 17/30 and 30/30. On 20 separate queries they scored 9, 10 and 16 hits. Each method passed 8 negative controls. Candidate p95 on the separate queries was 256, 328 and 346 microseconds respectively, with six logical rows per query. All four bilingual misses were empty. Maven, demo, upgrade and restart checks passed. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.",v0.5.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
 MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
 
 ## Acceptance criteria
@@ -517,12 +517,17 @@ MCPH-34,mcphere-hq/mcphere,P1,Core,Done,[MCPH-34] Distinguish verification outco
 The synthetic QMD 2.9.0 card returned the same seven pinned publisher citations over REST and MCP. Status was NOT_VERIFIED. Both verified-only and read-only searches excluded it. Chromium checked the dialog at 390 and 1280 px. No QMD code ran.
 
 An integration test covered pending, approved and revoked mismatches through PostgreSQL, REST and the MCP adapter. Core checks covered stale or unrelated observations and blocked setup. Passed 58 core checks, 55 demo checks, 29 Maven tests and 55 checks before and after Compose restart with volume reuse. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.",v0.4.0,"enhancement,api,web,mcp,testing,P1",https://github.com/mcphere-hq/mcphere/issues/32
-MCPH-35,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-35] Release v0.5.0 — Bilingual search,"Prepare the bilingual search source release. Track the [baseline](https://github.com/mcphere-hq/mcphere/issues/5) and [comparison](https://github.com/mcphere-hq/mcphere/issues/14).
+MCPH-35,mcphere-hq/mcphere,P1,Core,Done,[MCPH-35] Release v0.5.0 — Bilingual search,"Prepare the bilingual search source release. Track the [baseline](https://github.com/mcphere-hq/mcphere/issues/5) and [comparison](https://github.com/mcphere-hq/mcphere/issues/14).
 
-- [ ] Verify at least 24/30 top-three hits, separate evaluation results and zero false read-only confirmations.
-- [ ] Check the signed candidate, CI, clean install, upgrade, restart and rollback.
-- [ ] Review notes and bilingual 0.5 guides, preserving the 0.4 snapshot.
-- [ ] After approval verify the signed tag, GitHub release, both archives and live guides and homepage links.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
+- [x] Verify at least 24/30 top-three hits, separate evaluation results and zero false read-only confirmations.
+- [x] Check the signed candidate, CI, clean install, upgrade, restart and rollback.
+- [x] Review notes and bilingual 0.5 guides, preserving the 0.4 snapshot.
+- [x] Verify the signed tag, GitHub release and both source archives.
+- [x] Verify the live guides and homepage links in English and Russian.
+
+Local verification on 2027-01-02 UTC: signed candidate 00e0c19 passed 64 core, 57 demo, 23 Python and 30 Maven tests. A clean installation passed 57 checks. Upgrade and restart passed 57 each, rollback to a clean v0.4.0 source tree passed 55. Profile checksums, row versions, cluster ID and event count matched. The comparison scored 30/30 on development queries and 16/20 on separate queries with 0/8 false read-only results. Both guide builds passed and six archived topics matched the previous tag. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.
+
+Published [v0.5.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.5.0) at 2027-01-02T06:10:40Z as Latest. GitHub verified the signed tag and [commit c4b4fef](https://github.com/mcphere-hq/mcphere/commit/c4b4fef9d667a537070c56aba4bd6f0a11fe5b67627764f113b704b2d1ba5910). [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53255234346) and [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53255432381) passed. Each GitHub source archive (ZIP and tar.gz) matched all 233 tracked release files byte for byte. On 2027-01-02 UTC, all 45 [documentation](https://docs.mcphere.ru/) routes passed. Both [homepages](https://mcphere.ru/) showed v0.5 and linked to v0.5.0 and the matching localized installation instructions. Verified both languages at 390 and 1440 px.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
 MCPH-36,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
 
 - [x] Compare uninterrupted and resumed imports of the same input. Require matching visible records, no duplicate replay effects, preserved deletions and a successful incremental scan.
