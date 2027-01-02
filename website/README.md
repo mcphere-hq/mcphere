@@ -1,6 +1,6 @@
 # MCPHere OSS guide preview
 
-The local VitePress build reads the [OSS changelog](../CHANGELOG.md) and the guide topics listed in [scripts/guides.mjs](scripts/guides.mjs). Edit the Markdown in [English](../docs/en) and [Russian](../docs/ru). Keep matching filenames, topic IDs and code samples. The six 0.4 topics in archive/0.4 are frozen from v0.4.0. The six 0.3 topics in archive/0.3 are frozen from v0.3.0. The 0.2 snapshot in archive/0.2 preserves the six topics from 479dfbd. The 0.1 archive in archive/0.1 is frozen at 3d17671. Preserve these routes when updating the current release in scripts/guides.mjs. Never edit generated output. The build replaces the entire .generated directory.
+The local VitePress build reads the [OSS changelog](../CHANGELOG.md) and the guide topics listed in [scripts/guides.mjs](scripts/guides.mjs). Edit the Markdown in [English](../docs/en) and [Russian](../docs/ru). Keep matching filenames, topic IDs and code samples. The six 0.5 topics in archive/0.5 are frozen from v0.5.0. Registry sync first appears in 0.6. The six 0.4 topics in archive/0.4 are frozen from v0.4.0. The six 0.3 topics in archive/0.3 are frozen from v0.3.0. The 0.2 snapshot in archive/0.2 preserves the six topics from 479dfbd. The 0.1 archive in archive/0.1 is frozen at 3d17671. Preserve these routes when updating the current release in scripts/guides.mjs. Never edit generated output. The build replaces the entire .generated directory.
 
 From website/ with Node.js 26 and npm, run
 
@@ -14,7 +14,7 @@ npm run preview
 
 Preview the landing page in [English](http://127.0.0.1:4173/en/) or [Русский](http://127.0.0.1:4173/ru/). Toggle read-only access to see which sample profile remains.
 
-Open [English](http://127.0.0.1:4173/en/oss/0.5/) or [Русский](http://127.0.0.1:4173/ru/oss/0.5/). Use `PORT=4187 npm run preview` to change the loopback port. Stop with Ctrl+C before rebuilding.
+Open [English](http://127.0.0.1:4173/en/oss/0.6/) or [Русский](http://127.0.0.1:4173/ru/oss/0.6/). Use `PORT=4187 npm run preview` to change the loopback port. Stop with Ctrl+C before rebuilding.
 
 The navigation menu reads the major.minor lines from [guides.mjs](scripts/guides.mjs). Update the full release tag for a patch. When adding a new line, freeze the previous topics under archive/ and keep their line in versions. Restrict a topic to specific lines with its optional versions array if it is missing from older snapshots. Check the same topic in both languages and the fallback to the localized guide index.
 

@@ -122,7 +122,10 @@ jobs:
         env:
           HOMEPAGE: ${{ needs.docs.outputs.homepage }}
         run: |
-          for path in / /en/ /ru/ /en/changelog/ /ru/changelog/ /en/oss/0.4/ /ru/oss/0.4/ /en/oss/0.3/ /ru/oss/0.3/ /en/oss/0.2/ /ru/oss/0.2/ /en/oss/0.1/ /ru/oss/0.1/; do
+          for path in / /en/ /ru/ /en/changelog/ /ru/changelog/ \
+            /en/oss/0.6/ /ru/oss/0.6/ /en/oss/0.6/registry/ /ru/oss/0.6/registry/ \
+            /en/oss/0.5/ /ru/oss/0.5/ /en/oss/0.4/ /ru/oss/0.4/ \
+            /en/oss/0.3/ /ru/oss/0.3/ /en/oss/0.2/ /ru/oss/0.2/ /en/oss/0.1/ /ru/oss/0.1/; do
             status=$(curl --fail --silent --show-error --retry 4 --retry-all-errors --max-time 20 \
               "https://docs.mcphere.ru$path" -o "$RUNNER_TEMP/page.html" -w "%{http_code}")
             test "$status" = 200

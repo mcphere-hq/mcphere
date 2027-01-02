@@ -46,7 +46,8 @@ async function prepareGuide(lang, version) {
     if (!/^(common|oss)\/[a-z0-9-]+$/.test(guide.source)) throw new Error(guide.source)
     const source = resolve(root, lang, guide.source + '.md')
     if (await realpath(source) !== source) throw new Error('Unexpected input ' + source)
-    const content = await readFile(source, 'utf8')
+    const content = (await readFile(source, 'utf8'))
+      .replace(/\]\(([a-z0-9-]+)\.md\)/g, (_, name) => '](' + route(lang, name, version) + ')')
     const topic = guide.source.split('/')[1]
     const destination = route(lang, topic, version)
     addTopic(topic, content)

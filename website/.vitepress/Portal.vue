@@ -9,14 +9,17 @@ const readOnly = ref(false)
 const topic = guide => withBase(route(props.lang, guide.source.split('/')[1]))
 const descriptions = {
   ru: ['Запустите локальное демо с учебными данными или настройте PostgreSQL.',
+    'Проверьте ход импорта и продолжите загрузку после сбоя.',
     'Сравните профили и проверьте, какие данные сможет менять агент.',
     'Подключите каталог к MCP-клиенту и выполните первый поиск.'],
   en: ['Run the local demo with sample data or set up PostgreSQL.',
+    'Check import progress and resume after an interruption.',
     'Compare profiles and check which data your agent can change.',
     'Connect your MCP client to the catalog and run your first search.']
 }
 const icons = [
   'M4 5h16v14H4z M8 9l3 3-3 3 M13 15h3',
+  'M20 5v5h-5 M4 19v-5h5 M20 10a8 8 0 0 0-14-3 M4 14a8 8 0 0 0 14 3',
   'M12 3l8 3v6q0 5-8 9-8-4-8-9V6z M9 12l2 2 4-4',
   'M8 3v5m8-5v5M5 8h14v3a7 7 0 0 1-14 0z M12 18v4'
 ]
@@ -108,13 +111,16 @@ b { margin-right:6px; font-size:15px }
 code { padding:3px 7px; color:#08694a; background:#dcf7ea; border-radius:5px; font-size:13px }
 .write { background:#fff0dd; color:#914900 }
 .reason { font-size:14px }
-nav { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:20px }
+nav { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px; margin-top:20px }
 nav a { display:block; border:1px solid var(--line); border-radius:15px; padding:24px }
 nav a:hover { border-color:var(--accent) }
 nav span { float:right; color:var(--vp-c-text-2) }
 svg { width:42px; padding:9px; border-radius:10px; background:var(--soft); fill:none; stroke:var(--accent); stroke-width:1.75; stroke-linejoin:round; stroke-linecap:round }
 h3 { font-weight:650; font-size:18px; margin:16px 0 7px }
 nav p { font-size:15px }
+@media (max-width:1180px) {
+  nav { grid-template-columns:repeat(2, 1fr) }
+}
 @media (max-width:1050px) {
   .hero { padding:32px; gap:24px }
   .demo { padding:20px }

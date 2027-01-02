@@ -30,7 +30,9 @@ function close() {
       v{{ version }} <span class="vpi-chevron-down" aria-hidden="true" />
     </button>
     <div v-if="open" class="choices">
+      <!-- Native navigation activates :target on a newly loaded fallback page. -->
       <a v-for="line in versions" :key="line" :href="withBase(versionLink(lang, topic, line))"
+        :target="versionLink(lang, topic, line).includes('#topic-unavailable') ? '_self' : undefined"
         :aria-current="line === version ? 'true' : undefined"
         @click="open = false; closeScreen()">
         <span>v{{ line }}</span>

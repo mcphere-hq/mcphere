@@ -79,14 +79,14 @@ try {
         await page.goto(home)
         await page.locator('.vp-doc').getByRole('link', { name: guide[lang], exact: true }).click()
         await page.waitForURL(home + guide.source.split('/')[1] + '/')
-        const expected = { installation: 'scripts/build-demo.sh', search: 'documents.write', mcp: 'search_servers' }
+        const expected = { installation: 'scripts/build-demo.sh', search: 'documents.write', mcp: 'search_servers', registry: 'MCPHERE_REGISTRY_ENABLED' }
         await page.locator('.vp-doc').getByText(expected[guide.source.split('/')[1]], { exact: false }).first().waitFor()
         assert.equal(await page.locator('html').getAttribute('lang'), lang)
         assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
       }
       assert.match(await page.locator('.vp-doc').innerText(), /search_servers/)
     }
-    async function switchVersion(target) {
+    async function switchVersion(target, lang = 'en', topic = 'mcp') {
       if (width === 390) await page.locator('.VPNavBarHamburger').click()
       const menu = page.locator('.guide-version:visible')
       const toggle = menu.locator('button')
@@ -96,9 +96,10 @@ try {
       await menu.locator('.choices').waitFor({state:'hidden'})
       await toggle.press('Enter')
       await menu.locator('a').filter({ hasText: 'v' + target }).press('Enter')
-      await page.waitForURL(url + 'en/oss/' + target + '/mcp/')
+      await page.waitForURL(url + versionLink(lang, topic, target).slice(1))
       await page.locator('.vp-doc h1').filter({ hasText: target === current ? 'Connect' : '(' + target + ')' }).waitFor()
     }
+    await switchVersion('0.5')
     await switchVersion('0.1')
     await switchVersion('0.2')
     assert.doesNotMatch(await page.locator('.vp-doc').innerText(), /FORMAT_ONLY/)
@@ -125,6 +126,15 @@ try {
       await page.keyboard.press('Control+k')
       await page.locator('#localsearch-input').fill('documents.write')
       await page.locator('.VPLocalSearchBox a[href*="/ru/oss/' + current + '/search/"]').first().waitFor()
+    }
+    for (const lang of ['ru', 'en']) {
+      await page.goto(url + route(lang, 'installation').slice(1))
+      await page.locator('.vp-doc a[href$="/registry/"]').click()
+      await page.waitForURL(url + route(lang, 'registry').slice(1))
+      await page.waitForLoadState('networkidle')
+      await switchVersion('0.5', lang, 'registry')
+      await page.locator('#topic-unavailable').waitFor()
+      assert.equal(await page.locator('.vp-doc a[href$="/registry/"]').count(), 0)
     }
     await page.goto(url + versionLink('ru', 'missing', '0.1').slice(1))
     await page.locator('#topic-unavailable').waitFor()
