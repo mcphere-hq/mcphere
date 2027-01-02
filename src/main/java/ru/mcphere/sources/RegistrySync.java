@@ -83,7 +83,7 @@ public class RegistrySync {
 
     RegistryPage read(URI url) throws IOException, InterruptedException {
         var request = HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(30)).header("Accept","application/json")
-                .header("Accept-Encoding","gzip").header("User-Agent","MCPHere/0.3.0").GET().build();
+                .header("Accept-Encoding","gzip").header("User-Agent","MCPHere/0.4.0").GET().build();
         var response = http.send(request,HttpResponse.BodyHandlers.ofInputStream());
         try (var stream=response.body()) {
             if (response.statusCode()!=200) {

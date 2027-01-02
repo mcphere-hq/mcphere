@@ -6,9 +6,11 @@ English · [Русский](README.ru.md) · [Documentation](docs/README.md) · 
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
 
-MCPHere 0.3.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
+In the v0.4.0 candidate, optional GitHub citations show what the publisher states. Check the independent verification status separately. [Replay the offline QMD example](docs/development/MCPH-11-qmd.md).
 
-For REST setup and MCP `get_setup`, send the selected profile’s exact `updatedAt`. If you receive `REFRESH_REQUIRED`, refresh the profile and check permissions again. See the [v0.3.0 upgrade guide](docs/releases/v0.3.0.md).
+MCPHere 0.4.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
+
+For REST setup and MCP `get_setup`, send the selected profile’s exact `updatedAt`. If you receive `REFRESH_REQUIRED`, refresh the profile and check permissions again. See the [v0.4.0 upgrade guide](docs/releases/v0.4.0.md).
 
 In profile A, switch between VS Code, Claude Code and Codex. Copying a preview leaves client files untouched. Check permissions separately if you change clients.
 

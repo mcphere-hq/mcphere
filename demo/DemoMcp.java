@@ -49,7 +49,7 @@ final class DemoMcp {
                 String proposed = obj.get("params") instanceof Map<?,?> p ? String.valueOf(p.get("protocolVersion")) : "";
                 result = Map.of("protocolVersion", List.of("2025-03-26","2025-06-18",VERSION).contains(proposed)
                                 ? proposed : VERSION, "capabilities",Map.of("tools", Map.of("listChanged",false)),
-                        "serverInfo",Map.of("name","mcphere-demo","version","0.3.0"));
+                        "serverInfo",Map.of("name","mcphere-demo","version","0.4.0"));
             }
             case "ping" -> result = Map.of();
             case "tools/list" -> result = Map.of("tools",TOOLS);

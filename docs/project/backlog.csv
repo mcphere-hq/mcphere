@@ -448,15 +448,19 @@ Root and /mcphere/ builds passed Chromium tests at 390 and 1440 pixels. Verified
 ## Live verification on 2027-01-01 UTC
 
 [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53179702204) and [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53179961919) passed on signed commit 6d18f9a. Chromium verified 32 version transitions between 0.1 and 0.2 across both languages, the guide index and three topics at 390 and 1440 pixels. Switching from [English](https://docs.mcphere.ru/en/oss/0.1/search/) to [Russian](https://docs.mcphere.ru/ru/oss/0.1/search/) retained the topic and version on both lines. The changelog remains independent.",v1.0.0,"enhancement,documentation,web,accessibility,P2",https://github.com/mcphere-hq/mcphere/issues/30
-MCPH-33,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-33] Release v0.4.0 — GitHub permission claims,"Ship one outcome from [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9). Readers can trace a publisher claim to the exact source revision and distinguish it from independent verification.
+MCPH-33,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-33] Release v0.4.0 — GitHub permission claims,"Ship one outcome from [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9). Readers can trace a publisher claim to the exact source revision and distinguish it from independent verification.
 
 ## Acceptance criteria
 
-- [ ] Reproduce the pinned QMD example offline, including document access, index writes and missing evidence.
-- [ ] Verify that claims alone never grant read-only eligibility. Cover changed revisions and unavailable sources.
-- [ ] Check the web, REST and MCP results, both guide languages, clean installation, upgrade from v0.3.0 and rollback.
+- [x] Reproduce the pinned QMD example offline, including document access, index writes and missing evidence.
+- [x] Verify that claims alone never grant read-only eligibility. Cover changed revisions and unavailable sources.
+- [x] Check the web, REST and MCP results, both guide languages, clean installation, upgrade from v0.3.0 and rollback.
 - [ ] Review the changelog, draft notes, CI and source archives against the tested revision.
-- [ ] After approval, verify the signed tag, GitHub release, UTC publication date and both live sites.",v0.4.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/31
+- [ ] After approval, verify the signed tag, GitHub release, UTC publication date and both live sites.
+
+## Acceptance evidence
+
+Local candidate based on feae836 passed 58 core, 55 demo, 23 Python and 29 Maven tests. Clean install, upgrade from v0.3.0 and restart passed 55 checks each. The restored v0.3.0 stack passed 53. Profiles and events matched. Both guide languages and version switching passed. Final release CI, tag, publication and live checks remain pending.",v0.4.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/31
 MCPH-34,mcphere-hq/mcphere,P1,Core,Done,[MCPH-34] Distinguish verification outcomes from GitHub publisher claims,"Support [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9) in v0.4.0. Readers need to tell a missing check from a documented mismatch.
 
 ## Acceptance criteria

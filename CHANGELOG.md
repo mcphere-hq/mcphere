@@ -4,9 +4,12 @@
 
 ### Added
 
-- Separate independent verification outcomes from publisher claims in search, comparison and server cards. REST and MCP keep the verified flag and add verificationStatus and publisherClaims. A current, explicit mismatch blocks configuration previews ([MCPH-34](docs/project/issues/MCPH-34.md)).
-- Build offline GitHub README line references for a pinned repository ID, tag and commit. Reject mismatched revisions and blank lines. This internal step does not change catalog results ([MCPH-11](docs/project/issues/MCPH-11.md)).
-- Validate operator-selected publisher statements against a pinned README snapshot. The [QMD replay](docs/development/MCPH-11-qmd.md) separates tools, HTTP authentication and CLI index updates.
+- Open a publisher claim from the profile card at the reviewed GitHub commit and README lines. Operators supply a local snapshot with `MCPHERE_GITHUB_CLAIMS_FILE`. The [QMD replay](docs/development/MCPH-11-qmd.md) separates tool declarations, HTTP authentication and CLI index updates ([MCPH-11](docs/project/issues/MCPH-11.md)).
+- Distinguish missing verification from an observed mismatch in search, comparison and server cards. REST and MCP keep `verified` and add `verificationStatus` and `publisherClaims` ([MCPH-34](docs/project/issues/MCPH-34.md)).
+
+### Changed
+
+- Block setup previews and read-only results for a current, explicit mismatch. See [upgrade and rollback instructions](docs/releases/v0.4.0.md).
 
 ## 0.3.0 — 2027-01-01
 
