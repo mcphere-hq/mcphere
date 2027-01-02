@@ -36,7 +36,7 @@ See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](..
 | [MCPH-30](issues/MCPH-30.md) | [#28](https://github.com/mcphere-hq/mcphere/issues/28) | v1.0.0 | P2 | Done | Add project email contacts to the documentation footer |
 | [MCPH-31](issues/MCPH-31.md) | [#29](https://github.com/mcphere-hq/mcphere/issues/29) | v1.0.0 | P2 | Done | Publish the OSS changelog on the documentation portal |
 | [MCPH-32](issues/MCPH-32.md) | [#30](https://github.com/mcphere-hq/mcphere/issues/30) | v1.0.0 | P2 | Done | Switch guide versions without losing the language or topic |
-| [MCPH-33](issues/MCPH-33.md) | [#31](https://github.com/mcphere-hq/mcphere/issues/31) | v0.4.0 | P1 | In Progress | Release v0.4.0 — GitHub permission claims |
+| [MCPH-33](issues/MCPH-33.md) | [#31](https://github.com/mcphere-hq/mcphere/issues/31) | v0.4.0 | P1 | Done | Release v0.4.0 — GitHub permission claims |
 | [MCPH-34](issues/MCPH-34.md) | [#32](https://github.com/mcphere-hq/mcphere/issues/32) | v0.4.0 | P1 | Done | Distinguish verification outcomes from GitHub publisher claims |
 | [MCPH-35](issues/MCPH-35.md) | [#33](https://github.com/mcphere-hq/mcphere/issues/33) | v0.5.0 | P1 | In Progress | Release v0.5.0 — Bilingual search |
 | [MCPH-36](issues/MCPH-36.md) | [#34](https://github.com/mcphere-hq/mcphere/issues/34) | v0.6.0 | P1 | In Progress | Release v0.6.0 — Registry Recovery |

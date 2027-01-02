@@ -29,7 +29,7 @@
 
 - **Done** — [GitHub analysis](project/issues/MCPH-11.md) has local checks for pinned README line references and claims-only filtering. The [offline QMD replay](development/MCPH-11-qmd.md) returned seven citations. A synthetic registry profile now shows these citations locally. No independent QMD observations were available.
 
-- **In Progress** — [MCPH-33](project/issues/MCPH-33.md) passed the [local release rehearsal](development/v0.4.0-review.md). Final release CI and publication are pending.
+- **Done** — [MCPH-33](project/issues/MCPH-33.md) passed the [local release rehearsal](development/v0.4.0-review.md). [Release CI](https://github.com/mcphere-hq/mcphere/actions/runs/53243925524) passed. The signed tag, both source archives and both sites were verified.
 
 - **Done** — [MCPH-34](project/issues/MCPH-34.md) separates missing checks, active mismatches and verified profiles. REST and MCP agreed on the QMD card. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.
 - **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). The [v0.2.0](releases/v0.2.0.md) guides and previous 0.1 URLs passed live checks on 2027-01-01 UTC.
