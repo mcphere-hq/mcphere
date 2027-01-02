@@ -15,6 +15,16 @@ For verified read access, also enable **Проверенные** (Verified). The
 
 A check can also confirm write access. To find a document, combine `verified=true` and `access=read-only` in the API. This excludes writes, unknown permissions, expired checks and checks for a different revision or environment. The filters do not restrict the server itself.
 
+## Check the source of a permission claim
+
+Open a profile and look for **По данным автора** (Publisher claims). Each link points to the reviewed README lines at a specific GitHub commit. A tool for reading a document does not tell you whether the process can edit the original. Updating a search index is a separate operation.
+
+- **Нет подтверждения** means no current verification applies. This includes expired or revoked evidence.
+- **Проверено** means an independent check applies to this revision and environment. Review the permissions too. A verified profile may require writes.
+- **Проверка не пройдена** means a current check recorded a mismatch. Setup previews and read-only results exclude the profile.
+
+The optional publisher section requires an operator-provided snapshot. Missing links do not establish that a permission is absent.
+
 ## Browse by server
 
 Select **Серверы** (Servers) to see one matching profile per server. Apply filters first. Permissions on a card belong to the displayed profile only. **Все подходящие профили** opens the matching profiles of that server with your filters intact. Choose **Профили** (Profiles) for a flat list. The Registry-only web view starts in server mode. The demo starts in profile mode.

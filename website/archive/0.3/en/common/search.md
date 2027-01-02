@@ -1,0 +1,26 @@
+# Search without write access
+
+Enter **document search** in the catalog. Profiles A and B belong to the same server. Choose **Сравнить** on each card and open the comparison.
+
+| Profile | Required permissions |
+|---|---|
+| A | documents.read |
+| B | documents.read, documents.write |
+
+Enable **Только чтение** (read only). Only A remains. Try **mail** with the same filter. An empty result means the sample mail profile has unknown permissions. It cannot qualify for read-only access.
+
+The catalog checks stored metadata. Verify the source and date before trusting a real profile.
+
+For verified read access, also enable **Проверенные** (Verified). The demo uses simulated checks. A local installation requires a separate operator review for the exact revision and environment. A `TESTED` label in an import is insufficient.
+
+A check can also confirm write access. To find a document, combine `verified=true` and `access=read-only` in the API. This excludes writes, unknown permissions, expired checks and checks for a different revision or environment. The filters do not restrict the server itself.
+
+## Browse by server
+
+Select **Серверы** (Servers) to see one matching profile per server. Apply filters first. Permissions on a card belong to the displayed profile only. **Все подходящие профили** opens the matching profiles of that server with your filters intact. Choose **Профили** (Profiles) for a flat list. The Registry-only web view starts in server mode. The demo starts in profile mode.
+
+## Review connection requirements
+
+Open **Данные реестра** (Registry data) and select **Секрет обязателен** (Secret required) to find profiles whose publisher marks an input as both secret and required. This tells you what to prepare for setup. It does not establish what the server can read or change. Missing information leaves the access level unknown.
+
+For an active Registry profile with a known transport, open **Подробнее** (Details) and select **Скачать черновик проверки** (Download review draft). Keep the original revision intact. Record the observed permissions only after an independent check. Keep credentials out of the draft.

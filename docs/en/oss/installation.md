@@ -1,6 +1,6 @@
 # Run MCPHere locally
 
-Extract the [v0.3.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.3.0). Before upgrading from 0.2.0, [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.3.0/docs/releases/v0.3.0.md#upgrade-from-v020).
+Extract the [v0.4.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.4.0). Before upgrading from 0.3.0, [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.4.0/docs/releases/v0.4.0.md#upgrade-from-v030).
 
 Use a local catalog to compare server permissions before configuring a client. Start with synthetic data. You need Bash and JDK 21 in the project directory.
 
