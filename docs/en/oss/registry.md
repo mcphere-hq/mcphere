@@ -40,4 +40,4 @@ FROM registry_checkpoint;"
 
 **REGISTRY_UNSUPPORTED_SCHEMA** reports incompatible entries on a committed page. The worker processes the other entries. Profiles of the affected version with the same or an earlier timestamp disappear even from direct lookups. A newer supported revision can restore visibility. A withdrawal applies regardless of schema and is final for that version.
 
-When restoring an older backup, reconcile subsequent withdrawals and quarantine decisions before reopening access. See the [recovery procedure](https://github.com/mcphere-hq/mcphere/blob/v0.6.0/docs/releases/v0.6.0.md#restore-or-roll-back).
+When restoring an older backup, reconcile subsequent withdrawals and quarantine decisions before reopening access. See the [recovery procedure](https://github.com/mcphere-hq/mcphere/blob/v0.7.0/docs/releases/v0.7.0.md#restore-or-roll-back).

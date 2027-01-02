@@ -40,3 +40,9 @@ For an active Registry profile with a known transport, open **Подробнее
 Clear the filters. Enter `database schema`, then «схема базы данных». Both queries find profile D in the sample catalog. Try `application logs` to find the Russian log profile.
 
 The vocabulary covers selected terms. Every significant word must match, so unfamiliar wording can return no results. Set permissions with the access filter. The query `edit pages` finds profile B. With read-only enabled the list is empty.
+
+## Continue after the catalog changes
+
+Suppose the results are A, B, C and D. You read A and B. While you inspect their cards, X moves to the front as a new entry. Load two more results and you see C and D. Start a new search to see X. If C was withdrawn, the catalog skips it and shows D.
+
+The web catalog remembers the order automatically. For REST, start with `GET /api/v1/servers?q=document&limit=1&cursor=start`. Replace `start` with the returned `nextCursor` for the next request. Keep the filters, grouping and limit unchanged. Omit `offset`.

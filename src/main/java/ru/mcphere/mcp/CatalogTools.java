@@ -26,9 +26,11 @@ public class CatalogTools {
             @McpToolParam(description="profile (default) or server for one best matching profile per server",required=false) String group,
             @McpToolParam(description="Restrict to a server UUID",required=false) String serverId,
             @McpToolParam(description="Restrict to an exact profile ID",required=false) String profileId,
-            @McpToolParam(description="Publisher declarations: secret, required-secret, github or package. Not proof of permissions.",required=false) String declaration) {
+            @McpToolParam(description="Publisher declarations: secret, required-secret, github or package. Not proof of permissions.",required=false) String declaration,
+            @McpToolParam(description="Use start for stable pages, then repeat all filters and limit with nextCursor. Omit offset.",required=false) String cursor) {
+        if (cursor != null && offset != null) throw new IllegalArgumentException("Mixed pagination");
         return catalog.search(new Query(q,access,client,transport,auth,Boolean.TRUE.equals(verified),
-                limit == null ? 20 : limit, offset == null ? 0 : offset, group, serverId, profileId, declaration));
+                limit == null ? 20 : limit, offset == null ? 0 : offset, group, serverId, profileId, declaration),cursor);
     }
 
     @McpTool(name="get_server",description="Inspect versions and evidence for a server UUID.",

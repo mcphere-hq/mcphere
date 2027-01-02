@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### Added
+
+- Continue catalog searches in the web UI, REST and MCP with a five-minute, process-local cursor. Recheck filters and visibility for each page. Existing offset requests remain available ([#15](https://github.com/mcphere-hq/mcphere/issues/15)).
+
+### Changed
+
+- Store matching cursor orders once per visibility scope. Keep independent tokens and expiry times. The 64 MiB order budget allows three concurrent searches of 489,800 short identifiers in the [local experiment](docs/development/MCPH-17-pagination.md) ([#37](https://github.com/mcphere-hq/mcphere/issues/37)).
+- Speed up the first unfiltered cursor page by ranking identifiers before loading complete matches. Each returned entry still passes the visibility and permission checks ([#36](https://github.com/mcphere-hq/mcphere/issues/36)).
+
 ### Fixed
 
 - Correct the [README](README.md) to link to the [completed Registry scan and recovery measurements](docs/development/MCPH-15-registry.md).

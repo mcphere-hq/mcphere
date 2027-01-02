@@ -24,7 +24,7 @@ public class Home {
         model.addAttribute("grouped",query.group().equals("server"));
         model.addAttribute("defaultGroup",publicOnly ? "server" : "profile");
         if (id!=null) model.addAttribute("card",catalog.server(id));
-        var results = catalog.search(query);
+        var results = catalog.search(query,fields.containsKey("offset") ? null : "start");
         model.addAttribute("results",results);
         model.addAttribute("initial",json.writeValueAsString(results));
         return "index";

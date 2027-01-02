@@ -90,6 +90,10 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
             sql.append(" AND server_id=?");
             bind.add(selection.server());
         }
+        if (!selection.servers().isEmpty()) {
+            sql.append(" AND server_id IN (").append(placeholders(selection.servers().size())).append(")");
+            bind.addAll(selection.servers());
+        }
         if (!selection.ids().isEmpty()) {
             sql.append(" AND profile_id IN (").append(placeholders(selection.ids().size())).append(")");
             bind.addAll(selection.ids());
@@ -106,6 +110,40 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
                 rs.getTimestamp("updated_at").toInstant(), Status.valueOf(rs.getString("status")),
                 json.readValue(rs.getString("payload"), Profile.class),
                 rs.getString("tested") == null ? null : json.readValue(rs.getString("tested"), Profile.class))));
+    }
+
+    @Override @Transactional(readOnly = true)
+    public boolean visitBrowse(Set<Source> sources, Consumer<BrowseRow> consumer) {
+        if (sources.isEmpty()) return true;
+        // Registry releases cannot declare tools or permissions. Only a separate review can change their rank.
+        String sql = """
+                SELECT v.server_id,v.source,v.profile_id,v.updated_at,v.status,
+                       CASE WHEN v.source <> 'REGISTRY' THEN v.payload END AS facts,
+                       a.candidate->'tested' AS tested
+                FROM visible_profile v LEFT JOIN evidence_review a
+                  ON a.profile_id=v.profile_id AND a.revision_at=v.updated_at
+                 AND a.environment=? AND a.state='ACTIVE'
+                WHERE v.source IN (
+                """ + placeholders(sources.size()) + ")";
+        var reader = json.readerFor(BrowseFacts.class)
+                .without(tools.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        db.query(connection -> {
+            var statement = connection.prepareStatement(sql);
+            statement.setFetchSize(1024);
+            statement.setString(1,environment);
+            int i = 2;
+            for (var source : sources) statement.setString(i++,source.name());
+            return statement;
+        }, (RowCallbackHandler) rs -> {
+            String tested = rs.getString("tested");
+            String facts = rs.getString("facts");
+            consumer.accept(new BrowseRow(rs.getObject("server_id",UUID.class),
+                    Source.valueOf(rs.getString("source")),rs.getString("profile_id"),
+                    rs.getTimestamp("updated_at").toInstant(), Status.valueOf(rs.getString("status")),
+                    facts == null || tested != null ? null : reader.readValue(facts),
+                    tested == null ? null : json.readValue(tested, Profile.class)));
+        });
+        return true;
     }
 
     private static String placeholders(int n) { return String.join(",",Collections.nCopies(n,"?")); }
