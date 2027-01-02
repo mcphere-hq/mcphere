@@ -6,7 +6,7 @@ English · [Русский](README.ru.md) · [Documentation](docs/README.md) · 
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
 
-Try `database schema` and «схема базы данных» in the v0.5.0 candidate. Both find demo profile D. [Search comparison](docs/development/MCPH-16-search.md).
+Try `database schema` and «схема базы данных» in v0.5.0. Both find demo profile D. [Search comparison](docs/development/MCPH-16-search.md).
 
 In v0.4.0, GitHub links show where a publisher describes a tool or permission. Check the independent verification status separately. [Replay the offline QMD example](docs/development/MCPH-11-qmd.md).
 
