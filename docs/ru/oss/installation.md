@@ -1,6 +1,6 @@
 # Запуск MCPHere
 
-Скачайте и распакуйте [исходники v0.4.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.4.0). Перед обновлением с 0.3.0 [сделайте резервную копию PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.4.0/docs/releases/v0.4.0.md#upgrade-from-v030).
+Скачайте и распакуйте [исходники v0.5.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.5.0). Перед обновлением с 0.4.0 [сделайте резервную копию PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.5.0/docs/releases/v0.5.0.md#upgrade-from-v040).
 
 Локальный каталог помогает сравнить права до подключения сервера. Для первого знакомства достаточно учебных данных, Bash и JDK 21. Выполните команды из корня проекта.
 

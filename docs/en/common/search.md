@@ -34,3 +34,9 @@ Select **Серверы** (Servers) to see one matching profile per server. Appl
 Open **Данные реестра** (Registry data) and select **Секрет обязателен** (Secret required) to find profiles whose publisher marks an input as both secret and required. This tells you what to prepare for setup. It does not establish what the server can read or change. Missing information leaves the access level unknown.
 
 For an active Registry profile with a known transport, open **Подробнее** (Details) and select **Скачать черновик проверки** (Download review draft). Keep the original revision intact. Record the observed permissions only after an independent check. Keep credentials out of the draft.
+
+## Search in English and Russian
+
+Clear the filters. Enter `database schema`, then «схема базы данных». Both queries find profile D in the sample catalog. Try `application logs` to find the Russian log profile.
+
+The vocabulary covers selected terms. Every significant word must match, so unfamiliar wording can return no results. Set permissions with the access filter. The query `edit pages` finds profile B. With read-only enabled the list is empty.
