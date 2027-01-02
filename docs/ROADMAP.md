@@ -1,6 +1,6 @@
-# MCPHere roadmap after 0.3.0
+# MCPHere roadmap after 0.4.0
 
-[v0.3.0](releases/v0.3.0.md) shipped on 2027-01-01 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.3.0) · [Verification report](development/v0.3.0-review.md) · [Previous release](releases/v0.2.0.md)
+[v0.4.0](releases/v0.4.0.md) shipped on 2027-01-02 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.4.0) · [Verification report](development/v0.4.0-review.md) · [Previous release](releases/v0.3.0.md)
 
 **Done** — [MCPH-27](project/issues/MCPH-27.md) covers VS Code Local, Claude Code and Codex HTTP previews. [CI on 479dfbd](https://github.com/mcphere-hq/mcphere/actions/runs/53192217495) passed both jobs, including clean installation and PostgreSQL volume reuse.
 
@@ -8,7 +8,9 @@
 
 [Public OSS board](https://github.com/orgs/mcphere-hq/projects/1/views/2) · [Task list and acceptance criteria](project/README.md)
 
-## Progress as of 2027-01-01
+## Progress as of 2027-01-02
+
+- **Tested locally** — [MCPH-05](project/issues/MCPH-05.md) and [MCPH-16](project/issues/MCPH-16.md) improved [baseline search](development/MCPH-05-search.md) from 14/30 to 30/30. The [comparison](development/MCPH-16-search.md) recorded 16/20 on separate queries and no false read-only matches in eight controls. CI pending.
 
 - **Done** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The signed tag and both source archives were verified.
 
@@ -44,7 +46,7 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.2.0](https://github.com/mcphere-hq/mcphere/milestone/2) | Verified Permissions | MCPH-03, MCPH-12, MCPH-13, MCPH-14, MCPH-22, MCPH-23, MCPH-25, MCPH-26 |
 | [v0.3.0](https://github.com/mcphere-hq/mcphere/milestone/7) | [Connection Profiles](development/v0.3.0-plan.md) | MCPH-27, MCPH-28 |
 | [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines using [QMD](project/issues/MCPH-11.md) as a case study | [MCPH-11](project/issues/MCPH-11.md) · [MCPH-34](project/issues/MCPH-34.md) · [MCPH-33](project/issues/MCPH-33.md) · [Plan](development/v0.4.0-plan.md) |
-| [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | Search in English and Russian | MCPH-05, MCPH-16 |
+| [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | [Search in English and Russian](development/v0.5.0-plan.md) | MCPH-05, MCPH-16, MCPH-35 |
 | [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
 | [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30, MCPH-31, MCPH-32 |
 

@@ -41,13 +41,15 @@ MCPH-04,mcphere-hq/mcphere,P0,Core,Done,[MCPH-04] Bind permission evidence to th
 - [x] Invalidate evidence when the address, package, permissions or tools change. Exclude unknown permissions from read-only results.
 
 **Done** · GitHub Actions passed on 2026-12-31. Verification covered a real entry with unknown permissions and a synthetic positive case. Release requires independent evidence for a real distribution.",v0.1.0,"feature,security,registry,P0",https://github.com/mcphere-hq/mcphere/issues/4
-MCPH-05,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
+MCPH-05,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-05] Measure search quality in English and Russian,"Establish a reproducible baseline before tuning ranking.
 
 ## Acceptance criteria
 
-- [ ] Label 30 positive queries and a separate negative set before testing.
-- [ ] Return an acceptable profile in the top three for at least 24 of 30 queries. Allow no false permission confirmations in negative cases.
-- [ ] Record the dataset version and all misses in the report.",v0.5.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
+- [x] Label 30 positive queries and a separate negative set before testing.
+- [x] Return an acceptable profile in the top three for at least 24 of 30 queries. Allow no false permission confirmations in negative cases.
+- [x] Record the dataset version and all misses in the report.
+
+2027-01-02 UTC: Dataset v1 on 1bcb927 scored 14/30 (RU 9/15, EN 5/15). All 16 misses were empty. No false read-only results in 8 controls. The bilingual candidate reached 30/30 on v1 and 16/20 on separate queries with 0/8 false read-only results. Local verification passed. CI pending.",v0.5.0,"testing,search,P1",https://github.com/mcphere-hq/mcphere/issues/5
 MCPH-07,mcphere-hq/mcphere,P0,Core,In Progress,[MCPH-07] Prepare the core repository for public access,"Define the distribution terms and publication scope before changing visibility.
 
 ## Acceptance criteria
@@ -203,13 +205,15 @@ MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and 
 - [ ] Record page, version, profile and rejection counts, elapsed time and the final checkpoint.
 - [ ] Test resumption after interruption, duplicate-free replay, deletion and a subsequent incremental scan.
 - [ ] Verify diagnostics for incompatible pages without logging sensitive data.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
-MCPH-16,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
+MCPH-16,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
 
 ## Acceptance criteria
 
-- [ ] Compare methods on a fixed dataset and reserve a separate set for final evaluation.
-- [ ] Measure empty results, top-three hits, p95 latency and rows read.
-- [ ] Ensure every search method preserves access filters.",v0.5.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
+- [x] Compare methods on a fixed dataset and reserve a separate set for final evaluation.
+- [x] Measure empty results, top-three hits, p95 latency and rows read.
+- [x] Ensure every search method preserves access filters.
+
+2027-01-02 UTC: Tested locally on six synthetic profiles. Substring, full-text and bilingual methods scored 14/30, 17/30 and 30/30. On 20 separate queries they scored 9, 10 and 16 hits. Each method passed 8 negative controls. Candidate p95 on the separate queries was 256, 328 and 346 microseconds respectively, with six logical rows per query. All four bilingual misses were empty. Maven, demo, upgrade and restart checks passed. CI pending.",v0.5.0,"enhancement,search,P2",https://github.com/mcphere-hq/mcphere/issues/14
 MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
 
 ## Acceptance criteria
@@ -475,3 +479,9 @@ MCPH-34,mcphere-hq/mcphere,P1,Core,Done,[MCPH-34] Distinguish verification outco
 The synthetic QMD 2.9.0 card returned the same seven pinned publisher citations over REST and MCP. Status was NOT_VERIFIED. Both verified-only and read-only searches excluded it. Chromium checked the dialog at 390 and 1280 px. No QMD code ran.
 
 An integration test covered pending, approved and revoked mismatches through PostgreSQL, REST and the MCP adapter. Core checks covered stale or unrelated observations and blocked setup. Passed 58 core checks, 55 demo checks, 29 Maven tests and 55 checks before and after Compose restart with volume reuse. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.",v0.4.0,"enhancement,api,web,mcp,testing,P1",https://github.com/mcphere-hq/mcphere/issues/32
+MCPH-35,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-35] Release v0.5.0 — Bilingual search,"Prepare the bilingual search source release. Track the [baseline](https://github.com/mcphere-hq/mcphere/issues/5) and [comparison](https://github.com/mcphere-hq/mcphere/issues/14).
+
+- [ ] Verify at least 24/30 top-three hits, separate evaluation results and zero false read-only confirmations.
+- [ ] Check the signed candidate, CI, clean install, upgrade, restart and rollback.
+- [ ] Review notes and bilingual 0.5 guides, preserving the 0.4 snapshot.
+- [ ] After approval verify the signed tag, GitHub release, both archives and live guides and homepage links.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
