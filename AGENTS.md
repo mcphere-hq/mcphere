@@ -27,6 +27,8 @@ Use English for all project management, including GitHub project titles, descrip
 
 ## Release planning
 
+Complete the [release closeout checklist](docs/development/release-tracking.md#release-closeout) before marking a release Done or starting the next version. Verify signed follow-up commits on the remote branch and preserve unrelated working changes.
+
 Plan one major feature per release. If a capability delivers independent value and has its own acceptance scenario, give it a separate milestone. Include only supporting fixes, tests, documentation and migration work required for the chosen outcome.
 
 Use the [release workflow](docs/development/release-tracking.md). Before implementation, define a user outcome, scope, exclusions and acceptance scenario for each planned version. Link issues and PRs to one milestone. Keep proposals separate from released behavior. Update the roadmap, issue index, CSV, changelog and versioned notes as work lands. Verify the approved tag, release, artifacts and CI before closing a milestone. Record the UTC publication date. Planning does not authorize publication.

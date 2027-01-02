@@ -22,7 +22,7 @@ For each issue, ask whether the release would still meet its goal without it. Mo
 
 ## After publication
 
-Verify the signed tag target, release visibility, notes and source archives. Verify checksums for uploaded artifacts and digests for published images. Record the UTC publication date, tag, commit, CI and release links on the release issue. Close the milestone after its scope is resolved. Preserve earlier notes. Start the next version from the published tag.
+Verify the signed tag target, release visibility, notes and source archives. Verify checksums for uploaded artifacts and digests for published images. Record the UTC publication date, tag, commit, CI and release links on the release issue. Preserve earlier notes. Use the published tag as the comparison baseline and retain follow-up documentation commits on main.
 
 ## Website checks for every stable release
 
@@ -31,3 +31,11 @@ Verify the signed tag target, release visibility, notes and source archives. Ver
 - [ ] Verify the [Russian](https://docs.mcphere.ru/ru/) and [English](https://docs.mcphere.ru/en/) guides against the released source. Follow the [versioning rules](../VERSIONING.md). Preserve earlier URLs and check installation, search, permissions and MCP setup. Confirm that language switching keeps the same topic and version.
 - [ ] For a new major.minor line, freeze the previous guides, register the line once in the version menu and check same-topic switching in both languages. For a patch, update the release tag within the existing line. Verify the guide index fallback for missing topics.
 - [ ] Obtain separate publication approval. Verify the matching guides over HTTPS before switching homepage links. Check the live pages on desktop and mobile, then record the tag, URLs and UTC verification date on the release issue. If a site lags, record the discrepancy and keep its follow-up open until verified.
+
+## Release closeout
+
+- [ ] Verify the signed tag and release commit, exact CI jobs, notes, archives and live site checks. Distinguish the tagged source from later documentation commits.
+- [ ] Reconcile the README, roadmap, release plan, verification report, issue files, CSV and website task register with GitHub. Include the UTC check date and public evidence. Keep separately approved editorial work on its own issue.
+- [ ] In each participating repository inspect `git status --short --untracked-files=all`, `git diff` and `git diff --cached`. Review mixed files by task. Preserve unrelated work and keep future changes out of release commits.
+- [ ] After owner approval, sign and push scoped follow-up commits. Verify remote branch heads, signatures, required checks and unchanged published tag targets. Repeat the status check for residual release files.
+- [ ] Record any pending approval or failed sync. Keep the release task open until the release evidence is on the remote branches. Recheck board status and issue state, then close the resolved milestone and verify it before starting the next version.
