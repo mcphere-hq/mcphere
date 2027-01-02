@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.4.0 — 2027-01-02
+
+[GitHub permission claims](docs/releases/v0.4.0.md) is a source release.
+
 ### Added
 
 - Open a publisher claim from the profile card at the reviewed GitHub commit and README lines. Operators supply a local snapshot with `MCPHERE_GITHUB_CLAIMS_FILE`. The [QMD replay](docs/development/MCPH-11-qmd.md) separates tool declarations, HTTP authentication and CLI index updates ([MCPH-11](docs/project/issues/MCPH-11.md)).

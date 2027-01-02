@@ -6,7 +6,7 @@ English · [Русский](README.ru.md) · [Documentation](docs/README.md) · 
 
 **Find an MCP server for your task and choose a connection profile that works with your client and requires only the permissions you need.** If your agent only searches documents, compare profiles to see which ones also request write access.
 
-In the v0.4.0 candidate, optional GitHub citations show what the publisher states. Check the independent verification status separately. [Replay the offline QMD example](docs/development/MCPH-11-qmd.md).
+In v0.4.0, GitHub links show where a publisher describes a tool or permission. Check the independent verification status separately. [Replay the offline QMD example](docs/development/MCPH-11-qmd.md).
 
 MCPHere 0.4.0 is a local OSS prototype. Its web catalog, REST API and four read-only MCP tools let you or your agent compare profiles before you decide what to connect. No account is needed.
 
