@@ -13,8 +13,11 @@ For each issue, ask whether the release would still meet its goal without it. Mo
 1. Define one user outcome and a reproducible acceptance scenario per version. Give it a GitHub milestone, a release issue and a short plan under `docs/development/vX.Y.Z-plan.md`. List included issues, exclusions, dependencies, expected artifacts and upgrade implications. Keep unassigned work in the backlog. A plan alone does not authorize implementation.
 2. Assign each issue and its implementation PR to that milestone. Link the PR to its issue. Keep project status, priority, issue index and CSV consistent. Record why a task moves and update both milestones. Reserve patch releases for compatible fixes.
 3. Start versioned notes under `docs/releases/vX.Y.Z.md` as a draft. Describe the intended outcome separately from shipped behavior. Add confirmed changes to [Unreleased](../../CHANGELOG.md) as they land.
+4. Plan one bilingual engineering article for each feature release. Identify a reader problem and collect reproducible examples, measurements and limitations during development. Fix-only patches do not require a separate article.
 
 ## Before the tag
+
+- Check the README, roadmap, guides, changelog, release notes and verification report in a clean checkout of the exact candidate SHA. Compare staged, unstaged and untracked files against that snapshot. Stop if any required release content exists only locally. Verify the approved commit on the remote branch and its CI before tagging. Leave publication and deployment results pending until observed.
 
 - Reconcile the planned issues with the actual diff from the preceding tag. Move incomplete items out explicitly. Check version files, both language guides, API examples, license, third-party notices, upgrade and rollback instructions and known limitations.
 - Record the exact tested revision, tests, skipped checks and remaining risks in `docs/development/vX.Y.Z-review.md`. Verify clean install, persistence, the user scenario and permission filters. Keep local-only evidence at Tested locally.
@@ -22,7 +25,11 @@ For each issue, ask whether the release would still meet its goal without it. Mo
 
 ## After publication
 
+Record tag CI, archive checks and live deployment results in the release issue and separate follow-up commits on main. Keep the published tag fixed. If the archive lacks a required fix, assess the impact and propose a patch release for approval.
+
 Verify the signed tag target, release visibility, notes and source archives. Verify checksums for uploaded artifacts and digests for published images. Record the UTC publication date, tag, commit, CI and release links on the release issue. Preserve earlier notes. Use the published tag as the comparison baseline and retain follow-up documentation commits on main.
+
+For a feature release, check the article against the public tag and release notes. Publish only after the release is public and the owner separately approves publication. Verify both language versions and record their public URLs. Keep unpublished material out of OSS tracking.
 
 ## Website checks for every stable release
 
