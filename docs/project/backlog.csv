@@ -280,7 +280,24 @@ Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphe
 ## v0.3.0 guide preparation
 
 - [x] Preview Connection Profiles in English and Russian. Preserve the 0.1 and 0.2 guide routes. Verify both root and subpath builds, search and version switching.
-- [ ] After v0.3.0 publication and separate deployment approval, verify live HTTPS routes and record the tag and UTC date.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
+- [x] After v0.3.0 publication and separate deployment approval, verify live HTTPS routes and record the tag and UTC date.
+
+
+## 0.3 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53195962588) published [v0.3.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.3.0) from 2745f5b on 2027-01-01 UTC. All 29 HTTPS routes responded, including the 0.1 and 0.2 archives, both changelogs, and the [Russian](https://docs.mcphere.ru/ru/oss/0.3/mcp/) and [English](https://docs.mcphere.ru/en/oss/0.3/mcp/) client guides. Both client guides passed Chromium checks at 390 and 1440 px. Removed the one-time release variable.
+
+## 0.4 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53244170641) published v0.4.0 from 1bcb927 on 2027-01-02 UTC. All 37 HTTPS routes passed, covering both languages, both changelogs and versions 0.1 through 0.4. Checked the publisher claims guides at 390 and 1440 px. Removed the one-time release variable.
+
+## 0.5 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53259421376) published c4b4fef on 2027-01-02 UTC. SHA-256 `9fa9a5ee69d96cc65467484ba78f6fda9955014b6402d23830df92b8d2ef9978`. All 45 HTTPS routes passed across versions 0.1 through 0.5, both languages and both changelogs. Verified the bilingual search example and switching to 0.4 at 390 and 1440 px, desktop search and the v0.5.0 installation links. Removed the one-time release variable.
+
+## 0.6 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published 67bb665 on 2027-01-02 UTC. All 55 HTTPS routes passed across versions 0.1 through 0.6. Chromium verified navigation, search and the fallback from Registry sync to the 0.5 index in both languages. Both installation guides link to v0.6.0.",v1.0.0,"documentation,web,P1",https://github.com/mcphere-hq/mcphere/issues/16
 MCPH-19,mcphere-hq/mcphere,P0,Core,Done,[MCPH-19] Verify integrated changes in GitHub Actions,"Verify the integrated changes on main.
 
 ## Acceptance criteria
@@ -528,23 +545,30 @@ MCPH-35,mcphere-hq/mcphere,P1,Core,Done,[MCPH-35] Release v0.5.0 — Bilingual s
 Local verification on 2027-01-02 UTC: signed candidate 00e0c19 passed 64 core, 57 demo, 23 Python and 30 Maven tests. A clean installation passed 57 checks. Upgrade and restart passed 57 each, rollback to a clean v0.4.0 source tree passed 55. Profile checksums, row versions, cluster ID and event count matched. The comparison scored 30/30 on development queries and 16/20 on separate queries with 0/8 false read-only results. Both guide builds passed and six archived topics matched the previous tag. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.
 
 Published [v0.5.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.5.0) at 2027-01-02T06:10:40Z as Latest. GitHub verified the signed tag and [commit c4b4fef](https://github.com/mcphere-hq/mcphere/commit/c4b4fef9d667a537070c56aba4bd6f0a11fe5b67627764f113b704b2d1ba5910). [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53255234346) and [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53255432381) passed. Each GitHub source archive (ZIP and tar.gz) matched all 233 tracked release files byte for byte. On 2027-01-02 UTC, all 45 [documentation](https://docs.mcphere.ru/) routes passed. Both [homepages](https://mcphere.ru/) showed v0.5 and linked to v0.5.0 and the matching localized installation instructions. Verified both languages at 390 and 1440 px.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
-MCPH-36,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
+MCPH-36,mcphere-hq/mcphere,P1,Core,Done,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
 
 - [x] Compare uninterrupted and resumed imports of the same input. Require matching visible records, no duplicate replay effects, preserved deletions and a successful incremental scan.
-- [ ] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
+- [x] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
 - [x] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
-- [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.
+- [x] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.
 
 ## Upgrade and recovery
 
 On 2027-01-02 UTC the signed v0.5.0 baseline and 674fb3d passed an isolated PostgreSQL 17.12 rehearsal. All 57 smoke checks passed at each stage: original samples, V3 to V4 upgrade, restart, V4 restore and V3 rollback. Restores used two fresh databases in the same disposable cluster. Catalog rows, events, sequences, the interrupted checkpoint and two seen cursors matched. The V4 backup retained quarantine and blocked direct lookup. The V3 snapshot predates that marker. Reconcile later changes before reopening access.
 
-Synthetic data only. Review tables were empty. Final candidate verification, bilingual guides, release and site checks remain open.
+Synthetic data only. Review tables were empty. This baseline preceded the final candidate.
 
 ## Guide preparation
 
-The English and Russian 0.6 guide previews passed both root and /mcphere/ builds. All six archived 0.5 topics match v0.5.0 byte for byte. Chromium passed at 390 and 1440 pixels, including fallback from Registry sync to the 0.5 index. All 55 local routes returned HTTP 200. Pages artifact checks passed. Verify source and recovery links after tagging. Final release checks and deployment remain open.
+The English and Russian 0.6 guide previews passed both root and /mcphere/ builds. All six archived 0.5 topics match v0.5.0 byte for byte. Chromium passed at 390 and 1440 pixels, including fallback from Registry sync to the 0.5 index. All 55 local routes returned HTTP 200. Pages artifact checks passed. See the live results below.
 
 ## Source candidate
 
-Local verification passed on 2027-01-02 UTC. The 0.6.0 build passed 64 core checks, 57 demo checks, 23 Python tests and 35 Maven tests with zero skips. Clean installation, restart, the upgrade from v0.5.0 and both restores passed 57 smoke checks per stage. Both guide builds passed. Local ZIP and tar.gz archives contain 248 source files each. Final CI, signed tag, GitHub archives and live site checks remain open.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34
+Local verification passed on 2027-01-02 UTC. The 0.6.0 build passed 64 core checks, 57 demo checks, 23 Python tests and 35 Maven tests with zero skips. Clean installation, restart, the upgrade from v0.5.0 and both restores passed 57 smoke checks per stage. Both guide builds passed. Local ZIP and tar.gz archives contain 248 source files each. Final checks are recorded below.
+
+## Published on 2027-01-02 at 09:28:50 UTC
+
+- [GitHub Latest at verification](https://github.com/mcphere-hq/mcphere/releases/tag/v0.6.0) is a public stable source release. Signed tag v0.6.0 resolves to 67bb66567e102f605b4082c2bcaf0a906152d0ca12e7b1826fbc58ba25c85cd3. GitHub verified the tag and both release commits.
+- [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53277791833) and [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53278271285) passed both jobs. Deployment was skipped. Both GitHub archives matched all 248 files in the tagged tree. The published release notes matched the prepared text.
+- [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published the [Russian](https://docs.mcphere.ru/ru/oss/0.6/registry/) and [English](https://docs.mcphere.ru/en/oss/0.6/registry/) guides on 2027-01-02 UTC. All 55 HTTPS routes passed, including the v0.6.0 installation links and both changelogs. Chromium verified desktop search. Separate checks confirmed the Registry sync fallback to the 0.5 index at 390 and 1440 pixels in both languages.
+- Verified [Russian](https://mcphere.ru/) and [English](https://mcphere.ru/en/) homepages over HTTPS on 2027-01-02 UTC at 390 and 1440 pixels. Both show v0.6, link to v0.6.0 and open the matching 0.6 installation guide.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34

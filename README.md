@@ -73,7 +73,7 @@ The last command stops the stack and preserves the volume. PostgreSQL stays on t
 | MCPHERE_PORT | 8080 | Host port on 127.0.0.1 |
 | MCPHERE_SAMPLES | true | Load and display sample data. Standalone Spring defaults to false |
 | MCPHERE_PUBLIC_ONLY | false | Restrict reads to Registry records |
-| MCPHERE_REGISTRY_ENABLED | false | Enable scheduled import. A full live Registry sync remains unverified |
+| MCPHERE_REGISTRY_ENABLED | false | Enable scheduled import. See the [full scan and recovery results](docs/development/MCPH-15-registry.md) |
 | MCPHERE_ENVIRONMENT | empty | Operator-defined environment ID. Required for review submissions and verification files |
 | MCPHERE_REVIEW_ACCOUNTS | empty | Enable [evidence review roles](docs/development/MCPH-03-permissions.md) with named accounts and token digests |
 | MCPHERE_VERIFICATION_FILE | empty | Operator-controlled JSON file under /verifications, read at startup. Never trust a catalog import as proof. See the [format](docs/API.md) |

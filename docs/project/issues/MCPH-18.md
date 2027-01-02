@@ -37,4 +37,21 @@ Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphe
 ## v0.3.0 guide preparation
 
 - [x] Preview Connection Profiles in English and Russian. Preserve the 0.1 and 0.2 guide routes. Verify both root and subpath builds, search and version switching.
-- [ ] After v0.3.0 publication and separate deployment approval, verify live HTTPS routes and record the tag and UTC date.
+- [x] After v0.3.0 publication and separate deployment approval, verify live HTTPS routes and record the tag and UTC date.
+
+
+## 0.3 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53195962588) published [v0.3.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.3.0) from 2745f5b on 2027-01-01 UTC. All 29 HTTPS routes responded, including the 0.1 and 0.2 archives, both changelogs, and the [Russian](https://docs.mcphere.ru/ru/oss/0.3/mcp/) and [English](https://docs.mcphere.ru/en/oss/0.3/mcp/) client guides. Both client guides passed Chromium checks at 390 and 1440 px. Removed the one-time release variable.
+
+## 0.4 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53244170641) published v0.4.0 from 1bcb927 on 2027-01-02 UTC. All 37 HTTPS routes passed, covering both languages, both changelogs and versions 0.1 through 0.4. Checked the publisher claims guides at 390 and 1440 px. Removed the one-time release variable.
+
+## 0.5 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53259421376) published c4b4fef on 2027-01-02 UTC. SHA-256 `9fa9a5ee69d96cc65467484ba78f6fda9955014b6402d23830df92b8d2ef9978`. All 45 HTTPS routes passed across versions 0.1 through 0.5, both languages and both changelogs. Verified the bilingual search example and switching to 0.4 at 390 and 1440 px, desktop search and the v0.5.0 installation links. Removed the one-time release variable.
+
+## 0.6 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published 67bb665 on 2027-01-02 UTC. All 55 HTTPS routes passed across versions 0.1 through 0.6. Chromium verified navigation, search and the fallback from Registry sync to the 0.5 index in both languages. Both installation guides link to v0.6.0.
