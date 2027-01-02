@@ -1,0 +1,5 @@
+id	profile	condition	ru	en
+01	F	unknown	почта	mail
+02	E	write	задачи	tasks
+03	B	write	документы	documents
+04	A	expired	документы	documents

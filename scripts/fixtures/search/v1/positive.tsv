@@ -1,0 +1,16 @@
+id	acceptable	access	ru	en
+01	A,B	any	документы	documents
+02	A	read-only	поиск по документам	document search
+03	A	read-only	найти страницу в документах	find a page in documents
+04	B	write	редактирование страниц	edit pages
+05	B	any	исправить документ	update document
+06	C	any	журналы приложений	application logs
+07	C	any	поиск ошибок	search errors
+08	C	any	ошибки в логах сервиса	service log errors
+09	D	any	таблицы	tables
+10	D	any	схема базы данных	database schema
+11	D	any	найти строки в таблице	find rows in a table
+12	E	any	создание задач	create task
+13	E	any	изменить статус задачи	change task status
+14	F	any	почта	mail
+15	F	any	поиск писем по теме	search emails by subject
