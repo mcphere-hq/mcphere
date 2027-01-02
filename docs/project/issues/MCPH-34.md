@@ -13,4 +13,4 @@ Support [MCPH-11](https://github.com/mcphere-hq/mcphere/issues/9) in v0.4.0. Rea
 
 The synthetic QMD 2.9.0 card returned the same seven pinned publisher citations over REST and MCP. Status was NOT_VERIFIED. Both verified-only and read-only searches excluded it. Chromium checked the dialog at 390 and 1280 px. No QMD code ran.
 
-An integration test covered pending, approved and revoked mismatches through PostgreSQL, REST and the MCP adapter. Core checks covered stale or unrelated observations and blocked setup. Passed 58 core checks, 55 demo checks, 29 Maven tests and 55 checks before and after Compose restart with volume reuse. CI pending.
+An integration test covered pending, approved and revoked mismatches through PostgreSQL, REST and the MCP adapter. Core checks covered stale or unrelated observations and blocked setup. Passed 58 core checks, 55 demo checks, 29 Maven tests and 55 checks before and after Compose restart with volume reuse. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.

@@ -21,9 +21,9 @@
 - **Done** — [Registry sync](project/issues/MCPH-02.md), [permission evidence](project/issues/MCPH-04.md), [server grouping](project/issues/MCPH-09.md) and [connection requirements](project/issues/MCPH-10.md). See the [local results](VERIFICATION.md). [MCPH-19](project/issues/MCPH-19.md) passed in GitHub Actions.
 - **In Progress** — complete the [redistribution review](project/issues/MCPH-07.md) before shipping built artifacts.
 
-- **In Progress** — [GitHub analysis](project/issues/MCPH-11.md) has local checks for pinned README line references and claims-only filtering. The [offline QMD replay](development/MCPH-11-qmd.md) returned seven citations. A synthetic registry profile now shows these citations locally. Independent QMD observations remain open.
+- **Done** — [GitHub analysis](project/issues/MCPH-11.md) has local checks for pinned README line references and claims-only filtering. The [offline QMD replay](development/MCPH-11-qmd.md) returned seven citations. A synthetic registry profile now shows these citations locally. No independent QMD observations were available.
 
-- **Tested locally** — [MCPH-34](project/issues/MCPH-34.md) separates missing checks, active mismatches and verified profiles. REST and MCP agreed on the QMD card.
+- **Done** — [MCPH-34](project/issues/MCPH-34.md) separates missing checks, active mismatches and verified profiles. REST and MCP agreed on the QMD card. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.
 - **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). The [v0.2.0](releases/v0.2.0.md) guides and previous 0.1 URLs passed live checks on 2027-01-01 UTC.
 - **Done** — [MCPH-21](project/issues/MCPH-21.md) updated catalog and documentation branding. [CI on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both jobs without deploying the site.
 - **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
