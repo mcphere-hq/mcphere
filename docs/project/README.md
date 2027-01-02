@@ -24,7 +24,7 @@ See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](..
 | [MCPH-14](issues/MCPH-14.md) | [#12](https://github.com/mcphere-hq/mcphere/issues/12) | v0.2.0 | P1 | Done | Bind setup requests to the displayed revision |
 | [MCPH-15](issues/MCPH-15.md) | [#13](https://github.com/mcphere-hq/mcphere/issues/13) | v0.6.0 | P1 | Done | Test a full Registry scan and recovery |
 | [MCPH-16](issues/MCPH-16.md) | [#14](https://github.com/mcphere-hq/mcphere/issues/14) | v0.5.0 | P2 | Done | Improve English and Russian search |
-| [MCPH-17](issues/MCPH-17.md) | [#15](https://github.com/mcphere-hq/mcphere/issues/15) | v0.7.0 | P2 | Todo | Keep pagination stable during catalog updates |
+| [MCPH-17](issues/MCPH-17.md) | [#15](https://github.com/mcphere-hq/mcphere/issues/15) | v0.7.0 | P2 | Tested locally | Keep pagination stable during catalog updates |
 | [MCPH-18](issues/MCPH-18.md) | [#16](https://github.com/mcphere-hq/mcphere/issues/16) | v1.0.0 | P1 | In Progress | OSS 0.6, 0.5, 0.4, 0.3, 0.2 and 0.1 guides verified over HTTPS on 2027-01-02 UTC ([live portal](https://docs.mcphere.ru/)) |
 | [MCPH-19](issues/MCPH-19.md) | [#17](https://github.com/mcphere-hq/mcphere/issues/17) | v0.1.0 | P0 | Done | Verify integrated changes in GitHub Actions |
 | [MCPH-20](issues/MCPH-20.md) | [#18](https://github.com/mcphere-hq/mcphere/issues/18) | v1.0.0 | P2 | Todo | Prepare the first stable OSS distribution |
@@ -44,4 +44,6 @@ See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](..
 | [MCPH-34](issues/MCPH-34.md) | [#32](https://github.com/mcphere-hq/mcphere/issues/32) | v0.4.0 | P1 | Done | Distinguish verification outcomes from GitHub publisher claims |
 | [MCPH-35](issues/MCPH-35.md) | [#33](https://github.com/mcphere-hq/mcphere/issues/33) | v0.5.0 | P1 | Done | Release v0.5.0 — Bilingual search |
 | [MCPH-36](issues/MCPH-36.md) | [#34](https://github.com/mcphere-hq/mcphere/issues/34) | v0.6.0 | P1 | Done | Release v0.6.0 — Registry Recovery |
-| [MCPH-37](issues/MCPH-37.md) | [#35](https://github.com/mcphere-hq/mcphere/issues/35) | v0.7.0 | P1 | Todo | Release v0.7.0 — Stable Pagination |
+| [MCPH-37](issues/MCPH-37.md) | [#35](https://github.com/mcphere-hq/mcphere/issues/35) | v0.7.0 | P1 | In Progress | Release v0.7.0 — Stable Pagination |
+| [MCPH-38](issues/MCPH-38.md) | [#36](https://github.com/mcphere-hq/mcphere/issues/36) | v0.7.0 | P1 | Tested locally | Reduce first-page latency for broad catalog searches |
+| [MCPH-39](issues/MCPH-39.md) | [#37](https://github.com/mcphere-hq/mcphere/issues/37) | v0.7.0 | P1 | Tested locally | Reduce cursor memory use and early eviction under concurrent searches |

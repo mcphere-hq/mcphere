@@ -236,13 +236,29 @@ MCPH-16,mcphere-hq/mcphere,P2,Core,Done,[MCPH-16] Improve English and Russian se
 - [x] Ensure every search method preserves access filters.
 
 2027-01-02 UTC: Tested locally on six synthetic profiles. Substring, full-text and bilingual methods scored 14/30, 17/30 and 30/30. On 20 separate queries they scored 9, 10 and 16 hits. Each method passed 8 negative controls. Candidate p95 on the separate queries was 256, 328 and 346 microseconds respectively, with six logical rows per query. All four bilingual misses were empty. Maven, demo, upgrade and restart checks passed. [CI on 00e0c19](https://github.com/mcphere-hq/mcphere/actions/runs/53254639453) passed both jobs, including clean installation, PostgreSQL volume reuse and both documentation builds.",v0.5.0,"feature,performance,search,testing,P2",https://github.com/mcphere-hq/mcphere/issues/14
-MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
+MCPH-17,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-17] Keep pagination stable during catalog updates,"Use MCPH-15 measurements to evaluate pagination on large catalogs.
 
 ## Acceptance criteria
 
 - [ ] Record PostgreSQL query plans and memory use for empty and narrow searches.
 - [ ] Compare offset pagination with a cursor bound to filters and visibility scope.
-- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.7.0,"feature,performance,search,database,api,mcp,web,P2",https://github.com/mcphere-hq/mcphere/issues/15
+- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.
+
+## Local baseline — 2027-01-02 UTC
+
+PostgreSQL 17.12 reproduced a duplicate after insertion and a missing unchanged result after withdrawal in both grouping modes. An experimental ordered ID cursor rechecked eligibility and passed the small fixture. Changed filters, source scope, invalid positions and expiry were rejected.
+
+With 12,001 synthetic profiles, empty search returned 12,001 candidates for a page of 20. Mean JVM allocations rose from 117.00 MiB at offset 0 to 171.33 MiB at offset 10,000. Narrow search returned 120 candidates. Both plans scanned all profile revisions. Local checks passed (64 core, 57 demo, 40 Maven, zero skips).
+
+## Local implementation — 2027-01-02 UTC
+
+Web search now uses a process-local cursor. REST and MCP accept cursor=start and retain legacy offset support. Continuations recheck permissions and load candidates by ID. Tests passed for both grouping modes, scope changes, expiry, withdrawals, reranking and page refill.
+
+A warm page at position 10,000 measured 107.69 ms p95 with offset and 0.67 ms with an existing cursor on the same 12,001-profile fixture. This excludes the initial scan and traversal. Local checks passed (43 Maven, 64 core, 61 demo). Isolated Compose passed 61 checks before and after restart. Chromium loaded page two at 390 and 1440 pixels.
+
+## Concurrent readers on 2027-01-02 UTC
+
+Local opt-in PostgreSQL test on 114,665 synthetic servers and 489,800 profiles. Eight filtered searches and two full searches checked 4,200 positions across two workloads. Continuation p95 was 3.13 ms filtered and 2.22 ms unfiltered. Full first pages took 3,905 and 3,942 ms. The approximate JVM heap delta after two full searches was 56.05 MiB. A third full search evicted one active cursor under the shared one-million-ID limit. This run used a static dataset. First-page cost, capacity review and candidate CI remain open.",v0.7.0,"feature,performance,search,database,api,mcp,web,P2",https://github.com/mcphere-hq/mcphere/issues/15
 MCPH-18,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
 
 ## Acceptance criteria
@@ -572,10 +588,30 @@ Local verification passed on 2027-01-02 UTC. The 0.6.0 build passed 64 core chec
 - [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53277791833) and [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53278271285) passed both jobs. Deployment was skipped. Both GitHub archives matched all 248 files in the tagged tree. The published release notes matched the prepared text.
 - [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published the [Russian](https://docs.mcphere.ru/ru/oss/0.6/registry/) and [English](https://docs.mcphere.ru/en/oss/0.6/registry/) guides on 2027-01-02 UTC. All 55 HTTPS routes passed, including the v0.6.0 installation links and both changelogs. Chromium verified desktop search. Separate checks confirmed the Registry sync fallback to the 0.5 index at 390 and 1440 pixels in both languages.
 - Verified [Russian](https://mcphere.ru/) and [English](https://mcphere.ru/en/) homepages over HTTPS on 2027-01-02 UTC at 390 and 1440 pixels. Both show v0.6, link to v0.6.0 and open the matching 0.6 installation guide.",v0.6.0,"release,documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34
-MCPH-37,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-37] Release v0.7.0 — Stable Pagination,"Track Stable Pagination in #15. Keep the release limited to this outcome.
+MCPH-37,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-37] Release v0.7.0 — Stable Pagination,"Track Stable Pagination in #15. Keep the release limited to this outcome.
 
 - [ ] Verify traversal across concurrent updates, ties and withdrawals. Reject cursor reuse across filters or visibility scopes and check web, REST and MCP for hidden results.
 - [ ] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
 - [ ] Check that the v0.7.0 candidate includes the corrected Registry README and release records for v0.3.0 through v0.6.0. List these documentation corrections under Fixed.
 - [ ] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
 - [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.",v0.7.0,"release,documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/35
+MCPH-38,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-38] Reduce first-page latency for broad catalog searches,"Part of #15 for v0.7.0 (#35). Two simultaneous unfiltered profile searches took 3,905 and 3,942 ms to return the first 20 results across 489,800 synthetic profiles.
+
+- [x] Measure where first-page time goes and reduce it on the same fixture.
+- [x] Compare the exact order, totals and access decisions with the existing search path. Include withdrawals, evidence expiry and source visibility.
+- [ ] Repeat the parallel-reader experiment, report first-page and continuation timings and verify the candidate in CI.
+
+Local verification on 2027-01-02 UTC. Two parallel unfiltered searches of 489,800 synthetic profiles returned 20 results each. First-page times changed from 4476 and 4480 ms to 2685 and 2685 ms for LOCAL and from 3638 and 3638 ms to 863 and 863 ms for REGISTRY. Continuation p95 changed from 2.71 to 1.08 ms and 1.99 to 0.91 ms respectively. These are ordered local runs with the reference first. Warm caches may affect the comparison. The full Maven run passed 46 tests with no skips. Candidate CI is pending.",v0.7.0,"enhancement,performance,search,database,testing,P1",https://github.com/mcphere-hq/mcphere/issues/36
+MCPH-39,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-39] Reduce cursor memory use and early eviction under concurrent searches,"Part of #15 for v0.7.0 (#35). Two unfiltered traversals retained 979,600 identities with an approximate JVM heap delta of 56.05 MiB. A third search evicted an active cursor under the shared one-million-ID limit.
+
+- [x] Compare bounded storage options and measure live heap under concurrent searches.
+- [x] Reproduce three full searches of 489,800 profiles and document capacity, expiry and restart behavior.
+- [x] Preserve visibility checks, filter binding and ordering across updates. Test retries, eviction and concurrent readers without retaining profile contents or permission decisions.
+
+## Local verification on 2027-01-02
+
+Packed IDs and offsets share a 64 MiB budget. Only identical orders in the same visibility scope share storage. Sessions retain independent tokens and expire after five minutes. Restart the search after eviction, expiry or process restart.
+
+Both earlier cursors survived a third search over 489,800 synthetic profiles. Three simultaneous readers also passed ordering and retry checks. Approximate heap growth after requesting GC for two searches fell from 56.10 to 9.84 MiB for LOCAL and from 56.09 to 9.91 MiB for REGISTRY. Three searches used about 9.87 and 9.92 MiB respectively. These are local estimates, not peak measurements.
+
+Maven passed 50 tests with no skips. Core and demo checks passed. Candidate CI is pending.",v0.7.0,"enhancement,performance,search,testing,P1",https://github.com/mcphere-hq/mcphere/issues/37
