@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Changed
+
+- Find the same demo profile with `database schema` and «схема базы данных». Web, REST and MCP expand selected English and Russian terms without reindexing existing profiles. Permission filters still apply ([MCPH-16](docs/project/issues/MCPH-16.md)).
+
+### Added
+
+- Compare top-three hits, empty results and permission checks on [fixed bilingual queries](docs/development/MCPH-05-search.md). See the [v0.5.0 candidate notes](docs/releases/v0.5.0.md) for results and limitations.
+
 ## 0.4.0 — 2027-01-02
 
 [GitHub permission claims](docs/releases/v0.4.0.md) is a source release.
