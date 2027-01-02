@@ -1,8 +1,8 @@
 # Run MCPHere locally
 
-Extract the [v0.6.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.6.0).
+Extract the [v0.7.0 source archive](https://github.com/mcphere-hq/mcphere/releases/tag/v0.7.0).
 
-When upgrading from 0.5.0, stop writes and [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.6.0/docs/releases/v0.6.0.md#upgrade-from-v050). Flyway applies migration V4 on startup. To return to 0.5, restore the pre-upgrade backup into a separate database.
+Before upgrading from 0.6.0, stop writes and [back up PostgreSQL](https://github.com/mcphere-hq/mcphere/blob/v0.7.0/docs/releases/v0.7.0.md#upgrade-from-v060). The schema stays at V4. Start a fresh search after restarting.
 
 Use a local catalog to compare server permissions before configuring a client. Start with synthetic data. You need Bash and JDK 21 in the project directory.
 

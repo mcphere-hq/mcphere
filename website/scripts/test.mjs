@@ -99,6 +99,7 @@ try {
       await page.waitForURL(url + versionLink(lang, topic, target).slice(1))
       await page.locator('.vp-doc h1').filter({ hasText: target === current ? 'Connect' : '(' + target + ')' }).waitFor()
     }
+    await switchVersion('0.6')
     await switchVersion('0.5')
     await switchVersion('0.1')
     await switchVersion('0.2')

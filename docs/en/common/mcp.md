@@ -28,3 +28,9 @@ Pass that code as `client` to `get_setup`. With `FORMAT_ONLY`, evidence covers a
 ## Inspect a profile
 
 Use `get_server` with a server ID from `search_servers`. For each profile, inspect `verificationStatus` and `access` separately. The values are `VERIFIED`, `NOT_VERIFIED` and `VERIFICATION_FAILED`. Only the first sets `verified=true`. Each item in `publisherClaims` has a `kind`, an optional tool name in `tool` and a pinned GitHub link in `citation`. Treat these as publisher statements. If `get_setup` reports `VERIFICATION_FAILED`, resolve the mismatch before connecting.
+
+## Next page
+
+Call `search_servers` with `{"q":"document","limit":1,"cursor":"start"}`. Pass each returned `nextCursor` as `cursor`, even after an empty page. Stop when no token remains. Keep the other arguments unchanged and omit `offset`.
+
+Continue in the same process. Restart the search after five minutes, a process restart or cursor eviction. The catalog checks permissions on every page.
