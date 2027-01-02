@@ -198,13 +198,35 @@ The web catalog sends the exact updatedAt from the selected profile. REST and MC
 All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. The revision guard shipped in v0.2.0.
 
 Released in [v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). [CI on 92bd594](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) passed.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
-MCPH-15,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
+MCPH-15,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
 
 ## Acceptance criteria
 
-- [ ] Record page, version, profile and rejection counts, elapsed time and the final checkpoint.
-- [ ] Test resumption after interruption, duplicate-free replay, deletion and a subsequent incremental scan.
-- [ ] Verify diagnostics for incompatible pages without logging sensitive data.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
+- [x] Record page, version, profile and rejection counts, elapsed time and the final checkpoint.
+- [x] Test resumption after interruption, duplicate-free replay, deletion and a subsequent incremental scan.
+- [x] Verify diagnostics for incompatible pages without logging sensitive data.
+
+## 2027-01-02 UTC
+
+Local PostgreSQL 17 tests matched continuous and resumed imports, including rollback, event counts, deletion, stale replay and direct lookup. Incompatible input preserved the checkpoint and diagnostics excluded fixture secrets.
+
+The baseline stopped on page 4. After adding three dated schema identifiers, the live worker restarted after page 3 and committed 109 pages (10,900 versions, 13,761 visible profiles). It stopped on an unrecognized schema path on page 110. The completed watermark remained unset. The isolated diagnostic inventory reached the 2,000-page limit in 1,407.767 seconds with a continuation. Of 200,000 rows, 199,937 versions were accepted and 63 rows were rejected for unsupported schema identifiers. Final counts were 63,437 servers, 229,540 profile revisions and 429,477 events. This separate experiment did not update the application checkpoint.
+
+Local checks passed for 33 Maven tests, 64 core checks, 57 demo checks, 23 Python tests and 57 checks each on installation and restart. A bounded worker test resumed from the next page. These results predate quarantine. No CI run for these changes.
+
+## Quarantine follow-up
+
+Local Flyway V4 tests passed for migration, rollback, direct lookup, duplicate markers, recovery with newer supported data and final withdrawal even with an unsupported schema. Invalid official status still stops the page.
+
+On 2027-01-02 the live worker committed 110 pages, then a second worker in the same process resumed for 10 pages. In 85.328 seconds the import accepted 11,998 versions across 3,634 servers, quarantined two entries and produced 15,202 visible profiles and 27,200 events. No stale profiles were visible. A continuation remains and the completed watermark is unset.
+
+35 Maven tests, 64 core checks, 57 demo checks, 23 Python tests and 57 Compose checks before and after restart passed locally. No CI result yet. The full run below supersedes this bounded result.
+
+## Full scan follow-up
+
+Tested locally on 2027-01-02 UTC. Workers resumed after pages 3, 2,003 and 4,003. Full scan completed in 3,078.756 seconds with 4,326 pages, 114,665 servers, 432,468 versions, 489,800 visible profiles and 74 unsupported records quarantined. No retries.
+
+The incremental scan took 3.164 seconds across three pages with 215 accepted records, 137 changes and no additional quarantine entries or retries. Final totals were 114,691 servers, 432,599 versions and 489,961 visible profiles. Both scans cleared cursor history and the active position. The completed watermark advanced from 07:48:54 to 08:40:13 UTC. No masked profiles were visible. Targeted Maven verification passed. Keep open pending CI.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
 MCPH-16,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
 
 ## Acceptance criteria
@@ -220,7 +242,7 @@ MCPH-17,mcphere-hq/mcphere,P2,Core,Todo,[MCPH-17] Keep pagination stable during 
 
 - [ ] Record PostgreSQL query plans and memory use for empty and narrow searches.
 - [ ] Compare offset pagination with a cursor bound to filters and visibility scope.
-- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.6.0,"enhancement,search,database,P2",https://github.com/mcphere-hq/mcphere/issues/15
+- [ ] Test updates and withdrawals between pages. Check for skipped eligible results and hidden record exposure.",v0.7.0,"enhancement,search,database,P2",https://github.com/mcphere-hq/mcphere/issues/15
 MCPH-18,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-18] Prepare bilingual OSS documentation,"Match the guides to the application version and review the publication contents.
 
 ## Acceptance criteria
@@ -485,3 +507,9 @@ MCPH-35,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-35] Release v0.5.0 — Bili
 - [ ] Check the signed candidate, CI, clean install, upgrade, restart and rollback.
 - [ ] Review notes and bilingual 0.5 guides, preserving the 0.4 snapshot.
 - [ ] After approval verify the signed tag, GitHub release, both archives and live guides and homepage links.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
+MCPH-36,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
+
+- [ ] Compare uninterrupted and resumed imports of the same input. Require matching visible records, no duplicate replay effects, preserved deletions and a successful incremental scan.
+- [ ] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
+- [ ] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
+- [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34

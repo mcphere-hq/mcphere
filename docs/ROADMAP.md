@@ -10,6 +10,8 @@
 
 ## Progress as of 2027-01-02
 
+- **Tested locally** — [MCPH-15](project/issues/MCPH-15.md) matched interrupted and uninterrupted imports in controlled tests. [Live verification](development/MCPH-15-registry.md) completed 4,326 pages with 74 quarantined entries. The incremental scan applied 137 changes and advanced the checkpoint. CI is pending.
+
 - **Tested locally** — [MCPH-05](project/issues/MCPH-05.md) and [MCPH-16](project/issues/MCPH-16.md) improved [baseline search](development/MCPH-05-search.md) from 14/30 to 30/30. The [comparison](development/MCPH-16-search.md) recorded 16/20 on separate queries and no false read-only matches in eight controls. CI pending.
 
 - **Done** — [MCPH-25](project/issues/MCPH-25.md) passed [local acceptance and rollback checks](development/v0.2.0-review.md). The signed tag and both source archives were verified.
@@ -47,10 +49,10 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.3.0](https://github.com/mcphere-hq/mcphere/milestone/7) | [Connection Profiles](development/v0.3.0-plan.md) | MCPH-27, MCPH-28 |
 | [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines using [QMD](project/issues/MCPH-11.md) as a case study | [MCPH-11](project/issues/MCPH-11.md) · [MCPH-34](project/issues/MCPH-34.md) · [MCPH-33](project/issues/MCPH-33.md) · [Plan](development/v0.4.0-plan.md) |
 | [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | [Search in English and Russian](development/v0.5.0-plan.md) | MCPH-05, MCPH-16, MCPH-35 |
-| [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | Recover Registry scans and keep pagination stable | MCPH-15, MCPH-17 |
+| [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | [Registry Recovery](development/v0.6.0-plan.md) | MCPH-15, MCPH-36 |
 | [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30, MCPH-31, MCPH-32 |
 
-Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. The full scan and pagination tests share v0.6.0 because the latter depend on scan measurements.
+Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. Registry recovery has an independent acceptance test. Stable pagination uses the scan measurements and does not block v0.6.0.
 
 ## Documentation and client checks
 
@@ -74,7 +76,7 @@ Completed issues follow the version that shipped them. The Codex check and revis
 
 ## Before public launch
 
-- [Measure a full import and recovery](project/issues/MCPH-15.md). Before bulk ingestion, replace full scans with indexed ranking and [stable cursors](project/issues/MCPH-17.md).
+- [Review full import and recovery measurements](project/issues/MCPH-15.md). Before bulk ingestion, replace full scans with indexed ranking and [stable cursors](project/issues/MCPH-17.md).
 - [Compare substring and full-text search](project/issues/MCPH-16.md) in English and Russian on held-out queries. Measure empty results and p95 latency at the expected catalog size.
 - Separate imports and public reads by process and database role. Enforce TLS, trusted hosts, rate and request limits, and redact sensitive log fields.
 - Test current and older MCP clients. Add templates only for reproducible setups.
