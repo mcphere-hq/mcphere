@@ -12,4 +12,8 @@ Packed IDs and offsets share a 64 MiB budget. Only identical orders in the same 
 
 Both earlier cursors survived a third search over 489,800 synthetic profiles. Three simultaneous readers also passed ordering and retry checks. Approximate heap growth after requesting GC for two searches fell from 56.10 to 9.84 MiB for LOCAL and from 56.09 to 9.91 MiB for REGISTRY. Three searches used about 9.87 and 9.92 MiB respectively. These are local estimates, not peak measurements.
 
-Maven passed 50 tests with no skips. Core and demo checks passed. Candidate CI is pending.
+Maven passed 50 tests with no skips. Core and demo checks passed.
+
+## Released in v0.7.0
+
+[Tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53298960660) passed on ab68ced. The local suite passed all 50 Maven tests with the optional experiments enabled. See [release verification](https://github.com/mcphere-hq/mcphere/issues/35).

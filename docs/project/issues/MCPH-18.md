@@ -55,3 +55,7 @@ Verified [English](https://docs.mcphere.ru/en/) and [Russian](https://docs.mcphe
 ## 0.6 live verification
 
 [Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published 67bb665 on 2027-01-02 UTC. All 55 HTTPS routes passed across versions 0.1 through 0.6. Chromium verified navigation, search and the fallback from Registry sync to the 0.5 index in both languages. Both installation guides link to v0.6.0.
+
+## 0.7 live verification
+
+[Deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53299987891) published ab68ced on 2027-01-02 UTC. All 65 routes passed across versions 0.1 through 0.7. Version switching passed in Chromium at 390 and 1440 pixels. Desktop search passed in [Russian](https://docs.mcphere.ru/ru/oss/0.7/) and [English](https://docs.mcphere.ru/en/oss/0.7/). Both installation guides link to v0.7.0.

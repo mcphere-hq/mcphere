@@ -1,6 +1,6 @@
-# MCPHere roadmap after 0.6.0
+# MCPHere roadmap after 0.7.0
 
-[v0.6.0](releases/v0.6.0.md) shipped on 2027-01-02 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.6.0) · [Verification report](development/v0.6.0-review.md) · [Previous release](releases/v0.5.0.md)
+[v0.7.0](releases/v0.7.0.md) shipped on 2027-01-02 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.7.0) · [Verification report](development/v0.7.0-review.md) · [Previous release](releases/v0.6.0.md)
 
 **Done** — [MCPH-27](project/issues/MCPH-27.md) covers VS Code Local, Claude Code and Codex HTTP previews. [CI on 479dfbd](https://github.com/mcphere-hq/mcphere/actions/runs/53192217495) passed both jobs, including clean installation and PostgreSQL volume reuse.
 
@@ -10,9 +10,9 @@
 
 ## Progress as of 2027-01-02
 
-- **In Progress** — [MCPH-37](project/issues/MCPH-37.md) tracks v0.7.0. [Local upgrade and rollback](development/v0.7.0-review.md) passed. [PR #38](https://github.com/mcphere-hq/mcphere/pull/38) passed [main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53296857649). See the [release notes](releases/v0.7.0.md) and [release issue](https://github.com/mcphere-hq/mcphere/issues/35) for final checks.
+- **Done** — [MCPH-37](project/issues/MCPH-37.md) verified the signed v0.7.0 tag, both source archives and both sites. [Verification report](development/v0.7.0-review.md) · [Release notes](releases/v0.7.0.md)
 
-- **Tested locally** — [MCPH-17](project/issues/MCPH-17.md) uses cursors for web, REST and MCP. Parallel readers passed ordering checks on 489,800 synthetic profiles. Three concurrent searches retained independent cursors. [First-page latency](project/issues/MCPH-38.md) improved in local tests. [Cursor capacity](project/issues/MCPH-39.md) passed local checks. [PostgreSQL baseline](development/MCPH-17-pagination.md) · [Plan](development/v0.7.0-plan.md)
+- **Done** — [MCPH-17](project/issues/MCPH-17.md) uses cursors for web, REST and MCP. Parallel readers passed ordering checks on 489,800 synthetic profiles. Three concurrent searches retained independent cursors. [First-page latency](project/issues/MCPH-38.md) improved in local tests. [Cursor capacity](project/issues/MCPH-39.md) passed local checks. [PostgreSQL baseline](development/MCPH-17-pagination.md) · [Plan](development/v0.7.0-plan.md)
 
 - **Done** — [MCPH-36](project/issues/MCPH-36.md) passed the [local upgrade and restore rehearsal](development/v0.6.0-review.md) on 674fb3d. The 0.6 source candidate passed the same rehearsal, a clean installation and both guide builds. [Tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53278271285) passed and v0.6.0 was published. The 0.6 guides are live. Both mcphere.ru homepages link to v0.6.0 and the matching installation guides.
 
@@ -38,7 +38,7 @@
 - **Done** — [MCPH-33](project/issues/MCPH-33.md) passed the [local release rehearsal](development/v0.4.0-review.md). [Release CI](https://github.com/mcphere-hq/mcphere/actions/runs/53243925524) passed. The signed tag, both source archives and both sites were verified.
 
 - **Done** — [MCPH-34](project/issues/MCPH-34.md) separates missing checks, active mismatches and verified profiles. REST and MCP agreed on the QMD card. [CI on feae836](https://github.com/mcphere-hq/mcphere/actions/runs/53199748871) passed verification and documentation checks, including clean installation and PostgreSQL volume reuse. Deployment was skipped.
-- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). All 55 routes for versions 0.1 through 0.6 passed live checks on 2027-01-02 UTC.
+- **In Progress** — [MCPH-18](project/issues/MCPH-18.md) tracks verification of the published [English and Russian guides](https://docs.mcphere.ru/). All 65 routes for versions 0.1 through 0.7 passed live checks on 2027-01-02 UTC.
 - **Done** — [MCPH-21](project/issues/MCPH-21.md) updated catalog and documentation branding. [CI on 1e70552](https://github.com/mcphere-hq/mcphere/actions/runs/52981628051) passed both jobs without deploying the site.
 - **Done** — [MCPH-12](project/issues/MCPH-12.md) verified Time 2026.12.25 in an isolated environment. The UI, REST and MCP agreed on all four evidence states. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
 - **Done** — [MCPH-22](project/issues/MCPH-22.md) automated the [isolated Time check](VERIFY-TIME.md) and candidate generation. Activation requires operator review. [CI](https://github.com/mcphere-hq/mcphere/actions/runs/53050077934)
