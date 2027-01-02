@@ -31,11 +31,21 @@ class RegistryPageTest {
             assertTrue(profile.tools().isEmpty() && profile.requires().isEmpty());
         }
         assertEquals(page, parse(fixture().replace("2025-12-11","2025-09-29")));
+        assertEquals(page, parse(fixture().replace("2025-12-11","2025-10-17")));
     }
 
     @Test void keepsOnlySafeDeclarationsPerTransport() throws IOException {
-        var page = RegistryPage.parse(new ObjectMapper().readValue(getClass().getResourceAsStream(
-                "/fixtures/registry/declared.json"), Map.class));
+        String body;
+        try (var in = getClass().getResourceAsStream("/fixtures/registry/declared.json")) {
+            body = new String(in.readAllBytes(), StandardCharsets.UTF_8);
+        }
+        var page = parse(body);
+        var july = body.replace("2025-12-11", "2025-07-09");
+        assertEquals(page, parse(body.replace("2025-12-11", "2025-09-16")));
+        assertEquals(page, parse(july));
+        assertEquals(page, parse(july.replace("registryType", "registry_type")
+                .replace("environmentVariables", "environment_variables")
+                .replace("isSecret", "is_secret").replace("isRequired", "is_required")));
         var profiles = page.releases().getFirst().profiles();
         assertEquals(3, profiles.size());
         var http = profiles.getFirst();
@@ -54,5 +64,15 @@ class RegistryPageTest {
 
     @Test void rejectsUnrecognizedSchema() {
         assertThrows(RegistryPage.UnsupportedRegistrySchema.class, () -> parse(fixture().replace("2025-12-11","2099-01-01")));
+    }
+
+    @Test void cannotQuarantineAmbiguousRecords() throws IOException {
+        String unknown = fixture().replace("2025-12-11", "2099-01-01");
+        for (String invalid : List.of(unknown.replace("org.example", " org.example"),
+                unknown.replace("1.0.0", "latest"), unknown.replace("active", "invalid"),
+                unknown.replace("updatedAt", "missing"), unknown.replace("official", "other"))) {
+            assertThrows(IllegalArgumentException.class, () ->
+                    RegistryPage.forSync(new ObjectMapper().readValue(invalid, Map.class)));
+        }
     }
 }

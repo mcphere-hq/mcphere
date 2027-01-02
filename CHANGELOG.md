@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Changed
+
+- Accept Registry schema identifiers dated 2025-07-09, 2025-09-16 and 2025-10-17. Preserve legacy package and secret declarations without storing input values. Quarantine unsupported revisions and hide stale Registry profiles. Process withdrawals even with an unknown schema. Invalid identity or official metadata still stops the page ([#13](https://github.com/mcphere-hq/mcphere/issues/13)).
+
 ## 0.5.0 — 2027-01-02
 
 [Bilingual search](docs/releases/v0.5.0.md) is a source release.

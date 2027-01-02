@@ -19,6 +19,7 @@ import ru.mcphere.catalog.CatalogImport;
 @Component
 @ConditionalOnProperty(name="mcphere.registry.enabled",havingValue="true")
 public class RegistrySync {
+    static final int PAGE_LIMIT = 2000;
     private record Checkpoint(Instant since, Instant started, String cursor) {}
     private final HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(8))
             .followRedirects(HttpClient.Redirect.NEVER).build();
@@ -34,21 +35,34 @@ public class RegistrySync {
 
     @Scheduled(initialDelay=15000, fixedDelay=3600000)
     public void sync() {
+        syncPages(PAGE_LIMIT);
+    }
+
+    void syncPages(int limit) {
+        if (limit < 1 || limit > PAGE_LIMIT) throw new IllegalArgumentException("Invalid page limit");
         try {
-            for (int page=0; page<2000; page++) {
+            for (int page=0; page<limit; page++) {
                 var before = state(false);
                 var start = before.started() == null ? clock.instant() : before.started();
                 var result = read(RegistryPage.uri(before.since(), before.cursor()));
-                boolean more = Boolean.TRUE.equals(tx.execute(status -> {
-                    if (!before.equals(state(true))) return false;
+                var more = tx.execute(status -> {
+                    if (!before.equals(state(true))) return null;
                     if (result.next()!=null) {
                         if (result.next().equals(before.cursor()) || Boolean.TRUE.equals(db.queryForObject(
                                 "SELECT EXISTS(SELECT 1 FROM registry_seen_cursor WHERE page_cursor=?)",
                                 Boolean.class, result.next()))) {
                             log.warn("REGISTRY_CURSOR_CYCLE");
-                            return false;
+                            return null;
                         }
                         db.update("INSERT INTO registry_seen_cursor(page_cursor) VALUES (?)", result.next());
+                    }
+                    for (var marker : result.quarantined()) {
+                        db.update("""
+                                INSERT INTO registry_quarantine(name, version, updated_at) VALUES (?, ?, ?)
+                                ON CONFLICT(name, version) DO UPDATE SET updated_at = excluded.updated_at
+                                WHERE excluded.updated_at > registry_quarantine.updated_at
+                                """, marker.key().name(), marker.key().version(),
+                                Timestamp.from(marker.updatedAt().truncatedTo(java.time.temporal.ChronoUnit.MICROS)));
                     }
                     catalog.apply(result.releases());
                     if (result.next()==null) {
@@ -62,7 +76,11 @@ public class RegistrySync {
                     db.update("UPDATE registry_checkpoint SET started_at=?,page_cursor=? WHERE singleton",
                             Timestamp.from(start), result.next());
                     return true;
-                }));
+                });
+                if (more == null) return;
+                if (!result.quarantined().isEmpty()) {
+                    log.warn("REGISTRY_UNSUPPORTED_SCHEMA count={}", result.quarantined().size());
+                }
                 if (!more) return;
                 Thread.sleep(250);
             }
@@ -82,6 +100,10 @@ public class RegistrySync {
     private static Instant instant(Timestamp value) { return value == null ? null : value.toInstant(); }
 
     RegistryPage read(URI url) throws IOException, InterruptedException {
+        return RegistryPage.forSync(readBody(url));
+    }
+
+    Map<?,?> readBody(URI url) throws IOException, InterruptedException {
         var request = HttpRequest.newBuilder(url).timeout(Duration.ofSeconds(30)).header("Accept","application/json")
                 .header("Accept-Encoding","gzip").header("User-Agent","MCPHere/0.5.0").GET().build();
         var response = http.send(request,HttpResponse.BodyHandlers.ofInputStream());
@@ -94,7 +116,7 @@ public class RegistrySync {
             try (var in=zipped ? new GZIPInputStream(stream) : stream) {
                 byte[] bytes = in.readNBytes(8_000_001);
                 if (bytes.length > 8_000_000) throw new IOException("Page too large");
-                return RegistryPage.parse(json.readValue(bytes,Map.class));
+                return json.readValue(bytes,Map.class);
             }
         }
     }

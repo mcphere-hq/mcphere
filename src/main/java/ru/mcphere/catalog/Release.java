@@ -11,12 +11,20 @@ public record Release(Source source, String name, String version, Instant update
     public enum Source { DEMO, LOCAL, REGISTRY }
     public enum Status { ACTIVE, DEPRECATED, DELETED }
 
+    public record Coordinates(String name, String version) {
+        public Coordinates {
+            name = Profile.text(name, 240);
+            version = Profile.text(version, 100);
+            if ("latest".equalsIgnoreCase(version)) throw new IllegalArgumentException("Pin a version");
+        }
+    }
+
     public Release {
         Objects.requireNonNull(source);
         Objects.requireNonNull(status);
-        name = Profile.text(name, 240);
-        version = Profile.text(version, 100);
-        if ("latest".equalsIgnoreCase(version)) throw new IllegalArgumentException("Pin a version");
+        var key = new Coordinates(name, version);
+        name = key.name();
+        version = key.version();
         updatedAt = updatedAt.truncatedTo(ChronoUnit.MICROS);
         profiles = List.copyOf(profiles);
         if (profiles.size() > 128 || (profiles.isEmpty() != (status == Status.DELETED)) ||

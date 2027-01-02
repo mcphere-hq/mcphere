@@ -61,7 +61,7 @@
 
 - `bash scripts/check-core.sh` — 42/42. После `bash scripts/build-demo.sh` выполнены 27/27 проверок `python3 scripts/smoke.py --demo`.
 - `./mvnw -B -ntp verify` — 4 теста Surefire, 4 Failsafe, без пропусков и нарушений Checkstyle.
-- [RegistryPageTest](../src/test/java/ru/mcphere/sources/RegistryPageTest.java) проверяет две схемы, отказ при неизвестной схеме, раздельные HTTP и SSE на одном адресе и отсутствие заявлений о правах.
+- [RegistryPageTest](../src/test/java/ru/mcphere/sources/RegistryPageTest.java) проверяет совместимость схем, отказ строгого парсера при неизвестной схеме и проверку идентификаторов перед карантином, раздельные HTTP и SSE на одном адресе и отсутствие заявлений о правах.
 - [RegistrySyncIT](../src/test/java/ru/mcphere/sources/RegistrySyncIT.java) запускает локальный HTTP-сервер и PostgreSQL 17. Проверены кодирование курсора, 429, сбой после записи данных, откат событий и позиции, цикл между экземплярами импортёра, возобновление с исходной границей времени, повтор, конфликт одинаковых меток времени, отзыв и сохранение ID.
 - Flyway проверен на пустой БД и при переходе V1 → V2 с незавершённым импортом. Контрольная точка сохранена, validate успешен, повторная миграция без изменений.
 
