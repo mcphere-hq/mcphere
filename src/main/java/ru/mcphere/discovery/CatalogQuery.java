@@ -59,7 +59,7 @@ public final class CatalogQuery {
     }
 
     public Results search(Query q) {
-        var words = Text.words(q.q());
+        var words = Text.queryWords(q.q());
         if (!q.q().isEmpty() && words.isEmpty()) return new Results(q.q(), List.of(), 0, null, Map.of());
         var order = Comparator.<Match>comparingInt(m -> score(m, q.q())).reversed()
                 .thenComparing(Match::updatedAt, Comparator.reverseOrder()).thenComparing(Match::profileId);

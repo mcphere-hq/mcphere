@@ -80,6 +80,8 @@ def run():
     query = "поиск по документам"
     def search(**kwargs):
         return call("/api/v1/servers?" + parse.urlencode(kwargs))["matches"]
+    check([m["profileId"] for m in search(q="database schema")] == ["D"], "bilingual schema search")
+    check(not search(q="edit pages",access="read-only"), "expanded terms retain access filter")
     both = search(q=query)
     check([m["profileId"] for m in both] == ["A","B"],"unfiltered profiles")
     check(all(m["verified"] and m["verificationStatus"] == "VERIFIED" for m in both), "verified status")

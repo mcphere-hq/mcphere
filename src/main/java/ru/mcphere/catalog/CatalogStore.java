@@ -41,7 +41,7 @@ public interface CatalogStore {
             return row.status() != Status.DELETED && sources.contains(row.source())
                     && (server == null || server.equals(row.serverId()))
                     && (ids.isEmpty() || ids.contains(row.profile().id()))
-                    && (words.isEmpty() || words.stream().allMatch(row.document()::contains));
+                    && (words.isEmpty() || Text.matches(row.document(), words));
         }
     }
 

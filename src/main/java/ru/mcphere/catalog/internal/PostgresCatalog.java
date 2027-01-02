@@ -94,10 +94,7 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
             sql.append(" AND profile_id IN (").append(placeholders(selection.ids().size())).append(")");
             bind.addAll(selection.ids());
         }
-        for (var word : selection.words()) {
-            sql.append(" AND search_text LIKE ?");
-            bind.add("%" + word + "%");
-        }
+        appendTerms(sql, bind, selection.words());
         if (selection.card()) sql.append(" ORDER BY updated_at DESC,profile_id LIMIT 51");
         db.query(connection -> {
             var statement = connection.prepareStatement(sql.toString());
@@ -112,4 +109,18 @@ public class PostgresCatalog implements CatalogStore, CatalogImport {
     }
 
     private static String placeholders(int n) { return String.join(",",Collections.nCopies(n,"?")); }
+
+    static void appendTerms(StringBuilder sql, List<Object> bind, List<String> terms) {
+        for (var word : terms) {
+            sql.append(" AND (search_text LIKE ?");
+            bind.add("%" + word + "%");
+            var forms = Text.alternatives(word);
+            if (!forms.isEmpty()) {
+                sql.append(" OR string_to_array(search_text, ' ') && ARRAY[")
+                        .append(placeholders(forms.size())).append("]::text[]");
+                bind.addAll(forms);
+            }
+            sql.append(")");
+        }
+    }
 }

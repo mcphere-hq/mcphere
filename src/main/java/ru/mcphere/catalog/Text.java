@@ -8,6 +8,47 @@ public final class Text {
     private static final Pattern SPLIT = Pattern.compile("[^\\p{L}\\p{N}]+");
     private static final Set<String> STOP = Set.of("по","к","в","для","с","на","из","и","the","for","in","a","to",
             "нужен","найти","сервер","mcp","хочу","как","мне");
+    // Query-side expansion keeps existing search_text values valid across upgrades.
+    private static final Map<String,List<String>> ALIASES = aliases();
+
+    private static Map<String,List<String>> aliases() {
+        var index = new HashMap<String,List<String>>();
+        for (String group : List.of(
+                "page pages страница страницы страницу страниц",
+                "edit editing update modify change редактирование редактировать исправить изменение изменить",
+                "application applications приложение приложений приложения",
+                "service services сервис сервиса",
+                "error errors ошибка ошибки ошибок",
+                "schema schemas схема схемы",
+                "database databases база базы",
+                "row rows строка строки строкам",
+                "create creating создать создание",
+                "status статус статуса",
+                "mail emails писем",
+                "subject тема теме")) {
+            var forms = List.of(group.split(" "));
+            for (String form : forms) {
+                if (index.put(form, forms) != null) throw new IllegalStateException(form);
+            }
+        }
+        return Map.copyOf(index);
+    }
+
+    public static List<String> alternatives(String word) {
+        return ALIASES.getOrDefault(word, List.of());
+    }
+
+    public static List<String> queryWords(String text) {
+        var terms = words(text);
+        return terms.size() > 1 ? terms.stream().filter(t -> !t.equals("by")).toList() : terms;
+    }
+
+    static boolean matches(String document, List<String> words) {
+        String padded = " " + document + " ";
+        return words.stream().allMatch(word -> document.contains(word)
+                || alternatives(word).stream().anyMatch(form -> padded.contains(" " + form + " ")));
+    }
+
     private Text() {}
 
     public static String normalize(String text) {

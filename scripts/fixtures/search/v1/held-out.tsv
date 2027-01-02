@@ -1,0 +1,11 @@
+id	acceptable	access	ru	en
+01	A	read-only	читать документы	read documents
+02	B	write	редактировать документ	edit document
+03	C	any	журнал ошибок	error log
+04	C	any	уровень события	event level
+05	D	any	таблицы базы данных	database tables
+06	D	any	схемы таблиц	table schemas
+07	E	write	обновить задачу	update a task
+08	E	any	статус задач	task status
+09	F	any	почта по отправителю	mail by sender
+10	F	any	тема письма	email subject

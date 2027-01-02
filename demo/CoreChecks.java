@@ -102,6 +102,12 @@ public final class CoreChecks {
         test(ids(c,Map.of("q","поиск по документам","access","read-only")).equals(List.of("A")), "Russian read-only");
         test(ids(c,Map.of("q","document search","access","read-only")).equals(List.of("A")), "English read-only");
         test(ids(c,Map.of("q","edit_document")).equals(List.of("B")), "exact tool");
+        test(ids(c, Map.of("q","database schema")).equals(List.of("D")), "English synonyms");
+        test(ids(c, Map.of("q","ошибки в логах сервиса")).equals(List.of("C")), "Russian inflections");
+        test(ids(c, Map.of("q","edit pages","access","read-only")).isEmpty(), "expanded write blocked");
+        test(ids(c, Map.of("q","search emails by subject","access","read-only")).isEmpty(), "expanded unknown blocked");
+        test(ids(c, Map.of("q","application logs","client","vscode")).isEmpty(), "expanded client restriction");
+        test(ids(c, Map.of("q","database unrelated")).isEmpty(), "retain unmatched term");
         test(ids(c,Map.of("q","почта","access","read-only")).isEmpty(), "unknown is not read-only");
         test(ids(c,Map.of("access","unknown")).equals(List.of("F")), "unknown displayed");
         test(ids(c,Map.of("transport","stdio","client","vscode")).equals(List.of("D")), "transport and client");
