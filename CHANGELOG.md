@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Fixed
+
+- Correct the [README](README.md) to link to the [completed Registry scan and recovery measurements](docs/development/MCPH-15-registry.md).
+- Update the [roadmap](docs/ROADMAP.md) and [issue records](docs/project/README.md) to reflect publication and verification of v0.3.0 through v0.6.0.
+
 ## 0.6.0 — 2027-01-02
 
 [Registry Recovery](docs/releases/v0.6.0.md) is a source release.

@@ -54,9 +54,10 @@ Each release has one primary feature. A separate user outcome gets its own miles
 | [v0.4.0](https://github.com/mcphere-hq/mcphere/milestone/3) | Trace GitHub permission claims to source lines using [QMD](project/issues/MCPH-11.md) as a case study | [MCPH-11](project/issues/MCPH-11.md) · [MCPH-34](project/issues/MCPH-34.md) · [MCPH-33](project/issues/MCPH-33.md) · [Plan](development/v0.4.0-plan.md) |
 | [v0.5.0](https://github.com/mcphere-hq/mcphere/milestone/4) | [Search in English and Russian](development/v0.5.0-plan.md) | MCPH-05, MCPH-16, MCPH-35 |
 | [v0.6.0](https://github.com/mcphere-hq/mcphere/milestone/6) | [Registry Recovery](development/v0.6.0-plan.md) | MCPH-15, MCPH-36 |
+| [v0.7.0](https://github.com/mcphere-hq/mcphere/milestone/8) | [Stable Pagination](development/v0.7.0-plan.md) | MCPH-17, MCPH-37 |
 | [v1.0.0](https://github.com/mcphere-hq/mcphere/milestone/5) | First stable OSS distribution | MCPH-07, MCPH-18, MCPH-20, MCPH-29, MCPH-30, MCPH-31, MCPH-32 |
 
-Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. Registry recovery has an independent acceptance test. Stable pagination uses the scan measurements and does not block v0.6.0.
+Completed issues follow the version that shipped them. The Codex check and revision guard in v0.2.0 protect the permission decision. Client-specific configuration belongs to v0.3.0. GitHub discovery, bilingual search and Registry recovery moved forward one version each to keep their original sequence. Registry recovery has an independent acceptance test. Stable pagination uses the scan measurements in v0.7.0 and does not block v0.6.0.
 
 ## Documentation and client checks
 

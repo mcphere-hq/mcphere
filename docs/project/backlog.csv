@@ -572,3 +572,10 @@ Local verification passed on 2027-01-02 UTC. The 0.6.0 build passed 64 core chec
 - [Main CI](https://github.com/mcphere-hq/mcphere/actions/runs/53277791833) and [tag CI](https://github.com/mcphere-hq/mcphere/actions/runs/53278271285) passed both jobs. Deployment was skipped. Both GitHub archives matched all 248 files in the tagged tree. The published release notes matched the prepared text.
 - [Pages deployment](https://github.com/mcphere-hq/mcphere/actions/runs/53279218717) published the [Russian](https://docs.mcphere.ru/ru/oss/0.6/registry/) and [English](https://docs.mcphere.ru/en/oss/0.6/registry/) guides on 2027-01-02 UTC. All 55 HTTPS routes passed, including the v0.6.0 installation links and both changelogs. Chromium verified desktop search. Separate checks confirmed the Registry sync fallback to the 0.5 index at 390 and 1440 pixels in both languages.
 - Verified [Russian](https://mcphere.ru/) and [English](https://mcphere.ru/en/) homepages over HTTPS on 2027-01-02 UTC at 390 and 1440 pixels. Both show v0.6, link to v0.6.0 and open the matching 0.6 installation guide.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34
+MCPH-37,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-37] Release v0.7.0 — Stable Pagination,"Track Stable Pagination in #15. Keep the release limited to this outcome.
+
+- [ ] Verify traversal across concurrent updates, ties and withdrawals. Reject cursor reuse across filters or visibility scopes and check web, REST and MCP for hidden results.
+- [ ] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
+- [ ] Check that the v0.7.0 candidate includes the corrected Registry README and release records for v0.3.0 through v0.6.0. List these documentation corrections under Fixed.
+- [ ] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
+- [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.",v0.7.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/35

@@ -2,7 +2,7 @@
 
 The [public GitHub board](https://github.com/orgs/mcphere-hq/projects/1/views/2) tracks current work. The [CSV snapshot](backlog.csv) and task files reflect the current release plan. Use the stable MCPH key to identify each task across releases.
 
-See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](../development/v0.2.0-plan.md), [v0.3.0 plan](../development/v0.3.0-plan.md), [v0.4.0 plan](../development/v0.4.0-plan.md), [v0.5.0 plan](../development/v0.5.0-plan.md) and [v0.6.0 plan](../development/v0.6.0-plan.md).
+See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](../development/v0.2.0-plan.md), [v0.3.0 plan](../development/v0.3.0-plan.md), [v0.4.0 plan](../development/v0.4.0-plan.md), [v0.5.0 plan](../development/v0.5.0-plan.md), [v0.6.0 plan](../development/v0.6.0-plan.md) and [v0.7.0 plan](../development/v0.7.0-plan.md).
 
 | ID | Issue | Milestone | Priority | Status | Task |
 |---|---|---|---|---|---|
@@ -40,3 +40,4 @@ See the [release workflow](../development/release-tracking.md), [v0.2.0 plan](..
 | [MCPH-34](issues/MCPH-34.md) | [#32](https://github.com/mcphere-hq/mcphere/issues/32) | v0.4.0 | P1 | Done | Distinguish verification outcomes from GitHub publisher claims |
 | [MCPH-35](issues/MCPH-35.md) | [#33](https://github.com/mcphere-hq/mcphere/issues/33) | v0.5.0 | P1 | Done | Release v0.5.0 — Bilingual search |
 | [MCPH-36](issues/MCPH-36.md) | [#34](https://github.com/mcphere-hq/mcphere/issues/34) | v0.6.0 | P1 | Done | Release v0.6.0 — Registry Recovery |
+| [MCPH-37](issues/MCPH-37.md) | [#35](https://github.com/mcphere-hq/mcphere/issues/35) | v0.7.0 | P1 | Todo | Release v0.7.0 — Stable Pagination |
