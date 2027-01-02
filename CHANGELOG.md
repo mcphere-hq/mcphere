@@ -2,9 +2,27 @@
 
 ## Unreleased
 
+## 0.6.0 — 2027-01-02
+
+[Registry Recovery](docs/releases/v0.6.0.md) is a source release.
+
+### Added
+
+- Quarantine unsupported Registry revisions in the same transaction as the page and its checkpoint. Hide stale profiles from search and direct lookups until a newer supported revision arrives. Back up PostgreSQL before applying [Flyway V4](src/main/resources/db/migration/V4__registry_quarantine.sql).
+- Document how to enable sync, inspect progress and resume interrupted imports in [English](docs/en/oss/registry.md) and [Russian](docs/ru/oss/registry.md). Keep the [0.5 guides](website/archive/0.5) available.
+
 ### Changed
 
-- Accept Registry schema identifiers dated 2025-07-09, 2025-09-16 and 2025-10-17. Preserve legacy package and secret declarations without storing input values. Quarantine unsupported revisions and hide stale Registry profiles. Process withdrawals even with an unknown schema. Invalid identity or official metadata still stops the page ([#13](https://github.com/mcphere-hq/mcphere/issues/13)).
+- Accept Registry schemas dated 2025-07-09, 2025-09-16 and 2025-10-17. Preserve legacy package and secret declarations without storing input values ([#13](https://github.com/mcphere-hq/mcphere/issues/13)).
+
+### Fixed
+
+- Apply official withdrawals even with an unknown publisher schema. Stop the page if the identity, timestamp or status cannot be established.
+- Show a localized explanation when switching to a guide version that lacks the selected topic.
+
+### Tests
+
+- Compare interrupted and continuous imports, replay and deletion in PostgreSQL. Record [full and incremental scan results](docs/development/MCPH-15-registry.md).
 
 ## 0.5.0 — 2027-01-02
 

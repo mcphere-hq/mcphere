@@ -100,4 +100,4 @@ The full scan started at 07:48:54 UTC. Fresh workers resumed after pages 3, 2,00
 
 Both terminal commits cleared the cursor, active start and cursor history. The completed watermark advanced from the full scan start to the incremental start. Neither snapshot exposed profiles masked by quarantine. Of the 215 accepted updates, 78 caused no change. The source can change during traversal. These observations establish completion of the returned page sequence, not a point-in-time census or recovery from a host crash.
 
-The targeted build passed 16 unit tests and the live experiment. The disposable database was separate from all serving installations. CI remains pending.
+The targeted build passed 16 unit tests and the live experiment. The disposable database was separate from all serving installations. [CI on 674fb3d](https://github.com/mcphere-hq/mcphere/actions/runs/53274234061) passed the offline suite and both documentation builds. The live experiment ran locally.

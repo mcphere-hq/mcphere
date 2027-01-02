@@ -1,6 +1,6 @@
-# MCPHere roadmap after 0.4.0
+# MCPHere roadmap after 0.5.0
 
-[v0.4.0](releases/v0.4.0.md) shipped on 2027-01-02 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.4.0) · [Verification report](development/v0.4.0-review.md) · [Previous release](releases/v0.3.0.md)
+[v0.5.0](releases/v0.5.0.md) shipped on 2027-01-02 UTC. [GitHub Release](https://github.com/mcphere-hq/mcphere/releases/tag/v0.5.0) · [Verification report](development/v0.5.0-review.md) · [Previous release](releases/v0.4.0.md)
 
 **Done** — [MCPH-27](project/issues/MCPH-27.md) covers VS Code Local, Claude Code and Codex HTTP previews. [CI on 479dfbd](https://github.com/mcphere-hq/mcphere/actions/runs/53192217495) passed both jobs, including clean installation and PostgreSQL volume reuse.
 
@@ -10,7 +10,9 @@
 
 ## Progress as of 2027-01-02
 
-- **Tested locally** — [MCPH-15](project/issues/MCPH-15.md) matched interrupted and uninterrupted imports in controlled tests. [Live verification](development/MCPH-15-registry.md) completed 4,326 pages with 74 quarantined entries. The incremental scan applied 137 changes and advanced the checkpoint. CI is pending.
+- **In Progress** — [MCPH-36](project/issues/MCPH-36.md) passed the [local upgrade and restore rehearsal](development/v0.6.0-review.md) on 674fb3d. The 0.6 source candidate passed the same rehearsal, a clean installation and both guide builds. Release CI and publication remain open.
+
+- **Done** — [MCPH-15](project/issues/MCPH-15.md) matched interrupted and uninterrupted imports in controlled tests. [Live verification](development/MCPH-15-registry.md) completed 4,326 pages with 74 quarantined entries. The incremental scan applied 137 changes and advanced the checkpoint. [CI on 674fb3d](https://github.com/mcphere-hq/mcphere/actions/runs/53274234061) passed.
 
 - **Tested locally** — [MCPH-05](project/issues/MCPH-05.md) and [MCPH-16](project/issues/MCPH-16.md) improved [baseline search](development/MCPH-05-search.md) from 14/30 to 30/30. The [comparison](development/MCPH-16-search.md) recorded 16/20 on separate queries and no false read-only matches in eight controls. CI pending.
 

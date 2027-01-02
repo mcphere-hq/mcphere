@@ -43,7 +43,7 @@ public final class Demo {
             } finally { x.close(); }
         });
         server.start();
-        System.out.println("MCPHere 0.5.0 • offline • http://127.0.0.1:" + server.getAddress().getPort());
+        System.out.println("MCPHere 0.6.0 • offline • http://127.0.0.1:" + server.getAddress().getPort());
     }
 
     private static void route(HttpExchange x, CatalogQuery catalog) throws IOException {

@@ -198,7 +198,7 @@ The web catalog sends the exact updatedAt from the selected profile. REST and MC
 All 46 core checks, 36 demo checks and 24 Maven tests passed. The isolated Spring installation passed 36 checks both before and after restart with the same PostgreSQL volume. The revision guard shipped in v0.2.0.
 
 Released in [v0.2.0](https://github.com/mcphere-hq/mcphere/releases/tag/v0.2.0). [CI on 92bd594](https://github.com/mcphere-hq/mcphere/actions/runs/53171284143) passed.",v0.2.0,"bug,api,web,security,P1",https://github.com/mcphere-hq/mcphere/issues/12
-MCPH-15,mcphere-hq/mcphere,P1,Core,Tested locally,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
+MCPH-15,mcphere-hq/mcphere,P1,Core,Done,[MCPH-15] Test a full Registry scan and recovery,"After MCPH-02, measure adapter behavior against the full catalog in an isolated test database.
 
 ## Acceptance criteria
 
@@ -226,7 +226,7 @@ On 2027-01-02 the live worker committed 110 pages, then a second worker in the s
 
 Tested locally on 2027-01-02 UTC. Workers resumed after pages 3, 2,003 and 4,003. Full scan completed in 3,078.756 seconds with 4,326 pages, 114,665 servers, 432,468 versions, 489,800 visible profiles and 74 unsupported records quarantined. No retries.
 
-The incremental scan took 3.164 seconds across three pages with 215 accepted records, 137 changes and no additional quarantine entries or retries. Final totals were 114,691 servers, 432,599 versions and 489,961 visible profiles. Both scans cleared cursor history and the active position. The completed watermark advanced from 07:48:54 to 08:40:13 UTC. No masked profiles were visible. Targeted Maven verification passed. Keep open pending CI.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
+The incremental scan took 3.164 seconds across three pages with 215 accepted records, 137 changes and no additional quarantine entries or retries. Final totals were 114,691 servers, 432,599 versions and 489,961 visible profiles. Both scans cleared cursor history and the active position. The completed watermark advanced from 07:48:54 to 08:40:13 UTC. No masked profiles were visible. Targeted Maven verification passed. [CI on 674fb3d](https://github.com/mcphere-hq/mcphere/actions/runs/53274234061) passed verification, clean installation, PostgreSQL volume reuse and both documentation builds. Deployment was skipped.",v0.6.0,"testing,registry,database,P1",https://github.com/mcphere-hq/mcphere/issues/13
 MCPH-16,mcphere-hq/mcphere,P2,Core,Tested locally,[MCPH-16] Improve English and Russian search,"Use the MCPH-05 baseline to compare ranking, full-text search and bilingual normalization.
 
 ## Acceptance criteria
@@ -507,9 +507,23 @@ MCPH-35,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-35] Release v0.5.0 — Bili
 - [ ] Check the signed candidate, CI, clean install, upgrade, restart and rollback.
 - [ ] Review notes and bilingual 0.5 guides, preserving the 0.4 snapshot.
 - [ ] After approval verify the signed tag, GitHub release, both archives and live guides and homepage links.",v0.5.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/33
-MCPH-36,mcphere-hq/mcphere,P1,Core,Todo,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
+MCPH-36,mcphere-hq/mcphere,P1,Core,In Progress,[MCPH-36] Release v0.6.0 — Registry Recovery,"Track Registry Recovery in #13. Keep the release limited to this outcome.
 
-- [ ] Compare uninterrupted and resumed imports of the same input. Require matching visible records, no duplicate replay effects, preserved deletions and a successful incremental scan.
+- [x] Compare uninterrupted and resumed imports of the same input. Require matching visible records, no duplicate replay effects, preserved deletions and a successful incremental scan.
 - [ ] Document measurements, limitations, upgrade and rollback. Verify clean installation, persistence, access controls and CI on the exact candidate.
-- [ ] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
-- [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34
+- [x] Prepare bilingual guides, preserve the preceding guide line and review the changelog and notes.
+- [ ] After approval verify the signed tag, GitHub Release, both source archives and live links on both sites in both languages.
+
+## Upgrade and recovery
+
+On 2027-01-02 UTC the signed v0.5.0 baseline and 674fb3d passed an isolated PostgreSQL 17.12 rehearsal. All 57 smoke checks passed at each stage: original samples, V3 to V4 upgrade, restart, V4 restore and V3 rollback. Restores used two fresh databases in the same disposable cluster. Catalog rows, events, sequences, the interrupted checkpoint and two seen cursors matched. The V4 backup retained quarantine and blocked direct lookup. The V3 snapshot predates that marker. Reconcile later changes before reopening access.
+
+Synthetic data only. Review tables were empty. Final candidate verification, bilingual guides, release and site checks remain open.
+
+## Guide preparation
+
+The English and Russian 0.6 guide previews passed both root and /mcphere/ builds. All six archived 0.5 topics match v0.5.0 byte for byte. Chromium passed at 390 and 1440 pixels, including fallback from Registry sync to the 0.5 index. All 55 local routes returned HTTP 200. Pages artifact checks passed. Verify source and recovery links after tagging. Final release checks and deployment remain open.
+
+## Source candidate
+
+Local verification passed on 2027-01-02 UTC. The 0.6.0 build passed 64 core checks, 57 demo checks, 23 Python tests and 35 Maven tests with zero skips. Clean installation, restart, the upgrade from v0.5.0 and both restores passed 57 smoke checks per stage. Both guide builds passed. Local ZIP and tar.gz archives contain 248 source files each. Final CI, signed tag, GitHub archives and live site checks remain open.",v0.6.0,"documentation,testing,P1",https://github.com/mcphere-hq/mcphere/issues/34
