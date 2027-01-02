@@ -77,6 +77,9 @@ function notify(msg){
 }
 async function request(path){
   const res=await fetch('/api/v1'+path,{cache:'no-store'});
+  const cursor=new URL(path,location.origin).searchParams.get('cursor');
+  if(res.status===400 && cursor && cursor!=='start')
+    throw new Error('Не удалось продолжить поиск. Повторите запрос с первой страницы.');
   if(!res.ok) throw new Error(res.status===404?'Профиль недоступен. Обновите результаты.':'Не удалось получить данные. Проверьте параметры запроса.');
   return res.json();
 }
@@ -147,13 +150,15 @@ async function find(append=false,initial=null,keepLink=false){
   if(group!==defaultGroup)p.set('group',group);
   if(!keepLink) history.replaceState(null,'','/'+(p.size?'?'+p:''));
   p.set('group',group);
-  if(append) p.set('offset',next);
+  if(incoming.has('limit')) p.set('limit',incoming.get('limit'));
+  if(append && typeof next==='number') p.set('offset',next);
+  else p.set('cursor',append?next:'start');
   try{
     const data=initial||await request('/servers?'+p);
     if(token!==viewRequest)return;
     const page=data.matches.map(m=>({...m,profileCount:data.profileCounts?.[m.serverId]??1}));
     rows=append?rows.concat(page):page;
-    next=data.nextOffset??null;
+    next=data.nextCursor??data.nextOffset??null;
     byId('total').textContent=data.total;
     draw();
   }catch(e){if(token===viewRequest)failed(e);}

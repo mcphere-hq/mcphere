@@ -14,7 +14,7 @@ public class CatalogController {
 
     @GetMapping("/servers")
     public CatalogQuery.Results search(@RequestParam MultiValueMap<String,String> params) {
-        return catalog.search(Query.from(Query.singleValues(params)));
+        return catalog.search(Query.singleValues(params));
     }
 
     @GetMapping("/servers/{id}")

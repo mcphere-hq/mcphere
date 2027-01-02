@@ -129,6 +129,18 @@ def run():
     check({t["name"] for t in tools}=={"search_servers","get_server","compare_profiles","get_setup"},
           "only four tools")
     check(all(t.get("annotations",{}).get("readOnlyHint") for t in tools),"read-only hints")
+    first=call("/api/v1/servers?q=document&limit=1&cursor=start")
+    check(first["matches"]==both[:1] and first.get("nextCursor") and first.get("nextOffset") is None,
+          "REST starts stable traversal")
+    token=first["nextCursor"]
+    second=tool("search_servers",q="document",limit=1,cursor=token)
+    check(second["matches"]==both[1:] and second.get("nextCursor") is None,"MCP continues REST cursor")
+    start=tool("search_servers",q="document",limit=1,cursor="start")
+    check(call("/api/v1/servers?q=document&limit=1&cursor="+start["nextCursor"])["matches"]==both[1:],
+          "REST continues MCP cursor")
+    for suffix in ("&offset=0","&access=write","&group=server"):
+        call("/api/v1/servers?q=document&limit=1&cursor="+token+suffix,expected=400)
+    check(True,"cursor rejects changed filters and offset")
     check(tool("search_servers",q=query,access="read-only")["matches"]==only,"MCP search equals REST")
     check(tool("search_servers",q="document",group="server")==grouped,"MCP groups equal REST")
     check(tool("search_servers",serverId=server,profileId="A")["matches"]==only,"MCP exact profile")

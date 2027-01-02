@@ -7,8 +7,8 @@ import ru.mcphere.discovery.*;
 final class DemoMcp {
     private static final String VERSION = "2025-11-25";
     private static final List<Map<String,Object>> TOOLS = List.of(
-        tool("search_servers","Find profiles. Use group=server for one match per server. Use access=read-only for the strict read filter.",
-            List.of("q","access","client","transport","auth","verified","limit","offset","group","serverId","profileId","declaration"), List.of()),
+        tool("search_servers","Find profiles. Set cursor=start, then pass nextCursor with unchanged filters and limit. Omit offset. Use group=server for one match per server. Use access=read-only for the strict read filter.",
+            List.of("q","access","client","transport","auth","verified","limit","offset","group","serverId","profileId","declaration","cursor"), List.of()),
         tool("get_server","Read the server by UUID.",List.of("id"),List.of("id")),
         tool("compare_profiles","Compare two or three comma-separated profile IDs.",List.of("profiles"),List.of("profiles")),
         tool("get_setup","Choose vscode, claude-code or codex. FORMAT_ONLY does not verify the selected client. Use updatedAt from the selected profile. Refresh on REFRESH_REQUIRED.",List.of("id","client","updatedAt"),List.of("id","client"))
@@ -49,7 +49,7 @@ final class DemoMcp {
                 String proposed = obj.get("params") instanceof Map<?,?> p ? String.valueOf(p.get("protocolVersion")) : "";
                 result = Map.of("protocolVersion", List.of("2025-03-26","2025-06-18",VERSION).contains(proposed)
                                 ? proposed : VERSION, "capabilities",Map.of("tools", Map.of("listChanged",false)),
-                        "serverInfo",Map.of("name","mcphere-demo","version","0.6.0"));
+                        "serverInfo",Map.of("name","mcphere-demo","version","0.7.0"));
             }
             case "ping" -> result = Map.of();
             case "tools/list" -> result = Map.of("tools",TOOLS);
@@ -76,7 +76,7 @@ final class DemoMcp {
                 }
                 try {
                     Object data = switch (name) {
-                        case "search_servers" -> catalog.search(Query.from(a));
+                        case "search_servers" -> catalog.search(a);
                         case "get_server" -> catalog.server(a.get("id"));
                         case "compare_profiles" -> catalog.compare(List.of(a.get("profiles").split(",",-1)));
                         case "get_setup" -> catalog.setup(a.get("id"),a.get("client"),a.get("updatedAt"));

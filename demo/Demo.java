@@ -43,7 +43,7 @@ public final class Demo {
             } finally { x.close(); }
         });
         server.start();
-        System.out.println("MCPHere 0.6.0 • offline • http://127.0.0.1:" + server.getAddress().getPort());
+        System.out.println("MCPHere 0.7.0 • offline • http://127.0.0.1:" + server.getAddress().getPort());
     }
 
     private static void route(HttpExchange x, CatalogQuery catalog) throws IOException {
@@ -92,7 +92,7 @@ public final class Demo {
         }
         Map<String,String> p = params(x.getRequestURI().getRawQuery());
         if (path.equals("/actuator/health")) json(x,200,Map.of("status","UP"));
-        else if (path.equals("/api/v1/servers")) json(x,200,catalog.search(Query.from(p)));
+        else if (path.equals("/api/v1/servers")) json(x,200,catalog.search(p));
         else if (path.startsWith("/api/v1/servers/")) json(x,200,catalog.server(path.substring("/api/v1/servers/".length())));
         else if (path.equals("/api/v1/compare")) json(x,200,catalog.compare(List.of(p.getOrDefault("profiles","").split(",",-1))));
         else if (path.matches("/api/v1/profiles/[^/]+/review-draft")) json(x,200,catalog.reviewDraft(path.split("/")[4],p.get("updatedAt")));
